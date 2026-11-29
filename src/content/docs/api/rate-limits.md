@@ -132,7 +132,7 @@ Sign-in attempts and new account creation are rate limited per IP. Relevant only
 
 ## Handling rate limits
 
-Honour `Retry-After` rather than picking your own interval, and add exponential backoff with jitter on top. Clients that all retry after exactly 60 seconds recreate the spike that caused the limit.
+Honour `Retry-After` rather than picking your own interval, and add exponential backoff with jitter on top. Clients that all retry at the same moment recreate the spike that caused the limit.
 
 Cap concurrency on your side to match the per-key allowance instead of firing requests and catching `429`s. A semaphore of 8 is simpler and faster than a retry loop.
 
