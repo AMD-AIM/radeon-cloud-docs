@@ -49,7 +49,7 @@ sidebar:
 适用通常的[速率限制](/radeon-cloud-docs/zh-cn/api/rate-limits/)，包括**每个 API Key 最多 8 个并发请求**。
 本模型对长提示另有一条规则：
 
-- **每个 API Key、每个账户同一时间最多运行一个 128K token 及以上（按输入估算）的请求。**
+- **每个 API Key、每个账户同一时间最多运行一个 128K（约 131,072）token 及以上（按输入估算）的请求。**
   第一个还在运行时再发第二个，会返回 `429`、`Retry-After: 30`，错误码为
   `large_prompt_concurrency_rate_limit_exceeded`。较短的请求不受影响。
 

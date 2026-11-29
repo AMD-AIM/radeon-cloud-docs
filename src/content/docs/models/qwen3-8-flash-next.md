@@ -51,7 +51,7 @@ In pts per million tokens. See [Usage and quota](/radeon-cloud-docs/api/usage/).
 The usual [rate limits](/radeon-cloud-docs/api/rate-limits/) apply, including **8 concurrent requests
 per API key**. This model adds one rule for long prompts:
 
-- **At most one request of 128K tokens or more (estimated input) runs at a time per API key and per
+- **At most one request of 128K (about 131,072) tokens or more (estimated input) runs at a time per API key and per
   account.** A second one while the first is still running returns `429` with `Retry-After: 30` and code
   `large_prompt_concurrency_rate_limit_exceeded`. Shorter requests are not affected.
 
