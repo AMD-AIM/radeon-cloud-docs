@@ -23,6 +23,8 @@ Each request goes through two checks, and it has to pass both. First the platfor
 | Concurrent requests | Per serving process | Shared pool |
 | Concurrent requests | Platform-wide | Shared pool |
 
+One model adds a rule for long prompts: on [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/), at most one request of 128K tokens or more (estimated input) runs at a time per API key and per account. A second one returns `429` with `Retry-After` (TBD: error code and `Retry-After` value).
+
 ### Gateway metering
 
 | Limit | Scope | Typical value |

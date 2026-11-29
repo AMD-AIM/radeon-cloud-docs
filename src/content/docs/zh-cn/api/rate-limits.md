@@ -22,6 +22,8 @@ sidebar:
 | 并发请求数 | 每个服务进程 | 共享池 |
 | 并发请求数 | 全平台 | 共享池 |
 
+有一个模型对长提示另有规则：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) 上，每个 API Key、每个账户同一时间最多运行一个 128K token 及以上（按输入估算）的请求，第二个会返回 `429` 和 `Retry-After`（TBD：错误码和 `Retry-After` 取值）。
+
 ### 网关计量
 
 | 限制 | 范围 | 典型值 |
