@@ -23,7 +23,7 @@ Each request goes through two checks, and it has to pass both. First the platfor
 | Concurrent requests | Per serving process | Shared pool |
 | Concurrent requests | Platform-wide | Shared pool |
 
-One model adds a rule for long prompts: on [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/), at most one request of 128K tokens or more (estimated input) runs at a time per API key and per account. A second one returns `429` with `Retry-After` (TBD: error code and `Retry-After` value).
+One model adds a rule for long prompts: on [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/), at most one request of 128K tokens or more (estimated input) runs at a time per API key and per account. A second one returns `429` with `Retry-After: 30` and code `large_prompt_concurrency_rate_limit_exceeded`.
 
 ### Gateway metering
 
@@ -79,11 +79,12 @@ The `code` tells you which gate you hit:
 | `token_rate_limit_exceeded` | Too many requests per minute on this key. |
 | `ip_rate_limit_exceeded` | Too many requests per minute from this IP. |
 | `token_concurrency_rate_limit_exceeded` | Too many requests in flight on this key. |
+| `large_prompt_concurrency_rate_limit_exceeded` | Another request of about 131,072 tokens or more from this key or account is still running on that model (Qwen3.8-Flash-Next). `Retry-After: 30`. |
 | `model_concurrency_rate_limit_exceeded` | That model is at its own concurrency limit. Another model may still have room. |
 | `process_concurrency_rate_limit_exceeded` | The serving process is saturated. |
 | `global_concurrency_rate_limit_exceeded` | The platform is at capacity. |
 
-Per-minute limits return `Retry-After: 60`. Concurrency limits return `Retry-After: 1`, because they clear as soon as your in-flight requests finish.
+Concurrency limits return a `Retry-After` of about 15–22 seconds when your own key is at its limit, or 5–7 seconds when the model's shared capacity is full. Per-minute limits return the seconds left in the window.
 
 Gateway metering returns an OpenAI-shaped error at the top level, with the generic `rate_limit_exceeded` code rather than a per-gate one, and a `Retry-After` computed from the window:
 

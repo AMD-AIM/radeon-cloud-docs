@@ -29,11 +29,12 @@ sidebar:
 | | |
 |---|---|
 | 上下文长度 | 262,144 token |
-| 输入模态 | TBD（待核对：仅文本，或文本 + 图片） |
+| 输入模态 | 仅文本 |
 | 流式输出 | ✅ |
-| 工具调用 | TBD（待核对） |
-| JSON 输出 | TBD（待核对）`json_object` |
-| 思考 | ✅ ——**默认开启** |
+| 工具调用 | ✅ |
+| JSON 输出 | ✅ `json_object` |
+| 思考 | ✅ ——**默认开启**；`minimal` 可关闭 |
+| 上线日期 | 2026-11-29 |
 
 ### 用量费率
 
@@ -49,7 +50,8 @@ sidebar:
 本模型对长提示另有一条规则：
 
 - **每个 API Key、每个账户同一时间最多运行一个 128K token 及以上（按输入估算）的请求。**
-  第一个还在运行时再发第二个，会返回 `429` 和 `Retry-After`。较短的请求不受影响。
+  第一个还在运行时再发第二个，会返回 `429`、`Retry-After: 30`，错误码为
+  `large_prompt_concurrency_rate_limit_exceeded`。较短的请求不受影响。
 
 ### 思考
 
@@ -58,8 +60,26 @@ sidebar:
 
 流式输出时只读 `content` 的客户端，在思考结束前看不到任何内容；想显示进度，请同时读取 `reasoning`。
 
-可用的 `reasoning_effort` 取值：TBD（以线上模型核对）。
+`reasoning_effort` 接受 `none` `minimal` `low` `medium` `high` `xhigh` `max`。
+
+:::caution[在这个模型上，`none` 不会关闭思考，`minimal` 才会]
+2026-11-29 实测：`reasoning_effort: "none"` 仍会返回一段简短的 `reasoning`；只有 `"minimal"`
+不返回思考内容，思考 token 为 `0`。要跳过思考，请发 `minimal`。
+:::
+
+思考 token 数在 `usage.completion_tokens_details.reasoning_tokens`，没有顶层的
+`usage.reasoning_tokens`。思考 token 计入 `completion_tokens`，并照常计费。
 
 ### `messages`
 
-TBD（待核对：`system` 消息的位置规则，以及是否接受 `developer`）。
+`system` 消息位置任意，可以有多条。`developer` 作为 `system` 的别名也接受。
+
+### 图片输入
+
+不支持。带 `image_url` 的请求会返回 `400`：
+
+```
+Model Qwen3.8-Flash-Next does not support image input. Remove the image content or use a vision-capable model.
+```
+
+需要图片输入，请用[图片输入](/radeon-cloud-docs/zh-cn/models/overview/#图片输入)一节列出的模型。

@@ -16,10 +16,10 @@ a page existing here does not guarantee the model is currently published. All of
 [Clef](/radeon-cloud-docs/models/clef/), [d3](/radeon-cloud-docs/models/d3/) and
 [d3-flash](/radeon-cloud-docs/models/d3-flash/) (decisions).
 
-:::note[Last updated 2026-10-19]
+:::note[Last updated 2026-11-29]
 Behaviour can change when a model moves to a different inference engine.
 
-**New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (TBD publish date), a fast Qwen model with thinking on by default.
+**New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (2026-11-29), a fast text model with thinking on by default.
 
 **New: [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/).** The tables below now also
 cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
@@ -61,7 +61,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [DeepSeek-V4-Flash-Vision-Exp](/radeon-cloud-docs/models/deepseek-v4-flash-vision-exp/) *(retired)* | 1,048,576 | ✅ | ❌ |
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
-| [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | TBD | ✅ |
+| [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
 | [GLM-5.3-Flash](/radeon-cloud-docs/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -121,7 +121,7 @@ The accepted tiers differ per model:
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
-| Qwen3.8-Flash-Next | TBD(verify) |
+| Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
@@ -177,7 +177,7 @@ against the table above.
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | does not think | ✅ |
 | DeepSeek-V4.1-Flash | does not think | ✅ |
 | Qwen3.8-27B | **thinks anyway** | ❌ |
-| Qwen3.8-Flash-Next | **thinks anyway** | TBD |
+| Qwen3.8-Flash-Next | **thinks anyway** | ❌ |
 | GLM-5.3-Flash | **thinks anyway** | ❌ |
 | MiMo-V2.6-Flash | **thinks anyway** | ❌ |
 | MiniCPM5-2B | does not think | ❌ |
@@ -212,7 +212,7 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | any position, more than one allowed | `system` or `developer` |
 | DeepSeek-V4.1-Flash | any position, more than one allowed | `system` or `developer` |
 | Qwen3.8-27B | **optional; at most one, and first if present** | `system` |
-| Qwen3.8-Flash-Next | TBD(verify) | TBD |
+| Qwen3.8-Flash-Next | any position, more than one allowed | `system` or `developer` |
 | GLM-5.3-Flash | any position, more than one allowed | `system` |
 | MiMo-V2.6-Flash | any position, more than one allowed | `system` or `developer` |
 | MiniCPM5-2B | any position, more than one allowed | `system` |
@@ -220,7 +220,7 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | MiniCPM-V-4.7-35B-A3B | **optional; at most one, and first if present** | `system` |
 | Gemma-4-31B-IT | one, first; other placements not verified | `system` |
 
-The three DeepSeek models and MiMo-V2.6-Flash accept `developer` as an alias for `system`.
+The three DeepSeek models, MiMo-V2.6-Flash and Qwen3.8-Flash-Next accept `developer` as an alias for `system`.
 Qwen3.8-27B rejects it with `Unexpected message role.`, and GLM-5.3-Flash and
 MiniCPM5-2B reject it with a deserialisation error naming the offending index:
 

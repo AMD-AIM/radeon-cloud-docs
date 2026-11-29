@@ -31,11 +31,12 @@ Radeon Cloud Global.
 | | |
 |---|---|
 | Context length | 262,144 tokens |
-| Input modalities | TBD(verify: text only, or text + images) |
+| Input modalities | text only |
 | Streaming | ✅ |
-| Tool calling | TBD(verify) |
-| JSON output | TBD(verify) `json_object` |
-| Thinking | ✅ — **on by default** |
+| Tool calling | ✅ |
+| JSON output | ✅ `json_object` |
+| Thinking | ✅ — **on by default**; `minimal` turns it off |
+| Available since | 2026-11-29 |
 
 ### Usage rates
 
@@ -51,8 +52,8 @@ The usual [rate limits](/radeon-cloud-docs/api/rate-limits/) apply, including **
 per API key**. This model adds one rule for long prompts:
 
 - **At most one request of 128K tokens or more (estimated input) runs at a time per API key and per
-  account.** A second one while the first is still running returns `429` with `Retry-After`. Shorter
-  requests are not affected.
+  account.** A second one while the first is still running returns `429` with `Retry-After: 30` and code
+  `large_prompt_concurrency_rate_limit_exceeded`. Shorter requests are not affected.
 
 ### Thinking
 
@@ -63,8 +64,27 @@ If `content` comes back empty, raise `max_tokens` or ask for less thinking.
 Clients that read only `content` while streaming see nothing until thinking ends. Read `reasoning`
 too if you want to show progress.
 
-Accepted `reasoning_effort` values: TBD(verify against the live model).
+`reasoning_effort` accepts `none` `minimal` `low` `medium` `high` `xhigh` `max`.
+
+:::caution[`none` does not turn thinking off on this model — `minimal` does]
+In tests on 2026-11-29, `reasoning_effort: "none"` still returned a short `reasoning`. Only
+`"minimal"` returned no reasoning and `0` reasoning tokens. To skip thinking, send `minimal`.
+:::
+
+The thinking token count is in `usage.completion_tokens_details.reasoning_tokens`. There is no
+top-level `usage.reasoning_tokens`. Thinking tokens are counted in `completion_tokens` and billed.
 
 ### `messages`
 
-TBD(verify: `system` placement rules and whether `developer` is accepted).
+`system` messages can go anywhere, and more than one is allowed. `developer` is accepted as an alias
+for `system`.
+
+### Image input
+
+Not supported. A request with an `image_url` part returns `400`:
+
+```
+Model Qwen3.8-Flash-Next does not support image input. Remove the image content or use a vision-capable model.
+```
+
+For images, use a model listed under [Image input](/radeon-cloud-docs/models/overview/#image-input).
