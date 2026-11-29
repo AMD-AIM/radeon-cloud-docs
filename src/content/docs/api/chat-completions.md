@@ -83,6 +83,7 @@ emitted by some models, so do not rely on it.
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | Does not think |
 | DeepSeek-V4.1-Flash | Does not think |
 | Qwen3.8-27B | **Still thinks**; the default tier is `xhigh` |
+| Qwen3.8-Flash-Next | **Still thinks**; send `minimal` to turn it off (`none` does not) |
 | GLM-5.3-Flash | **Still thinks** |
 | MiMo-V2.6-Flash | **Still thinks**, and `none` doesn't turn it off |
 | MiniCPM5-2B | Does not think |
@@ -101,6 +102,7 @@ and GLM-5.3-Flash think less.
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
+| Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | Any value is accepted but has no effect |
 | MiniCPM5-2B | Not applicable; answers directly |

@@ -22,6 +22,8 @@ sidebar:
 | 并发请求数 | 每个服务进程 | 共享池 |
 | 并发请求数 | 全平台 | 共享池 |
 
+有一个模型对长提示另有规则：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) 上，每个 API Key、每个账户同一时间最多运行一个 128K（约 131,072）token 及以上（按输入估算）的请求，第二个会返回 `429`、`Retry-After: 30`，错误码为 `large_prompt_concurrency_rate_limit_exceeded`。
+
 ### 网关计量
 
 | 限制 | 范围 | 典型值 |
@@ -74,11 +76,12 @@ sidebar:
 | `token_rate_limit_exceeded` | 这个 API Key 每分钟的请求太多。 |
 | `ip_rate_limit_exceeded` | 这个 IP 每分钟的请求太多。 |
 | `token_concurrency_rate_limit_exceeded` | 这个 API Key 同时进行的请求太多。 |
+| `large_prompt_concurrency_rate_limit_exceeded` | 同一 Key 或账户在该模型（Qwen3.8-Flash-Next）上还有一个 128K token 及以上的请求在运行。`Retry-After: 30`。 |
 | `model_concurrency_rate_limit_exceeded` | 这个模型达到了自身的并发上限，其他模型可能还有余量。 |
 | `process_concurrency_rate_limit_exceeded` | 服务进程已满载。 |
 | `global_concurrency_rate_limit_exceeded` | 整个平台已满载。 |
 
-每分钟限制返回 `Retry-After: 60`。并发限制返回 `Retry-After: 1`，你正在进行的请求一结束就会解除。
+在中国站（2026-11-29 实测），并发限制在你自己的 Key 达到上限时返回约 15–22 秒的 `Retry-After`；每分钟限制返回当前窗口剩余的秒数。请始终以收到的 `Retry-After` 为准。
 
 **网关计量** 在顶层返回 OpenAI 格式的错误，`code` 统一是 `rate_limit_exceeded`，`Retry-After` 按窗口计算：
 
@@ -119,7 +122,7 @@ sidebar:
 
 ## 如何处理限流
 
-按 `Retry-After` 等待，不要自己设定间隔，并在此基础上加入带随机抖动的指数退避。如果大量客户端都在 60 秒整重试，只会再次造成触发限流的流量高峰。
+按 `Retry-After` 等待，不要自己设定间隔，并在此基础上加入带随机抖动的指数退避。如果大量客户端在同一时刻重试，只会再次造成触发限流的流量高峰。
 
 在客户端把并发控制在每个 API Key 的并发配额以内，而不是一次发出大量请求再处理 `429`。用一个容量为 8 的信号量，比重试循环更简单，也更快。
 
