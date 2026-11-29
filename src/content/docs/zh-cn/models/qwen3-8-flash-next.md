@@ -33,7 +33,7 @@ sidebar:
 | 流式输出 | ✅ |
 | 工具调用 | ✅ |
 | JSON 输出 | ✅ `json_object` |
-| 思考 | ✅ ——**默认开启**；`minimal` 可关闭 |
+| 思考 | ✅ ——**默认开启**；`none` 可关闭 |
 | 上线日期 | 2026-11-29 |
 
 ### 用量费率
@@ -62,10 +62,7 @@ sidebar:
 
 `reasoning_effort` 接受 `none` `minimal` `low` `medium` `high` `xhigh` `max`。
 
-:::caution[在这个模型上，`none` 不会关闭思考，`minimal` 才会]
-2026-11-29 实测：`reasoning_effort: "none"` 仍会返回一段简短的 `reasoning`；只有 `"minimal"`
-不返回思考内容，思考 token 为 `0`。要跳过思考，请发 `minimal`。
-:::
+要跳过思考，请发 `reasoning_effort: "none"`：回复中没有 `reasoning`，思考 token 为 `0`。`minimal` 同样不返回思考内容。
 
 思考 token 数在 `usage.completion_tokens_details.reasoning_tokens`，没有顶层的
 `usage.reasoning_tokens`。思考 token 计入 `completion_tokens`，并照常计费。

@@ -75,7 +75,7 @@ MiniCPM-V-4.7-1B、MiniCPM-V-4.7-35B-A3B 和 Gemma-4-31B-IT 的这些 usage 字�
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | 不思考 |
 | DeepSeek-V4.1-Flash | 不思考 |
 | Qwen3.8-27B | **照样思考**，默认档位是 `xhigh` |
-| Qwen3.8-Flash-Next | **照样思考**；发 `minimal` 才会关闭（`none` 不行） |
+| Qwen3.8-Flash-Next | **照样思考**；发 `none` 可关闭 |
 | GLM-5.3-Flash | **照样思考** |
 | MiMo-V2.6-Flash | **照样思考**，传 `none` 也关不掉 |
 | MiniCPM5-2B | 不思考 |

@@ -35,7 +35,7 @@ Radeon Cloud Global.
 | Streaming | ✅ |
 | Tool calling | ✅ |
 | JSON output | ✅ `json_object` |
-| Thinking | ✅ — **on by default**; `minimal` turns it off |
+| Thinking | ✅ — **on by default**; `none` turns it off |
 | Available since | 2026-11-29 |
 
 ### Usage rates
@@ -66,10 +66,8 @@ too if you want to show progress.
 
 `reasoning_effort` accepts `none` `minimal` `low` `medium` `high` `xhigh` `max`.
 
-:::caution[`none` does not turn thinking off on this model — `minimal` does]
-In tests on 2026-11-29, `reasoning_effort: "none"` still returned a short `reasoning`. Only
-`"minimal"` returned no reasoning and `0` reasoning tokens. To skip thinking, send `minimal`.
-:::
+To skip thinking, send `reasoning_effort: "none"`; the reply has no `reasoning` and `0` reasoning
+tokens. `minimal` also returns no reasoning.
 
 The thinking token count is in `usage.completion_tokens_details.reasoning_tokens`. There is no
 top-level `usage.reasoning_tokens`. Thinking tokens are counted in `completion_tokens` and billed.

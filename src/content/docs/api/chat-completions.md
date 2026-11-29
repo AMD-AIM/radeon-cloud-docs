@@ -83,7 +83,7 @@ emitted by some models, so do not rely on it.
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | Does not think |
 | DeepSeek-V4.1-Flash | Does not think |
 | Qwen3.8-27B | **Still thinks**; the default tier is `xhigh` |
-| Qwen3.8-Flash-Next | **Still thinks**; send `minimal` to turn it off (`none` does not) |
+| Qwen3.8-Flash-Next | **Still thinks**; send `none` to turn it off |
 | GLM-5.3-Flash | **Still thinks** |
 | MiMo-V2.6-Flash | **Still thinks**, and `none` doesn't turn it off |
 | MiniCPM5-2B | Does not think |
