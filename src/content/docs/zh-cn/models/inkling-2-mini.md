@@ -44,7 +44,7 @@ TBD（依据官方模型卡补充简介）。
 
 ### 限制
 
-适用通常的[速率限制](/radeon-cloud-docs/zh-cn/api/rate-limits/)，包括**每个 API Key 最多 TBD 个并发请求**。
+适用通常的[速率限制](/radeon-cloud-docs/zh-cn/api/rate-limits/)，包括**每个 API Key 最多 8 个并发请求**。
 TBD（如有长提示规则请补充，否则删除本句）。
 
 ### 思考

@@ -45,7 +45,7 @@ In pts per million tokens. See [Usage and quota](/radeon-cloud-docs/api/usage/).
 
 ### Limits
 
-The usual [rate limits](/radeon-cloud-docs/api/rate-limits/) apply, including **TBD concurrent requests
+The usual [rate limits](/radeon-cloud-docs/api/rate-limits/) apply, including **8 concurrent requests
 per API key**. TBD(any long-prompt rule, or remove this sentence).
 
 ### Thinking
