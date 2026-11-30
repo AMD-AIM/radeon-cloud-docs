@@ -20,7 +20,7 @@ sidebar:
 
 **新增：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/)**（2026-11-29），速度快的纯文本模型，默认开启思考。
 
-**新增：[Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/)**（TBD 日期），TBD（一句话简介）。
+**新增：[Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/)**（TBD 日期），默认开启思考的小型 MoE 文本模型。
 
 **新增：[Gemma-4-31B-IT](/radeon-cloud-docs/zh-cn/models/gemma-4-31b-it/)。** 下面各表也补上了
 [MiniCPM-V-4.7-1B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-1b/) 和
@@ -61,7 +61,7 @@ sidebar:
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/zh-cn/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/zh-cn/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
-| [Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/) | TBD | TBD | TBD |
+| [Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/) | TBD | ❌ | ✅ |
 | [GLM-5.3-Flash](/radeon-cloud-docs/zh-cn/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/zh-cn/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/zh-cn/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -121,7 +121,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
-| Inkling-2-Mini | TBD |
+| Inkling-2-Mini | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
@@ -172,7 +172,7 @@ GLM-5.3-Flash 用 `high`，DeepSeek 系列 `xhigh`、`max`、`high` 都收，彼
 | DeepSeek-V4.1-Flash | 不思考 | ✅ |
 | Qwen3.8-27B | **照样思考** | ❌ |
 | Qwen3.8-Flash-Next | **照样思考** | ❌ |
-| Inkling-2-Mini | TBD | TBD |
+| Inkling-2-Mini | **照样思考** | TBD |
 | GLM-5.3-Flash | **照样思考** | ❌ |
 | MiMo-V2.6-Flash | **照样思考** | ❌ |
 | MiniCPM5-2B | 不思考 | ❌ |

@@ -76,7 +76,7 @@ MiniCPM-V-4.7-1B、MiniCPM-V-4.7-35B-A3B 和 Gemma-4-31B-IT 的这些 usage 字�
 | DeepSeek-V4.1-Flash | 不思考 |
 | Qwen3.8-27B | **照样思考**，默认档位是 `xhigh` |
 | Qwen3.8-Flash-Next | **照样思考**；发 `none` 可关闭 |
-| Inkling-2-Mini | TBD |
+| Inkling-2-Mini | **照样思考**；发 `none` 可关闭 |
 | GLM-5.3-Flash | **照样思考** |
 | MiMo-V2.6-Flash | **照样思考**，传 `none` 也关不掉 |
 | MiniCPM5-2B | 不思考 |
@@ -95,7 +95,7 @@ MiniCPM-V-4.7-1B、MiniCPM-V-4.7-35B-A3B 和 Gemma-4-31B-IT 的这些 usage 字�
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
-| Inkling-2-Mini | TBD |
+| Inkling-2-Mini | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | 任何取值都接受，但不起作用 |
 | MiniCPM5-2B | 不适用，直接给出答案 |

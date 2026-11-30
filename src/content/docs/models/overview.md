@@ -21,7 +21,7 @@ Behaviour can change when a model moves to a different inference engine.
 
 **New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (2026-11-29), a fast text model with thinking on by default.
 
-**New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)** (TBD date), TBD(one-line summary).
+**New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)** (TBD date), a small mixture-of-experts text model with thinking on by default.
 
 **New: [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/).** The tables below now also
 cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
@@ -64,7 +64,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
-| [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | TBD | TBD | TBD |
+| [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | TBD | ❌ | ✅ |
 | [GLM-5.3-Flash](/radeon-cloud-docs/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -126,7 +126,7 @@ The accepted tiers differ per model:
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
-| Inkling-2-Mini | TBD |
+| Inkling-2-Mini | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
@@ -183,7 +183,7 @@ against the table above.
 | DeepSeek-V4.1-Flash | does not think | ✅ |
 | Qwen3.8-27B | **thinks anyway** | ❌ |
 | Qwen3.8-Flash-Next | **thinks anyway** | ❌ |
-| Inkling-2-Mini | TBD | TBD |
+| Inkling-2-Mini | **thinks anyway** | TBD |
 | GLM-5.3-Flash | **thinks anyway** | ❌ |
 | MiMo-V2.6-Flash | **thinks anyway** | ❌ |
 | MiniCPM5-2B | does not think | ❌ |
