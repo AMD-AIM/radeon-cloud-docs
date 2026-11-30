@@ -85,6 +85,9 @@ model accepts is a single `system` message at index `0`, with the role spelled `
 
 Supported: put an `image_url` content part in the `content` array.
 
+Send images as base64 data URLs in `image_url.url`, e.g. `data:image/png;base64,…` (PNG, JPEG or
+WebP). http(s) image URLs are not supported and return `400`.
+
 - Each image counts toward the prompt tokens, about 230–250 tokens per image in tests, and is billed
   at the input rate.
 - Images count toward the 131,072-token context.
