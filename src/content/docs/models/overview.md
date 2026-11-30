@@ -21,7 +21,7 @@ Behaviour can change when a model moves to a different inference engine.
 
 **New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (2026-11-29), a fast text model with thinking on by default.
 
-**New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)**, a small mixture-of-experts text model with thinking on by default.
+**New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)**, a small mixture-of-experts model with image input and thinking on by default.
 
 **New: [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/).** The tables below now also
 cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
@@ -64,7 +64,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
-| [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | 131,072 | ❌ | ✅ |
+| [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
 | [GLM-5.3-Flash](/radeon-cloud-docs/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -268,6 +268,7 @@ These chat models take images; put an `image_url` content part in the `content` 
 | MiniCPM-V-4.7-1B | `usage.prompt_tokens_details.image_tokens` |
 | MiniCPM-V-4.7-35B-A3B | `usage.prompt_tokens_details.image_tokens` |
 | Gemma-4-31B-IT | not verified |
+| Inkling-2-Mini | not verified |
 
 :::caution[Qwen3.8-27B nested the image count one level deeper]
 On its earlier deployment, Qwen3.8-27B reported `prompt_tokens_details.multimodal_tokens.image`

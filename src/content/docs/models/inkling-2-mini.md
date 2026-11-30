@@ -1,6 +1,6 @@
 ---
 title: Inkling-2-Mini
-description: "Thinking Machines' Inkling-2-Mini on AMD Radeon GPUs: a small mixture-of-experts text model with thinking on by default."
+description: "Thinking Machines' Inkling-2-Mini on AMD Radeon GPUs: a small mixture-of-experts model that takes text and images, with thinking on by default."
 sidebar:
   order: 6
 ---
@@ -14,7 +14,8 @@ sidebar:
 ## About the model
 
 Inkling-2-Mini is an open-weight model from Thinking Machines, served here on AMD Radeon GPUs.
-It is a mixture-of-experts model that thinks before it answers unless you turn thinking off.
+It is a mixture-of-experts model that takes text and images and thinks before it answers unless
+you turn thinking off.
 
 | | |
 |---|---|
@@ -32,7 +33,7 @@ Radeon Cloud Global.
 | | |
 |---|---|
 | Context length | 131,072 tokens |
-| Input modalities | text only |
+| Input modalities | text + **images** |
 | Streaming | ✅ |
 | Tool calling | ✅ |
 | JSON output | not verified |
@@ -54,7 +55,8 @@ conversations is not cached and is billed at the full input rate.
 The usual [rate limits](/radeon-cloud-docs/api/rate-limits/) apply, including **8 concurrent requests
 per API key**. This model adds one rule for long prompts:
 
-- **At most one request of 64K (65,536) prompt tokens or more runs at a time per API key**. A second one while the first is still running returns `429` with `Retry-After`.
+- **At most one request of 64K (65,536) prompt tokens or more runs at a time per API key**. Only text
+  tokens count toward this threshold; images don't trigger it. A second one while the first is still running returns `429` with `Retry-After`.
   Shorter requests are not affected.
 
 :::note[The first read of a long prompt is slow]
@@ -81,6 +83,11 @@ model accepts is a single `system` message at index `0`, with the role spelled `
 
 ### Image input
 
-Not supported on this deployment. A request with an `image_url` part returns `400`.
+Supported: put an `image_url` content part in the `content` array.
 
-For images, use a model listed under [Image input](/radeon-cloud-docs/models/overview/#image-input).
+- Each image counts toward the prompt tokens, about 230–250 tokens per image in tests, and is billed
+  at the input rate.
+- Images count toward the 131,072-token context.
+- Images are not cached: repeating the same image in a later request is billed again in full.
+
+Where image usage is reported in `usage` has not been verified on this model.

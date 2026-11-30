@@ -1,6 +1,6 @@
 ---
 title: Inkling-2-Mini
-description: Thinking Machines 的 Inkling-2-Mini，运行在 AMD Radeon GPU 上：小型 MoE 文本模型，默认开启思考。
+description: Thinking Machines 的 Inkling-2-Mini，运行在 AMD Radeon GPU 上：小型 MoE 模型，支持文本和图片输入，默认开启思考。
 sidebar:
   order: 6
 ---
@@ -14,7 +14,7 @@ sidebar:
 ## 模型简介
 
 Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行在 AMD Radeon GPU 上。
-它是 MoE 模型，除非关闭思考，它会先思考再回答。
+它是 MoE 模型，接受文本和图片输入；除非关闭思考，它会先思考再回答。
 
 | | |
 |---|---|
@@ -31,7 +31,7 @@ Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行�
 | | |
 |---|---|
 | 上下文长度 | 131,072 token |
-| 输入模态 | 仅文本 |
+| 输入模态 | 文本 + **图片** |
 | 流式输出 | ✅ |
 | 工具调用 | ✅ |
 | JSON 输出 | 未核实 |
@@ -51,7 +51,7 @@ Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行�
 
 适用通常的[速率限制](/radeon-cloud-docs/zh-cn/api/rate-limits/)，包括**每个 API Key 最多 8 个并发请求**。本模型对长提示另有一条规则：
 
-- **每个 API Key 同一时间最多运行一个 64K（65,536）token 及以上提示的请求**。
+- **每个 API Key 同一时间最多运行一个 64K（65,536）token 及以上提示的请求**。只统计文本 token，图片不会触发这条规则。
   第一个还在运行时再发第二个，会返回 `429` 和 `Retry-After`。较短的请求不受影响。
 
 :::note[首次读取长提示较慢]
@@ -72,6 +72,10 @@ Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行�
 
 ### 图片输入
 
-本部署不支持。带 `image_url` 的请求会返回 `400`。
+支持：在 `content` 数组里放一个 `image_url` 内容块。
 
-需要图片输入，请用[图片输入](/radeon-cloud-docs/zh-cn/models/overview/#图片输入)一节列出的模型。
+- 每张图片计入提示 token，实测每张约 230–250 token，按输入单价计费。
+- 图片计入 131,072 token 的上下文。
+- 图片不会被缓存：后续请求重复发送同一张图片会再次全额计费。
+
+图片用量在 `usage` 中所在的字段尚未在本模型上核实。
