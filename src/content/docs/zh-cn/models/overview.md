@@ -20,6 +20,8 @@ sidebar:
 
 **新增：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/)**（2026-11-29），速度快的纯文本模型，默认开启思考。
 
+**新增：[Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/)**（TBD 日期），TBD（一句话简介）。
+
 **新增：[Gemma-4-31B-IT](/radeon-cloud-docs/zh-cn/models/gemma-4-31b-it/)。** 下面各表也补上了
 [MiniCPM-V-4.7-1B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-1b/) 和
 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-35b-a3b/)。
@@ -59,6 +61,7 @@ sidebar:
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/zh-cn/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/zh-cn/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
+| [Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/) | TBD | TBD | TBD |
 | [GLM-5.3-Flash](/radeon-cloud-docs/zh-cn/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/zh-cn/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/zh-cn/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -88,6 +91,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | DeepSeek-V4.1-Flash | 0.28 | 0.56 | 0.0056 |
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
+| Inkling-2-Mini | TBD | TBD | TBD |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
 | MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 |
 | MiniCPM5-2B | 0.035 | 0.07 | 0.0007 |
@@ -117,6 +121,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
+| Inkling-2-Mini | TBD |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
@@ -167,6 +172,7 @@ GLM-5.3-Flash 用 `high`，DeepSeek 系列 `xhigh`、`max`、`high` 都收，彼
 | DeepSeek-V4.1-Flash | 不思考 | ✅ |
 | Qwen3.8-27B | **照样思考** | ❌ |
 | Qwen3.8-Flash-Next | **照样思考** | ❌ |
+| Inkling-2-Mini | TBD | TBD |
 | GLM-5.3-Flash | **照样思考** | ❌ |
 | MiMo-V2.6-Flash | **照样思考** | ❌ |
 | MiniCPM5-2B | 不思考 | ❌ |
@@ -200,6 +206,7 @@ Qwen3.8-27B 上，不带 `reasoning_effort` 的请求照样思考，
 | DeepSeek-V4.1-Flash | 位置任意，可多条 | `system` 或 `developer` |
 | Qwen3.8-27B | **可省略；如提供，最多一条且必须在首位** | `system` |
 | Qwen3.8-Flash-Next | 位置任意，可多条 | `system` 或 `developer` |
+| Inkling-2-Mini | TBD | TBD |
 | GLM-5.3-Flash | 位置任意，可多条 | `system` |
 | MiMo-V2.6-Flash | 位置任意，可多条 | `system` 或 `developer` |
 | MiniCPM5-2B | 位置任意，可多条 | `system` |

@@ -21,6 +21,8 @@ Behaviour can change when a model moves to a different inference engine.
 
 **New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (2026-11-29), a fast text model with thinking on by default.
 
+**New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)** (TBD date), TBD(one-line summary).
+
 **New: [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/).** The tables below now also
 cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/models/minicpm-v4-7-35b-a3b/).
@@ -62,6 +64,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
+| [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | TBD | TBD | TBD |
 | [GLM-5.3-Flash](/radeon-cloud-docs/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -92,6 +95,7 @@ unless noted. They can change, so check the model's card for the current values.
 | DeepSeek-V4.1-Flash | 0.28 | 0.56 | 0.0056 |
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
+| Inkling-2-Mini | TBD | TBD | TBD |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
 | MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 |
 | MiniCPM5-2B | 0.035 | 0.07 | 0.0007 |
@@ -122,6 +126,7 @@ The accepted tiers differ per model:
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
+| Inkling-2-Mini | TBD |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
@@ -178,6 +183,7 @@ against the table above.
 | DeepSeek-V4.1-Flash | does not think | ✅ |
 | Qwen3.8-27B | **thinks anyway** | ❌ |
 | Qwen3.8-Flash-Next | **thinks anyway** | ❌ |
+| Inkling-2-Mini | TBD | TBD |
 | GLM-5.3-Flash | **thinks anyway** | ❌ |
 | MiMo-V2.6-Flash | **thinks anyway** | ❌ |
 | MiniCPM5-2B | does not think | ❌ |
@@ -213,6 +219,7 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | DeepSeek-V4.1-Flash | any position, more than one allowed | `system` or `developer` |
 | Qwen3.8-27B | **optional; at most one, and first if present** | `system` |
 | Qwen3.8-Flash-Next | any position, more than one allowed | `system` or `developer` |
+| Inkling-2-Mini | TBD | TBD |
 | GLM-5.3-Flash | any position, more than one allowed | `system` |
 | MiMo-V2.6-Flash | any position, more than one allowed | `system` or `developer` |
 | MiniCPM5-2B | any position, more than one allowed | `system` |
