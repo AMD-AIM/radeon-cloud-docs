@@ -22,7 +22,7 @@ sidebar:
 | 并发请求数 | 每个服务进程 | 共享池 |
 | 并发请求数 | 全平台 | 共享池 |
 
-有一个模型对长提示另有规则：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) 上，每个 API Key、每个账户同一时间最多运行一个 128K（约 131,072）token 及以上（按输入估算）的请求，第二个会返回 `429`、`Retry-After: 30`，错误码为 `large_prompt_concurrency_rate_limit_exceeded`。
+有两个模型对长提示另有规则。[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) 上，每个 API Key、每个账户同一时间最多运行一个 128K（约 131,072）token 及以上（按输入估算）的请求，第二个会返回 `429`、`Retry-After: 30`，错误码为 `large_prompt_concurrency_rate_limit_exceeded`。[Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/) 上的阈值是 64K（65,536）个文本提示 token（图片不计入），按每个 API Key、每个账户限制，第二个会返回同样的 `429`。
 
 ### 网关计量
 
@@ -76,7 +76,7 @@ sidebar:
 | `token_rate_limit_exceeded` | 这个 API Key 每分钟的请求太多。 |
 | `ip_rate_limit_exceeded` | 这个 IP 每分钟的请求太多。 |
 | `token_concurrency_rate_limit_exceeded` | 这个 API Key 同时进行的请求太多。 |
-| `large_prompt_concurrency_rate_limit_exceeded` | 同一 Key 或账户在该模型（Qwen3.8-Flash-Next）上还有一个 128K token 及以上的请求在运行。`Retry-After: 30`。 |
+| `large_prompt_concurrency_rate_limit_exceeded` | 同一 Key 或账户在该模型上还有一个长请求在运行（Qwen3.8-Flash-Next 为 128K token 及以上，Inkling-2-Mini 为 64K）。`Retry-After: 30`。 |
 | `model_concurrency_rate_limit_exceeded` | 这个模型达到了自身的并发上限，其他模型可能还有余量。 |
 | `process_concurrency_rate_limit_exceeded` | 服务进程已满载。 |
 | `global_concurrency_rate_limit_exceeded` | 整个平台已满载。 |

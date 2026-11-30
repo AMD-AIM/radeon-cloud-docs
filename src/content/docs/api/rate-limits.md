@@ -23,7 +23,7 @@ Each request goes through two checks, and it has to pass both. First the platfor
 | Concurrent requests | Per serving process | Shared pool |
 | Concurrent requests | Platform-wide | Shared pool |
 
-One model adds a rule for long prompts: on [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/), at most one request of 128K (about 131,072) tokens or more (estimated input) runs at a time per API key and per account. A second one returns `429` with `Retry-After: 30` and code `large_prompt_concurrency_rate_limit_exceeded`.
+Two models add a rule for long prompts. On [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/), at most one request of 128K (about 131,072) tokens or more (estimated input) runs at a time per API key and per account. A second one returns `429` with `Retry-After: 30` and code `large_prompt_concurrency_rate_limit_exceeded`. On [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) the threshold is 64K (65,536) text prompt tokens (images don't count), per API key and per account; a second one gets the same `429`.
 
 ### Gateway metering
 
@@ -79,7 +79,7 @@ The `code` tells you which gate you hit:
 | `token_rate_limit_exceeded` | Too many requests per minute on this key. |
 | `ip_rate_limit_exceeded` | Too many requests per minute from this IP. |
 | `token_concurrency_rate_limit_exceeded` | Too many requests in flight on this key. |
-| `large_prompt_concurrency_rate_limit_exceeded` | Another request of 128K tokens or more from this key or account is still running on that model (Qwen3.8-Flash-Next). `Retry-After: 30`. |
+| `large_prompt_concurrency_rate_limit_exceeded` | Another long request from this key or account is still running on that model (128K tokens or more on Qwen3.8-Flash-Next, 64K on Inkling-2-Mini). `Retry-After: 30`. |
 | `model_concurrency_rate_limit_exceeded` | That model is at its own concurrency limit. Another model may still have room. |
 | `process_concurrency_rate_limit_exceeded` | The serving process is saturated. |
 | `global_concurrency_rate_limit_exceeded` | The platform is at capacity. |

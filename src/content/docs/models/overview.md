@@ -21,6 +21,8 @@ Behaviour can change when a model moves to a different inference engine.
 
 **New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (2026-11-29), a fast text model with thinking on by default.
 
+**New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)** (2026-11-30), a small mixture-of-experts model with image input and thinking on by default.
+
 **New: [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/).** The tables below now also
 cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/models/minicpm-v4-7-35b-a3b/).
@@ -62,6 +64,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
+| [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
 | [GLM-5.3-Flash](/radeon-cloud-docs/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -92,6 +95,7 @@ unless noted. They can change, so check the model's card for the current values.
 | DeepSeek-V4.1-Flash | 0.28 | 0.56 | 0.0056 |
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
+| Inkling-2-Mini | 0.035 | 0.07 | 0.0007 |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
 | MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 |
 | MiniCPM5-2B | 0.035 | 0.07 | 0.0007 |
@@ -122,6 +126,7 @@ The accepted tiers differ per model:
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
+| Inkling-2-Mini | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
@@ -178,6 +183,7 @@ against the table above.
 | DeepSeek-V4.1-Flash | does not think | ✅ |
 | Qwen3.8-27B | **thinks anyway** | ❌ |
 | Qwen3.8-Flash-Next | **thinks anyway** | ❌ |
+| Inkling-2-Mini | **thinks anyway** | ❌ |
 | GLM-5.3-Flash | **thinks anyway** | ❌ |
 | MiMo-V2.6-Flash | **thinks anyway** | ❌ |
 | MiniCPM5-2B | does not think | ❌ |
@@ -213,6 +219,7 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | DeepSeek-V4.1-Flash | any position, more than one allowed | `system` or `developer` |
 | Qwen3.8-27B | **optional; at most one, and first if present** | `system` |
 | Qwen3.8-Flash-Next | any position, more than one allowed | `system` or `developer` |
+| Inkling-2-Mini | any position, more than one allowed | `system` or `developer` |
 | GLM-5.3-Flash | any position, more than one allowed | `system` |
 | MiMo-V2.6-Flash | any position, more than one allowed | `system` or `developer` |
 | MiniCPM5-2B | any position, more than one allowed | `system` |
@@ -220,7 +227,7 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | MiniCPM-V-4.7-35B-A3B | **optional; at most one, and first if present** | `system` |
 | Gemma-4-31B-IT | one, first; other placements not verified | `system` |
 
-The three DeepSeek models, MiMo-V2.6-Flash and Qwen3.8-Flash-Next accept `developer` as an alias for `system`.
+The three DeepSeek models, MiMo-V2.6-Flash, Qwen3.8-Flash-Next and Inkling-2-Mini accept `developer` as an alias for `system`.
 Qwen3.8-27B rejects it with `Unexpected message role.`, and GLM-5.3-Flash and
 MiniCPM5-2B reject it with a deserialisation error naming the offending index:
 
@@ -261,6 +268,7 @@ These chat models take images; put an `image_url` content part in the `content` 
 | MiniCPM-V-4.7-1B | `usage.prompt_tokens_details.image_tokens` |
 | MiniCPM-V-4.7-35B-A3B | `usage.prompt_tokens_details.image_tokens` |
 | Gemma-4-31B-IT | not verified |
+| Inkling-2-Mini | counted in `usage.prompt_tokens`, up to about 250 per image |
 
 :::caution[Qwen3.8-27B nested the image count one level deeper]
 On its earlier deployment, Qwen3.8-27B reported `prompt_tokens_details.multimodal_tokens.image`
