@@ -109,6 +109,14 @@ same request, they use different `code` values for the same condition, and the p
 is nested under `detail`.
 :::
 
+### Time limits
+
+A non-streaming request that runs longer than about 10 minutes is ended. Streams can run up to
+about 30 minutes. For long prompts or long outputs, use `stream: true`.
+
+Many OpenAI-compatible SDKs also default to a 10-minute client timeout; raise it if you stream long
+responses.
+
 ## Model services on instances
 
 None of the above applies. A model service on your instance has no gateway in front of it: the proxy checks
