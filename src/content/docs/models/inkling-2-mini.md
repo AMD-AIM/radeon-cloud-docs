@@ -33,6 +33,7 @@ Radeon Cloud Global.
 | | |
 |---|---|
 | Context length | 131,072 tokens |
+| Max output | 32,768 tokens |
 | Input modalities | text + **images** |
 | Streaming | ✅ |
 | Tool calling | ✅ |
@@ -85,11 +86,17 @@ model accepts is a single `system` message at index `0`, with the role spelled `
 
 Supported: put an `image_url` content part in the `content` array.
 
-Send images as base64 data URLs in `image_url.url`, e.g. `data:image/png;base64,…` (PNG, JPEG or
-WebP). http(s) image URLs are not supported and return `400`.
+Send images as base64 data URLs in `image_url.url`, e.g. `data:image/png;base64,…`. http(s) image
+URLs, file paths, and audio or file content parts are not supported and return `400`.
 
-- Each image counts toward the prompt tokens, about 230–250 tokens per image in tests, and is billed
-  at the input rate.
+| | |
+|---|---|
+| Formats | JPEG, PNG, GIF, BMP, WebP, TIFF, AVIF |
+| Per image | up to 20 MiB |
+| Per request | up to 8 images, 40 MiB of images in total |
+
+- Images are scaled down to at most 0.8 megapixels. Each counts as about 230–250 input tokens and is
+  billed at the input rate.
 - Images count toward the 131,072-token context.
 - Images are not cached: repeating the same image in a later request is billed again in full.
 

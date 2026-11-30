@@ -31,6 +31,7 @@ Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行�
 | | |
 |---|---|
 | 上下文长度 | 131,072 token |
+| 最大输出 | 32,768 token |
 | 输入模态 | 文本 + **图片** |
 | 流式输出 | ✅ |
 | 工具调用 | ✅ |
@@ -74,9 +75,15 @@ Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行�
 
 支持：在 `content` 数组里放一个 `image_url` 内容块。
 
-图片须以 base64 data URL 放在 `image_url.url` 中，例如 `data:image/png;base64,…`（PNG、JPEG 或 WebP）。不支持 http(s) 图片链接，会返回 `400`。
+图片须以 base64 data URL 放在 `image_url.url` 中，例如 `data:image/png;base64,…`。不支持 http(s) 图片链接、文件路径，以及音频或文件类内容块，会返回 `400`。
 
-- 每张图片计入提示 token，实测每张约 230–250 token，按输入单价计费。
+| | |
+|---|---|
+| 格式 | JPEG、PNG、GIF、BMP、WebP、TIFF、AVIF |
+| 单张图片 | 最大 20 MiB |
+| 单个请求 | 最多 8 张图片，图片合计最大 40 MiB |
+
+- 图片会缩放到最多 0.8 百万像素，每张约计 230–250 个输入 token，按输入单价计费。
 - 图片计入 131,072 token 的上下文。
 - 图片不会被缓存：后续请求重复发送同一张图片会再次全额计费。
 
