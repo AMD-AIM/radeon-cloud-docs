@@ -31,7 +31,7 @@ Radeon Cloud Global.
 
 | | |
 |---|---|
-| Context length | TBD tokens |
+| Context length | 131,072 tokens |
 | Max output | TBD tokens |
 | Input modalities | text only |
 | Streaming | TBD |
@@ -48,10 +48,23 @@ In pts per million tokens. See [Usage and quota](/radeon-cloud-docs/api/usage/).
 |---:|---:|---:|
 | 0.035 | 0.0007 | 0.07 |
 
+Only continuations of the same conversation are cached. A system prompt shared across different
+conversations is not cached and is billed at the full input rate.
+
 ### Limits
 
 The usual [rate limits](/radeon-cloud-docs/api/rate-limits/) apply, including **8 concurrent requests
-per API key**. TBD(any long-prompt rule, or remove this sentence).
+per API key**. This model adds one rule for long prompts:
+
+- **At most one request of 64K (65,536) prompt tokens or more runs at a time per API key** (TBD: also
+  per account). A second one while the first is still running returns `429` with `Retry-After`
+  (TBD: value and error code). Shorter requests are not affected.
+
+:::note[The first read of a long prompt is slow]
+A new prompt of about 40K tokens takes about 30 seconds to the first token, and one close to 128K
+about 2–3 minutes. Follow-up turns in the same conversation reuse the cache and usually start within
+1 second. Set client timeouts to 300 seconds or more.
+:::
 
 ### Thinking
 
