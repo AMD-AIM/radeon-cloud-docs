@@ -23,7 +23,7 @@ Each request goes through two checks, and it has to pass both. First the platfor
 | Concurrent requests | Per serving process | Shared pool |
 | Concurrent requests | Platform-wide | Shared pool |
 
-Two models add a rule for long prompts. On [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/), at most one request of 128K (about 131,072) tokens or more (estimated input) runs at a time per API key and per account. A second one returns `429` with `Retry-After: 30` and code `large_prompt_concurrency_rate_limit_exceeded`. On [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) the threshold is 64K (65,536) prompt tokens, per API key (TBD: also per account); a second one returns `429` with `Retry-After` (TBD: value and code).
+Two models add a rule for long prompts. On [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/), at most one request of 128K (about 131,072) tokens or more (estimated input) runs at a time per API key and per account. A second one returns `429` with `Retry-After: 30` and code `large_prompt_concurrency_rate_limit_exceeded`. On [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) the threshold is 64K (65,536) prompt tokens, per API key; a second one returns `429` with `Retry-After`.
 
 ### Gateway metering
 

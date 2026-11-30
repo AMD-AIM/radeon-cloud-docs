@@ -31,13 +31,11 @@ Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行�
 | | |
 |---|---|
 | 上下文长度 | 131,072 token |
-| 最大输出 | TBD token |
 | 输入模态 | 仅文本 |
-| 流式输出 | TBD |
+| 流式输出 | ✅ |
 | 工具调用 | ✅ |
-| JSON 输出 | TBD `json_object` |
+| JSON 输出 | 未核实 |
 | 思考 | ✅ ——**默认开启**；`none` 可关闭 |
-| 上线日期 | TBD |
 
 ### 用量费率
 
@@ -53,11 +51,11 @@ Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行�
 
 适用通常的[速率限制](/radeon-cloud-docs/zh-cn/api/rate-limits/)，包括**每个 API Key 最多 8 个并发请求**。本模型对长提示另有一条规则：
 
-- **每个 API Key 同一时间最多运行一个 64K（65,536）token 及以上提示的请求**（TBD：是否也按账户限制）。
-  第一个还在运行时再发第二个，会返回 `429` 和 `Retry-After`（TBD：取值和错误码）。较短的请求不受影响。
+- **每个 API Key 同一时间最多运行一个 64K（65,536）token 及以上提示的请求**。
+  第一个还在运行时再发第二个，会返回 `429` 和 `Retry-After`。较短的请求不受影响。
 
 :::note[首次读取长提示较慢]
-约 4 万 token 的新提示首个 token 约需 28 秒，接近 13 万 token 时需数分钟；同一对话的后续轮次会复用缓存，约 0.6 秒开始返回。长提示建议使用流式输出（stream），客户端超时设为 600 秒以上；非流式请求整体上限约 10 分钟。
+约 4.1 万 token 的新提示首个 token 约需 28 秒，约 12.5 万 token 时约需 2 分钟；同一对话的后续轮次会复用缓存，约 0.5 秒开始返回。长提示建议使用流式输出（stream），客户端超时设为 600 秒以上；非流式请求整体上限约 10 分钟。
 :::
 
 ### 思考
@@ -66,14 +64,14 @@ Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行�
 
 `reasoning_effort` 接受 `none` `minimal` `low` `medium` `high` `xhigh` `max`，其他取值返回 `400`。要跳过思考，请发 `none`。
 
-思考 token 数所在字段：TBD。
+思考 token 数所在的字段尚未在本模型上核实。
 
 ### `messages`
 
-TBD（`system` 消息的位置规则，以及是否接受 `developer`）。
+`system` 消息的位置规则和 `developer` 角色尚未在本模型上核实。所有模型都接受的写法是：在开头放一条 `system` 消息，角色名写 `system`。
 
 ### 图片输入
 
-本部署不支持。带 `image_url` 的请求会返回 `400`（具体报错：TBD）。
+本部署不支持。带 `image_url` 的请求会返回 `400`。
 
 需要图片输入，请用[图片输入](/radeon-cloud-docs/zh-cn/models/overview/#图片输入)一节列出的模型。

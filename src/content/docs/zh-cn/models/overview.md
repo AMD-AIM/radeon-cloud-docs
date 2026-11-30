@@ -20,7 +20,7 @@ sidebar:
 
 **新增：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/)**（2026-11-29），速度快的纯文本模型，默认开启思考。
 
-**新增：[Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/)**（TBD 日期），默认开启思考的小型 MoE 文本模型。
+**新增：[Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/)**，默认开启思考的小型 MoE 文本模型。
 
 **新增：[Gemma-4-31B-IT](/radeon-cloud-docs/zh-cn/models/gemma-4-31b-it/)。** 下面各表也补上了
 [MiniCPM-V-4.7-1B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-1b/) 和
@@ -172,7 +172,7 @@ GLM-5.3-Flash 用 `high`，DeepSeek 系列 `xhigh`、`max`、`high` 都收，彼
 | DeepSeek-V4.1-Flash | 不思考 | ✅ |
 | Qwen3.8-27B | **照样思考** | ❌ |
 | Qwen3.8-Flash-Next | **照样思考** | ❌ |
-| Inkling-2-Mini | **照样思考** | TBD |
+| Inkling-2-Mini | **照样思考** | 未核实 |
 | GLM-5.3-Flash | **照样思考** | ❌ |
 | MiMo-V2.6-Flash | **照样思考** | ❌ |
 | MiniCPM5-2B | 不思考 | ❌ |
@@ -206,7 +206,7 @@ Qwen3.8-27B 上，不带 `reasoning_effort` 的请求照样思考，
 | DeepSeek-V4.1-Flash | 位置任意，可多条 | `system` 或 `developer` |
 | Qwen3.8-27B | **可省略；如提供，最多一条且必须在首位** | `system` |
 | Qwen3.8-Flash-Next | 位置任意，可多条 | `system` 或 `developer` |
-| Inkling-2-Mini | TBD | TBD |
+| Inkling-2-Mini | 未核实 | 未核实 |
 | GLM-5.3-Flash | 位置任意，可多条 | `system` |
 | MiMo-V2.6-Flash | 位置任意，可多条 | `system` 或 `developer` |
 | MiniCPM5-2B | 位置任意，可多条 | `system` |

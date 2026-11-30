@@ -32,13 +32,11 @@ Radeon Cloud Global.
 | | |
 |---|---|
 | Context length | 131,072 tokens |
-| Max output | TBD tokens |
 | Input modalities | text only |
-| Streaming | TBD |
+| Streaming | ✅ |
 | Tool calling | ✅ |
-| JSON output | TBD `json_object` |
+| JSON output | not verified |
 | Thinking | ✅ — **on by default**; `none` turns it off |
-| Available since | TBD |
 
 ### Usage rates
 
@@ -56,14 +54,13 @@ conversations is not cached and is billed at the full input rate.
 The usual [rate limits](/radeon-cloud-docs/api/rate-limits/) apply, including **8 concurrent requests
 per API key**. This model adds one rule for long prompts:
 
-- **At most one request of 64K (65,536) prompt tokens or more runs at a time per API key** (TBD: also
-  per account). A second one while the first is still running returns `429` with `Retry-After`
-  (TBD: value and error code). Shorter requests are not affected.
+- **At most one request of 64K (65,536) prompt tokens or more runs at a time per API key**. A second one while the first is still running returns `429` with `Retry-After`.
+  Shorter requests are not affected.
 
 :::note[The first read of a long prompt is slow]
-A new prompt of about 40K tokens takes about 28 seconds to the first token, and one close to 128K
-several minutes. Follow-up turns in the same conversation reuse the cache and start in about
-0.6 seconds. For long prompts use streaming and a client timeout of 600 seconds or more; non-streaming
+A new prompt of about 41K tokens takes about 28 seconds to the first token, and one of about 125K
+about 2 minutes. Follow-up turns in the same conversation reuse the cache and start in about
+0.5 seconds. For long prompts use streaming and a client timeout of 600 seconds or more; non-streaming
 requests are capped at about 10 minutes overall.
 :::
 
@@ -75,14 +72,15 @@ requests are capped at about 10 minutes overall.
 `reasoning_effort` accepts `none` `minimal` `low` `medium` `high` `xhigh` `max`; any other value
 returns `400`. To skip thinking, send `none`.
 
-Where the thinking token count is reported: TBD.
+Where the thinking token count is reported has not been verified on this model.
 
 ### `messages`
 
-TBD(`system` placement rules and whether `developer` is accepted).
+`system` placement and the `developer` role have not been verified on this model. The shape every
+model accepts is a single `system` message at index `0`, with the role spelled `system`.
 
 ### Image input
 
-Not supported on this deployment. A request with an `image_url` part returns `400` (exact message: TBD).
+Not supported on this deployment. A request with an `image_url` part returns `400`.
 
 For images, use a model listed under [Image input](/radeon-cloud-docs/models/overview/#image-input).
