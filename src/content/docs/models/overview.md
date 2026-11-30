@@ -95,7 +95,7 @@ unless noted. They can change, so check the model's card for the current values.
 | DeepSeek-V4.1-Flash | 0.28 | 0.56 | 0.0056 |
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
-| Inkling-2-Mini | TBD | TBD | TBD |
+| Inkling-2-Mini | 0.035 | 0.07 | 0.0007 |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
 | MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 |
 | MiniCPM5-2B | 0.035 | 0.07 | 0.0007 |

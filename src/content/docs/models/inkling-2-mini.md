@@ -46,7 +46,7 @@ In pts per million tokens. See [Usage and quota](/radeon-cloud-docs/api/usage/).
 
 | Input | Cache read | Output |
 |---:|---:|---:|
-| TBD | TBD | TBD |
+| 0.035 | 0.0007 | 0.07 |
 
 ### Limits
 
