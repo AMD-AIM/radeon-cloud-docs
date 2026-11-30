@@ -61,9 +61,9 @@ per API key**. This model adds one rule for long prompts:
   (TBD: value and error code). Shorter requests are not affected.
 
 :::note[The first read of a long prompt is slow]
-A new prompt of about 40K tokens takes about 30 seconds to the first token, and one close to 128K
-about 2–3 minutes. Follow-up turns in the same conversation reuse the cache and usually start within
-1 second. Set client timeouts to 300 seconds or more.
+A new prompt of about 40K tokens takes about 28 seconds to the first token, and one close to 128K
+several minutes. Follow-up turns in the same conversation reuse the cache and start in about
+0.6 seconds. Set client timeouts to 300 seconds or more.
 :::
 
 ### Thinking
