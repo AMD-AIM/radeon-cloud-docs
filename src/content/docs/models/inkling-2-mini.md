@@ -116,4 +116,6 @@ URLs, file paths, and audio or file content parts are not supported and return `
 - Images are scaled down to at most 0.8 megapixels. Each costs up to about 250 input tokens; small
   images cost less. Image tokens are counted in `usage.prompt_tokens` and billed at the input rate.
 - Images count toward the 131,072-token context.
-- Images are not cached: repeating the same image in a later request is billed again in full.
+- Requests that contain images get no prompt-cache discount or speed-up. Once a conversation
+  includes an image, every later turn is processed and billed at the full input price. For long agent
+  sessions, avoid re-sending screenshots in the history where you can.
