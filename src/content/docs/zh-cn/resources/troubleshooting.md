@@ -139,12 +139,12 @@ python -c "import torch; print(torch.cuda.is_available(), torch.version.hip)"
 
 ### ComfyUI 生成几次后图片变黑或空白
 
-当前镜像所用的 ROCm 运行时有一个已知问题：ComfyUI 默认开启的动态显存（dynamic VRAM）在显存紧张时，可能让生成几次后的图片变黑或空白。在平台镜像更新修复之前：
+使用当前镜像时，ComfyUI 生成几次后的图片可能变黑或空白。在平台镜像更新修复之前：
 
 - 用 `--disable-dynamic-vram` 启动 ComfyUI，例如在 ComfyUI 镜像上运行 `comfyui-start --disable-dynamic-vram`，自己部署的 ComfyUI 运行 `python3 main.py --listen 0.0.0.0 --port 8188 --disable-dynamic-vram`；
 - 或者出现问题时重启 ComfyUI。
 
-这个参数会降低一些速度（我们实测每个任务约慢 30%），只在遇到这个问题时使用。ComfyUI 模板的 Notebook 已默认带上这个参数。
+这个参数会让 ComfyUI 稍慢一些，只在遇到这个问题时使用。ComfyUI 模板的 Notebook 已默认带上这个参数。
 
 ## 隧道
 
