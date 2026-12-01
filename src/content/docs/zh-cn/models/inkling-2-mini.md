@@ -99,4 +99,4 @@ The requested max_tokens (32769) exceeds the maximum output tokens allowed for m
 
 - 图片会缩放到最多 0.8 百万像素，每张最多约 250 个输入 token，小图更少。图片 token 计入 `usage.prompt_tokens`，按输入单价计费。
 - 图片计入 131,072 token 的上下文。
-- 图片不会被缓存：后续请求重复发送同一张图片会再次全额计费。
+- 含图片的请求不享受提示缓存折扣和加速；对话中一旦带入图片，此后每一轮都按完整输入处理和计费。长对话/Agent 场景尽量不要在历史里反复携带截图。
