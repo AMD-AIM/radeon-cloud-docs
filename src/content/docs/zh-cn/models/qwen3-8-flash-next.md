@@ -32,7 +32,7 @@ sidebar:
 | 输入模态 | 仅文本 |
 | 流式输出 | ✅ |
 | 工具调用 | ✅ |
-| JSON 输出 | ✅ `json_object` |
+| JSON 输出 | ✅ `json_object`（不能与 `tools` 同时使用） |
 | 思考 | ✅ ——**默认开启**；`none` 可关闭 |
 | 上线日期 | 2026-11-29 |
 
@@ -52,6 +52,11 @@ sidebar:
 - **每个 API Key、每个账户同一时间最多运行一个 128K（约 131,072）token 及以上（按输入估算）的请求。**
   第一个还在运行时再发第二个，会返回 `429`、`Retry-After: 30`，错误码为
   `large_prompt_concurrency_rate_limit_exceeded`。较短的请求不受影响。
+
+另外两点：
+
+- **输出长度：** 不设置 `max_tokens` 时，输出默认最多 32,768 token（`finish_reason` 为 `length`）。需要更长输出时请显式设置 `max_tokens`，不超过模型的最大输出。
+- **结构化输出与工具调用：** `response_format`（结构化输出）不能与 `tools` 同时使用，会返回 `400`（`structured response_format with tools/MCP is not supported`）；如需工具调用，请去掉 `response_format`，或在提示词中说明 JSON 格式。
 
 ### 思考
 
