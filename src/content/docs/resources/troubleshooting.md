@@ -139,15 +139,15 @@ If `torch.version.hip` is `None`, a CUDA build of PyTorch has replaced the ROCm 
 
 ### ComfyUI images turn black or empty after a few generations
 
-With the current images, ComfyUI output can turn black or empty after a few generations. Until a
-platform image update fixes it:
+ComfyUI output can turn black or empty after a few generations. The current ComfyUI image already
+avoids this. If you run your own ComfyUI on another image, or launch an older saved template:
 
 - Start ComfyUI with `--disable-dynamic-vram`, for example
   `comfyui-start --disable-dynamic-vram` on the ComfyUI image, or
   `python3 main.py --listen 0.0.0.0 --port 8188 --disable-dynamic-vram` for your own ComfyUI.
 - Or restart ComfyUI when it happens.
 
-The flag makes ComfyUI somewhat slower, so use it only if you see the problem. The ComfyUI template's notebook already starts ComfyUI with it.
+The flag makes ComfyUI somewhat slower, so use it only if you see the problem.
 
 ## Tunnels
 
