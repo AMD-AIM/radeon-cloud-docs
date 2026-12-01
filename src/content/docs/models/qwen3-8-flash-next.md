@@ -34,7 +34,7 @@ Radeon Cloud Global.
 | Input modalities | text only |
 | Streaming | ✅ |
 | Tool calling | ✅ |
-| JSON output | ✅ `json_object` |
+| JSON output | ✅ `json_object` (not together with `tools`) |
 | Thinking | ✅ — **on by default**; `none` turns it off |
 | Available since | 2026-11-29 |
 
@@ -54,6 +54,14 @@ per API key**. This model adds one rule for long prompts:
 - **At most one request of 128K (about 131,072) tokens or more (estimated input) runs at a time per API key and per
   account.** A second one while the first is still running returns `429` with `Retry-After: 30` and code
   `large_prompt_concurrency_rate_limit_exceeded`. Shorter requests are not affected.
+
+Two more things to know:
+
+- **Output length:** if `max_tokens` is not set, output stops at 32,768 tokens by default
+  (`finish_reason: "length"`). Set `max_tokens` explicitly for longer output, up to the model's maximum.
+- **Structured output and tools:** `response_format` (structured output) can't be combined with
+  `tools`; the request returns `400` (`structured response_format with tools/MCP is not supported`).
+  For tool calls, drop `response_format` or describe the JSON format in the prompt.
 
 ### Thinking
 
