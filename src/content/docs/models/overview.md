@@ -21,7 +21,7 @@ Behaviour can change when a model moves to a different inference engine.
 
 **New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (2026-11-29), a fast text model with thinking on by default.
 
-**New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)** (2026-11-30), a small mixture-of-experts model with image input and thinking on by default.
+**New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)** (2026-11-30), TF's vision model: charts, invoices, screenshots and photos, fast and low-cost.
 
 **New: [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/).** The tables below now also
 cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
