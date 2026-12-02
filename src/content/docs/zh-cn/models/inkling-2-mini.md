@@ -1,6 +1,6 @@
 ---
 title: Inkling-2-Mini
-description: Thinking Machines 的 Inkling-2-Mini，运行在 AMD Radeon GPU 上：小型 MoE 模型，支持文本和图片输入，默认开启思考。
+description: TF 上的看图模型：读图表、发票、截图、照片，速度快、价格低。Thinking Machines 的 Inkling-2-Mini，运行在 AMD Radeon GPU 上。
 sidebar:
   order: 6
 ---
@@ -12,6 +12,8 @@ sidebar:
 </div>
 
 ## 模型简介
+
+**TF 上的看图模型：读图表、发票、截图、照片，速度快、价格低。**
 
 Inkling-2-Mini 是 Thinking Machines 发布的开放权重模型，这里运行在 AMD Radeon GPU 上。
 它是 MoE 模型，接受文本和图片输入；除非关闭思考，它会先思考再回答。
@@ -100,3 +102,54 @@ The requested max_tokens (32769) exceeds the maximum output tokens allowed for m
 - 图片会缩放到最多 0.8 百万像素，每张最多约 250 个输入 token，小图更少。图片 token 计入 `usage.prompt_tokens`，按输入单价计费。
 - 图片计入 131,072 token 的上下文。
 - 含图片的请求不享受提示缓存折扣和加速；对话中一旦带入图片，此后每一轮都按完整输入处理和计费。长对话/Agent 场景尽量不要在历史里反复携带截图。
+
+### 发送图片（base64）
+
+**curl。** 把本地文件编码后放进 data URL：
+
+```bash
+IMG=$(base64 -w0 chart.png)   # macOS：IMG=$(base64 -i chart.png | tr -d '\n')
+curl https://developer.amd.com.cn/radeon/api/v1/chat/completions \
+  -H "Authorization: Bearer $RADEON_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Inkling-2-Mini",
+    "messages": [{"role": "user", "content": [
+      {"type": "text", "text": "这张图表说明了什么？"},
+      {"type": "image_url", "image_url": {"url": "data:image/png;base64,'"$IMG"'"}}
+    ]}]
+  }'
+```
+
+图片较大时命令行可能过长，可以把 JSON 请求体写入文件，再用 `-d @body.json` 发送。
+
+**Python（openai SDK）。** 读取文件、编码，再作为 data URL 发送：
+
+```python
+import base64, os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://developer.amd.com.cn/radeon/api/v1",
+                api_key=os.environ["RADEON_API_KEY"])
+
+with open("invoice.jpg", "rb") as f:
+    b64 = base64.b64encode(f.read()).decode()
+
+resp = client.chat.completions.create(
+    model="Inkling-2-Mini",
+    messages=[{"role": "user", "content": [
+        {"type": "text", "text": "列出发票明细和总金额。"},
+        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
+    ]}],
+)
+print(resp.choices[0].message.content)
+```
+
+如果图片在网上，请自己下载后再编码，接口不会代为抓取链接：
+
+```python
+import requests
+b64 = base64.b64encode(requests.get("https://example.com/photo.png", timeout=30).content).decode()
+```
+
+data URL 中的类型请与图片一致（`image/png`、`image/jpeg`、`image/webp` 等）。

@@ -1,6 +1,6 @@
 ---
 title: Inkling-2-Mini
-description: "Thinking Machines' Inkling-2-Mini on AMD Radeon GPUs: a small mixture-of-experts model that takes text and images, with thinking on by default."
+description: "TF's vision model: charts, invoices, screenshots and photos, fast and low-cost. Thinking Machines' Inkling-2-Mini on AMD Radeon GPUs."
 sidebar:
   order: 6
 ---
@@ -12,6 +12,8 @@ sidebar:
 </div>
 
 ## About the model
+
+**TF's vision model: charts, invoices, screenshots and photos, fast and low-cost.**
 
 Inkling-2-Mini is an open-weight model from Thinking Machines, served here on AMD Radeon GPUs.
 It is a mixture-of-experts model that takes text and images and thinks before it answers unless
@@ -119,3 +121,55 @@ URLs, file paths, and audio or file content parts are not supported and return `
 - Requests that contain images get no prompt-cache discount or speed-up. Once a conversation
   includes an image, every later turn is processed and billed at the full input price. For long agent
   sessions, avoid re-sending screenshots in the history where you can.
+
+### Send an image (base64)
+
+**curl.** Encode a local file and put it in a data URL:
+
+```bash
+IMG=$(base64 -w0 chart.png)   # macOS: IMG=$(base64 -i chart.png | tr -d '\n')
+curl https://developer.amd.com.cn/radeon/api/v1/chat/completions \
+  -H "Authorization: Bearer $RADEON_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Inkling-2-Mini",
+    "messages": [{"role": "user", "content": [
+      {"type": "text", "text": "What does this chart show?"},
+      {"type": "image_url", "image_url": {"url": "data:image/png;base64,'"$IMG"'"}}
+    ]}]
+  }'
+```
+
+For large images the command line can get too long; write the JSON body to a file and send it with
+`-d @body.json`.
+
+**Python (openai SDK).** Read the file, encode it, and send it as a data URL:
+
+```python
+import base64, os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://developer.amd.com.cn/radeon/api/v1",
+                api_key=os.environ["RADEON_API_KEY"])
+
+with open("invoice.jpg", "rb") as f:
+    b64 = base64.b64encode(f.read()).decode()
+
+resp = client.chat.completions.create(
+    model="Inkling-2-Mini",
+    messages=[{"role": "user", "content": [
+        {"type": "text", "text": "List the line items and the total."},
+        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
+    ]}],
+)
+print(resp.choices[0].message.content)
+```
+
+If your image is at a web address, download it yourself and encode it; the API doesn't fetch URLs:
+
+```python
+import requests
+b64 = base64.b64encode(requests.get("https://example.com/photo.png", timeout=30).content).decode()
+```
+
+Use the matching type in the data URL (`image/png`, `image/jpeg`, `image/webp`, …).
