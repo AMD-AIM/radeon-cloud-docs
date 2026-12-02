@@ -56,7 +56,7 @@ sidebar:
 另外两点：
 
 - **输出长度：** 不设置 `max_tokens` 时，输出默认最多 32,768 token（`finish_reason` 为 `length`）。需要更长输出时请显式设置 `max_tokens`，不超过模型的最大输出。
-- **结构化输出与工具调用：** `response_format`（结构化输出）不能与 `tools` 同时使用，会返回 `400`（`structured response_format with tools/MCP is not supported`）；如需工具调用，请去掉 `response_format`，或在提示词中说明 JSON 格式。
+- **结构化输出与工具调用：** `response_format`（结构化输出）不能与 `tools` 同时使用：请去掉其中一个，或把 JSON 格式要求写进提示词。请求会返回 `400`，错误码为 `response_format_with_tools`。
 
 ### 思考
 

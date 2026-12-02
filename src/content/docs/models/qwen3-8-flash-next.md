@@ -59,9 +59,9 @@ Two more things to know:
 
 - **Output length:** if `max_tokens` is not set, output stops at 32,768 tokens by default
   (`finish_reason: "length"`). Set `max_tokens` explicitly for longer output, up to the model's maximum.
-- **Structured output and tools:** `response_format` (structured output) can't be combined with
-  `tools`; the request returns `400` (`structured response_format with tools/MCP is not supported`).
-  For tool calls, drop `response_format` or describe the JSON format in the prompt.
+- **Structured output and tools:** `response_format` (structured output) cannot be combined with
+  `tools`: remove one of them, or put the JSON format requirement in the prompt. The request returns
+  `400` with code `response_format_with_tools`.
 
 ### Thinking
 
