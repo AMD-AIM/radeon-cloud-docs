@@ -47,6 +47,9 @@ No. Storage is chosen at launch. Destroy the instance and launch again with **Pe
 **How much persistent storage do I get?**
 25 GB. Some accounts can choose 100 GB. The two are separate volumes, so files saved on one don't show up on the other.
 
+**How big is the system disk?**
+Up to 190 GB. Your home directory and the packages you install with `pip` live on it; writes past 190 GB fail. Keep large datasets and model weights in `/workspace`.
+
 ## Models and compatibility
 
 **Does my CUDA code work?**
