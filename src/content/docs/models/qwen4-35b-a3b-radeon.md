@@ -27,12 +27,12 @@ Token Factory lists two entries of the same model family. Pick by what you need:
 | | `Qwen4-35B-A3B` | `Qwen4-35B-A3B-Radeon` (Preview) |
 |---|---|---|
 | Runs on | AMD Instinct MI300X | AMD Radeon W7900D |
-| Context | 1,048,576 tokens | TBD (planned 131,072) |
+| Context | 1,048,576 tokens | 131,072 tokens (128K) |
 | Input | text + images | TBD (planned text only) |
-| Tool calling / JSON mode | TBD | TBD (planned not yet) |
+| Tool calling / JSON mode | TBD | tools ✅ / JSON mode not yet |
 | Price (input / cache read / output, pts per 1M) | 0.035 / 0.0007 / 0.07 | TBD (planned 0.018 / 0.00037 / 0.037) |
 
-Use `Qwen4-35B-A3B` for very long contexts, images or tools. Use `Qwen4-35B-A3B-Radeon` for
+Use `Qwen4-35B-A3B` for very long contexts, images or JSON mode. Use `Qwen4-35B-A3B-Radeon` for
 lower-cost text chat once it leaves preview.
 :::
 
@@ -47,12 +47,12 @@ Radeon Cloud Global.
 
 | | |
 |---|---|
-| Context length | TBD (planned 131,072 tokens) |
+| Context length | 131,072 tokens (128K) |
 | Max output | TBD (planned 32,768 tokens) |
 | Input modalities | TBD (planned text only) |
 | Streaming | TBD |
-| Tool calling | TBD (planned not supported yet) |
-| JSON output | TBD (planned not supported yet) |
+| Tool calling | ✅ |
+| JSON output | ❌ not supported yet |
 | Thinking | TBD (planned on by default, can be turned off) |
 
 ### Usage rates
@@ -69,4 +69,8 @@ The usual [rate limits](/radeon-cloud-docs/api/rate-limits/) apply. TBD(any mode
 
 ### Thinking
 
-TBD(default, accepted `reasoning_effort` values, how to turn it off).
+Thinking is on by default (TBD: confirm live). To turn it off, send `reasoning_effort: "none"`, or
+`chat_template_kwargs: {"enable_thinking": false}`.
+
+`reasoning_effort` accepts the gateway's values: `none` `minimal` `low` `medium` `high` `xhigh` `max`.
+Any other value returns `400` before reaching the model.

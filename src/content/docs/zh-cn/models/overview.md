@@ -65,7 +65,7 @@ sidebar:
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
 | [Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
 | [Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | TBD |
-| [Qwen4-35B-A3B-Radeon](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b-radeon/)（预览） | TBD | TBD | TBD |
+| [Qwen4-35B-A3B-Radeon](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b-radeon/)（预览） | 131,072 | TBD | TBD |
 | [GLM-5.3-Flash](/radeon-cloud-docs/zh-cn/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/zh-cn/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/zh-cn/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |

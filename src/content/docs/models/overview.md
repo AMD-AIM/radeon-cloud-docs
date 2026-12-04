@@ -68,7 +68,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
 | [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
 | [Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | TBD |
-| [Qwen4-35B-A3B-Radeon](/radeon-cloud-docs/models/qwen4-35b-a3b-radeon/) *(Preview)* | TBD | TBD | TBD |
+| [Qwen4-35B-A3B-Radeon](/radeon-cloud-docs/models/qwen4-35b-a3b-radeon/) *(Preview)* | 131,072 | TBD | TBD |
 | [GLM-5.3-Flash](/radeon-cloud-docs/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |

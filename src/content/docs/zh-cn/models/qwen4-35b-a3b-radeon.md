@@ -25,12 +25,12 @@ Token Factory 上有同一系列的两个模型，按需求选择：
 | | `Qwen4-35B-A3B` | `Qwen4-35B-A3B-Radeon`（预览） |
 |---|---|---|
 | 运行硬件 | AMD Instinct MI300X | AMD Radeon W7900D |
-| 上下文 | 1,048,576 token | TBD（计划 131,072） |
+| 上下文 | 1,048,576 token | 131,072 token（128K） |
 | 输入 | 文本 + 图片 | TBD（计划仅文本） |
-| 工具调用 / JSON 模式 | TBD | TBD（计划暂不支持） |
+| 工具调用 / JSON 模式 | TBD | 支持工具调用 / 暂不支持 JSON 模式 |
 | 价格（输入 / 缓存读取 / 输出，每百万 token 的 pts） | 0.035 / 0.0007 / 0.07 | TBD（计划 0.018 / 0.00037 / 0.037） |
 
-需要超长上下文、图片或工具调用时选 `Qwen4-35B-A3B`；预览结束后，低成本的纯文本对话可选 `Qwen4-35B-A3B-Radeon`。
+需要超长上下文、图片或 JSON 模式时选 `Qwen4-35B-A3B`；预览结束后，低成本的纯文本对话可选 `Qwen4-35B-A3B-Radeon`。
 :::
 
 :::note[仅在中国站提供]
@@ -43,12 +43,12 @@ Token Factory 上有同一系列的两个模型，按需求选择：
 
 | | |
 |---|---|
-| 上下文长度 | TBD（计划 131,072 token） |
+| 上下文长度 | 131,072 token（128K） |
 | 最大输出 | TBD（计划 32,768 token） |
 | 输入模态 | TBD（计划仅文本） |
 | 流式输出 | TBD |
-| 工具调用 | TBD（计划暂不支持） |
-| JSON 输出 | TBD（计划暂不支持） |
+| 工具调用 | ✅ |
+| JSON 输出 | ❌ 暂不支持 |
 | 思考 | TBD（计划默认开启，可关闭） |
 
 ### 用量费率
@@ -65,4 +65,6 @@ Token Factory 上有同一系列的两个模型，按需求选择：
 
 ### 思考
 
-TBD（默认行为、可用的 `reasoning_effort` 取值、如何关闭）。
+默认开启思考（TBD：线上确认）。关闭思考可发 `reasoning_effort: "none"`，或 `chat_template_kwargs: {"enable_thinking": false}`。
+
+`reasoning_effort` 只接受网关支持的取值：`none` `minimal` `low` `medium` `high` `xhigh` `max`，其他取值会在到达模型前返回 `400`。
