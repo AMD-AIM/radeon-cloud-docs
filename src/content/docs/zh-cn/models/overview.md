@@ -22,6 +22,8 @@ sidebar:
 
 **新增：[Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/)**（2026-11-30），TF 上的看图模型：读图表、发票、截图、照片，速度快、价格低。
 
+**新增：[Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/)**（超长上下文、支持图片）和 **[Qwen4-35B-A3B-Radeon](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b-radeon/)**（预览，价格更低）：同一模型系列，运行在两种 GPU 上。详见任一页面的「两个 Qwen4-35B-A3B 怎么选？」。
+
 **新增：[Gemma-4-31B-IT](/radeon-cloud-docs/zh-cn/models/gemma-4-31b-it/)。** 下面各表也补上了
 [MiniCPM-V-4.7-1B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-1b/) 和
 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-35b-a3b/)。
@@ -62,6 +64,8 @@ sidebar:
 | [Qwen3.8-27B](/radeon-cloud-docs/zh-cn/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
 | [Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
+| [Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | TBD |
+| [Qwen4-35B-A3B-Radeon](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b-radeon/)（预览） | TBD | TBD | TBD |
 | [GLM-5.3-Flash](/radeon-cloud-docs/zh-cn/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/zh-cn/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/zh-cn/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -92,6 +96,8 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
 | Inkling-2-Mini | 0.035 | 0.07 | 0.0007 |
+| Qwen4-35B-A3B | 0.035 | 0.07 | 0.0007 |
+| Qwen4-35B-A3B-Radeon（预览） | TBD（0.018） | TBD（0.037） | TBD（0.00037） |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
 | MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 |
 | MiniCPM5-2B | 0.035 | 0.07 | 0.0007 |

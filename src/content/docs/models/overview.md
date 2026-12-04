@@ -23,6 +23,8 @@ Behaviour can change when a model moves to a different inference engine.
 
 **New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)** (2026-11-30), TF's vision model: charts, invoices, screenshots and photos, fast and low-cost.
 
+**New: [Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/)** (long context, images) and **[Qwen4-35B-A3B-Radeon](/radeon-cloud-docs/models/qwen4-35b-a3b-radeon/)** (Preview, lower price): the same model family on two GPUs. See "Which Qwen4-35B-A3B?" on either page.
+
 **New: [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/).** The tables below now also
 cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/models/minicpm-v4-7-35b-a3b/).
@@ -65,6 +67,8 @@ For every other model, the ID, the card title and `name` are the same.
 | [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
 | [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
+| [Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | TBD |
+| [Qwen4-35B-A3B-Radeon](/radeon-cloud-docs/models/qwen4-35b-a3b-radeon/) *(Preview)* | TBD | TBD | TBD |
 | [GLM-5.3-Flash](/radeon-cloud-docs/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -96,6 +100,8 @@ unless noted. They can change, so check the model's card for the current values.
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
 | Inkling-2-Mini | 0.035 | 0.07 | 0.0007 |
+| Qwen4-35B-A3B | 0.035 | 0.07 | 0.0007 |
+| Qwen4-35B-A3B-Radeon *(Preview)* | TBD (0.018) | TBD (0.037) | TBD (0.00037) |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
 | MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 |
 | MiniCPM5-2B | 0.035 | 0.07 | 0.0007 |
