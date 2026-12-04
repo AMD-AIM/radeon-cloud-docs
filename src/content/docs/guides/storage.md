@@ -22,7 +22,7 @@ Persistent storage is 25 GB. Some accounts can choose **100 GB large storage** u
 
 The 25 GB and 100 GB options are two separate volumes. Files saved with one don't appear when you launch with the other, so stick to one capacity.
 
-The instance's system disk (where your home directory and the packages you install with `pip` live) holds up to 190 GB; writes past that fail. Keep large datasets and model weights in `/workspace`.
+The instance's system disk (where your home directory and the packages you install with `pip` live) holds up to 190 GB; writes past that fail. For large datasets, use a temporary workspace (local storage); for models, prefer a mounted model. Persistent workspace storage is 25 GB or 100 GB.
 
 ## What to put under /workspace
 
