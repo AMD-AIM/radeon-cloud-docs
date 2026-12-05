@@ -57,7 +57,7 @@ sidebar:
 Qwen4-35B-A3B 接受上表的所有取值，客户端传 `high` 不用改。
 :::
 
-思考文本在 `choices[0].message.reasoning`。思考 token 数在
+思考文本在 `choices[0].message.reasoning`，流式时在 `choices[0].delta.reasoning`。思考 token 数在
 `usage.completion_tokens_details.reasoning_tokens`，并已计入 `usage.completion_tokens`。
 
 思考和正文共用同一份 `max_tokens` 预算。`content` 为空且 `finish_reason` 为 `"length"` 时，调大
