@@ -63,6 +63,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [DeepSeek-V4-Flash-Vision-Exp](/radeon-cloud-docs/models/deepseek-v4-flash-vision-exp/) *(retired)* | 1,048,576 | ✅ | ❌ |
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
+| [Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
 | [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
 | [GLM-5.3-Flash](/radeon-cloud-docs/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
@@ -94,6 +95,7 @@ unless noted. They can change, so check the model's card for the current values.
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | 0.14 | 0.28 | 0.0028 |
 | DeepSeek-V4.1-Flash | 0.28 | 0.56 | 0.0056 |
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
+| Qwen4-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
 | Inkling-2-Mini | 0.035 | 0.07 | 0.0007 |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
@@ -125,6 +127,7 @@ The accepted tiers differ per model:
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
+| Qwen4-35B-A3B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Inkling-2-Mini | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
@@ -182,6 +185,7 @@ against the table above.
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | does not think | ✅ |
 | DeepSeek-V4.1-Flash | does not think | ✅ |
 | Qwen3.8-27B | **thinks anyway** | ❌ |
+| Qwen4-35B-A3B | **thinks anyway** | ✅ |
 | Qwen3.8-Flash-Next | **thinks anyway** | ❌ |
 | Inkling-2-Mini | **thinks anyway** | ❌ |
 | GLM-5.3-Flash | **thinks anyway** | ❌ |
@@ -218,6 +222,7 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | any position, more than one allowed | `system` or `developer` |
 | DeepSeek-V4.1-Flash | any position, more than one allowed | `system` or `developer` |
 | Qwen3.8-27B | **optional; at most one, and first if present** | `system` |
+| Qwen4-35B-A3B | any position, more than one allowed | `system` or `developer` |
 | Qwen3.8-Flash-Next | any position, more than one allowed | `system` or `developer` |
 | Inkling-2-Mini | any position, more than one allowed | `system` or `developer` |
 | GLM-5.3-Flash | any position, more than one allowed | `system` |

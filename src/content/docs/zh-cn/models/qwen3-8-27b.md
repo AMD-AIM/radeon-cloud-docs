@@ -50,6 +50,7 @@ sidebar:
 | 取值 | |
 |---|---|
 | 不传 | 落到 `xhigh` |
+| `none` | ✅ 关闭思考，直接回答 |
 | `low` | ✅ |
 | `medium` | ✅ |
 | `xhigh` | ✅ 最长的一档 |
@@ -112,7 +113,7 @@ Unexpected message role.
 |---|---|
 | 上下文窗口 | 262,144 token，prompt 与输出合并计算 |
 | JSON 输出 | `response_format: {"type": "json_object"}` |
-| 思考档位 | `low`、`medium`、`xhigh` |
+| 思考档位 | `low`、`medium`、`xhigh`；`none` 关闭思考 |
 
 ## 示例
 

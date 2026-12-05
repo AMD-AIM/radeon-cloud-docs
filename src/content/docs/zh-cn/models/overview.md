@@ -60,6 +60,7 @@ sidebar:
 | [DeepSeek-V4-Flash-Vision-Exp](/radeon-cloud-docs/zh-cn/models/deepseek-v4-flash-vision-exp/)（已下线） | 1,048,576 | ✅ | ❌ |
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/zh-cn/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/zh-cn/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
+| [Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
 | [Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
 | [GLM-5.3-Flash](/radeon-cloud-docs/zh-cn/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
@@ -90,6 +91,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | 0.14 | 0.28 | 0.0028 |
 | DeepSeek-V4.1-Flash | 0.28 | 0.56 | 0.0056 |
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
+| Qwen4-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
 | Inkling-2-Mini | 0.035 | 0.07 | 0.0007 |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
@@ -120,6 +122,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
+| Qwen4-35B-A3B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Inkling-2-Mini | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
@@ -171,6 +174,7 @@ GLM-5.3-Flash 用 `high`，DeepSeek 系列 `xhigh`、`max`、`high` 都收，彼
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | 不思考 | ✅ |
 | DeepSeek-V4.1-Flash | 不思考 | ✅ |
 | Qwen3.8-27B | **照样思考** | ❌ |
+| Qwen4-35B-A3B | **照样思考** | ✅ |
 | Qwen3.8-Flash-Next | **照样思考** | ❌ |
 | Inkling-2-Mini | **照样思考** | ❌ |
 | GLM-5.3-Flash | **照样思考** | ❌ |
@@ -205,6 +209,7 @@ Qwen3.8-27B 上，不带 `reasoning_effort` 的请求照样思考，
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | 位置任意，可多条 | `system` 或 `developer` |
 | DeepSeek-V4.1-Flash | 位置任意，可多条 | `system` 或 `developer` |
 | Qwen3.8-27B | **可省略；如提供，最多一条且必须在首位** | `system` |
+| Qwen4-35B-A3B | 位置任意，可多条 | `system` 或 `developer` |
 | Qwen3.8-Flash-Next | 位置任意，可多条 | `system` 或 `developer` |
 | Inkling-2-Mini | 位置任意，可多条 | `system` 或 `developer` |
 | GLM-5.3-Flash | 位置任意，可多条 | `system` |
