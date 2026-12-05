@@ -41,15 +41,15 @@ sidebar:
 
 ## 思考模式
 
-不主动关掉就一直开着；不传 `reasoning_effort` 时是 `high` 档。模型本身有 `off`、`low`、`high`、
-`xhigh` 四档，OpenAI 的各个取值都会落到其中一档：
+不主动关掉就一直开着；不传 `reasoning_effort` 时是 `high` 档。模型只有 `off`、`low`、`high`、
+`xhigh` 四档，`reasoning_effort` 的取值按下表落到其中一档，其他取值返回 400：
 
 | 取值 | 实际档位 |
 |---|---|
 | 不传 | `high` |
 | `none` | `off`——不思考直接回答 |
 | `minimal` `low` | `low` |
-| `medium` `high` | `high` |
+| `medium` `high` | `high`——`medium` 不是单独一档，效果与 `high` 相同 |
 | `xhigh` `max` | `xhigh`，最长的一档 |
 
 :::tip[和 Qwen3.8-27B 不同，这里可以传 `high`]

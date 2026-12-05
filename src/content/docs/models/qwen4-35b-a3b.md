@@ -42,14 +42,15 @@ sidebar:
 ## Thinking
 
 Thinking is on unless you turn it off; omitting `reasoning_effort` gives the `high` tier. The model
-has four tiers — `off`, `low`, `high` and `xhigh` — and every OpenAI value maps onto one of them:
+has only four tiers — `off`, `low`, `high` and `xhigh` — and each `reasoning_effort` value maps onto
+one of them as below; any other value returns 400:
 
 | Value | Tier |
 |---|---|
 | omitted | `high` |
 | `none` | `off` — answers without thinking |
 | `minimal` `low` | `low` |
-| `medium` `high` | `high` |
+| `medium` `high` | `high` — `medium` is not a separate tier and behaves exactly like `high` |
 | `xhigh` `max` | `xhigh`, the longest |
 
 :::tip[Unlike Qwen3.8-27B, `high` works here]
