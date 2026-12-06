@@ -52,6 +52,7 @@ Thinking is on unless you turn it down; omitting `reasoning_effort` falls throug
 | Value | |
 |---|---|
 | omitted | falls through to `xhigh` |
+| `none` | ✅ thinking off, answers directly |
 | `low` | ✅ |
 | `medium` | ✅ |
 | `xhigh` | ✅ longest tier |
@@ -117,7 +118,7 @@ The earlier deployment reported image usage at
 |---|---|
 | Context window | 262,144 tokens, prompt plus output |
 | JSON output | `response_format: {"type": "json_object"}` |
-| Thinking tiers | `low`, `medium`, `xhigh` |
+| Thinking tiers | `low`, `medium`, `xhigh`; `none` turns thinking off |
 
 ## Example
 
