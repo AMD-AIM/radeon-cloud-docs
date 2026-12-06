@@ -23,6 +23,8 @@ Each request goes through two checks, and it has to pass both. First the platfor
 | Concurrent requests | Per serving process | Shared pool |
 | Concurrent requests | Platform-wide | Shared pool |
 
+Two models add a rule for long prompts. On [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/), at most one request of 128K (about 131,072) tokens or more (estimated input) runs at a time per API key and per account. A second one returns `429` with `Retry-After: 30` and code `large_prompt_concurrency_rate_limit_exceeded`. On [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) the threshold is 64K (65,536) text prompt tokens (images don't count), per API key and per account; a second one gets the same `429`.
+
 ### Gateway metering
 
 | Limit | Scope | Typical value |
@@ -77,11 +79,12 @@ The `code` tells you which gate you hit:
 | `token_rate_limit_exceeded` | Too many requests per minute on this key. |
 | `ip_rate_limit_exceeded` | Too many requests per minute from this IP. |
 | `token_concurrency_rate_limit_exceeded` | Too many requests in flight on this key. |
+| `large_prompt_concurrency_rate_limit_exceeded` | Another long request from this key or account is still running on that model (128K tokens or more on Qwen3.8-Flash-Next, 64K on Inkling-2-Mini). `Retry-After: 30`. |
 | `model_concurrency_rate_limit_exceeded` | That model is at its own concurrency limit. Another model may still have room. |
 | `process_concurrency_rate_limit_exceeded` | The serving process is saturated. |
 | `global_concurrency_rate_limit_exceeded` | The platform is at capacity. |
 
-Per-minute limits return `Retry-After: 60`. Concurrency limits return `Retry-After: 1`, because they clear as soon as your in-flight requests finish.
+On the China site (measured 2026-11-29), concurrency limits return a `Retry-After` of about 15–22 seconds when your own key is at its limit; per-minute limits return the seconds left in the window. Always use the `Retry-After` value you receive.
 
 Gateway metering returns an OpenAI-shaped error at the top level, with the generic `rate_limit_exceeded` code rather than a per-gate one, and a `Retry-After` computed from the window:
 
@@ -106,6 +109,14 @@ same request, they use different `code` values for the same condition, and the p
 is nested under `detail`.
 :::
 
+### Time limits
+
+A non-streaming request that runs longer than about 10 minutes is ended. Streams can run up to
+about 30 minutes. For long prompts or long outputs, use `stream: true`.
+
+Many OpenAI-compatible SDKs also default to a 10-minute client timeout; raise it if you stream long
+responses.
+
 ## Model services on instances
 
 None of the above applies. A model service on your instance has no gateway in front of it: the proxy checks
@@ -129,7 +140,7 @@ Sign-in attempts and new account creation are rate limited per IP. Relevant only
 
 ## Handling rate limits
 
-Honour `Retry-After` rather than picking your own interval, and add exponential backoff with jitter on top. Clients that all retry after exactly 60 seconds recreate the spike that caused the limit.
+Honour `Retry-After` rather than picking your own interval, and add exponential backoff with jitter on top. Clients that all retry at the same moment recreate the spike that caused the limit.
 
 Cap concurrency on your side to match the per-key allowance instead of firing requests and catching `429`s. A semaphore of 8 is simpler and faster than a retry loop.
 

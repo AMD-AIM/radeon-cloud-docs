@@ -137,6 +137,15 @@ python -c "import torch; print(torch.cuda.is_available(), torch.version.hip)"
 
 如果 `torch.version.hip` 是 `None`，说明 ROCm 版 PyTorch 被 CUDA 版替换了，通常是 `pip install torch` 覆盖了镜像自带的版本。**PyTorch** 镜像已经装好了 ROCm 版 PyTorch，不要重新安装 `torch`。重新启动一个实例即可恢复干净的环境。
 
+### ComfyUI 生成几次后图片变黑或空白
+
+ComfyUI 生成几次后的图片可能变黑或空白。当前的 ComfyUI 镜像已避免这个问题；如果您在其他镜像上自己部署 ComfyUI，或使用较早保存的模板启动：
+
+- 用 `--disable-dynamic-vram` 启动 ComfyUI，例如在 ComfyUI 镜像上运行 `comfyui-start --disable-dynamic-vram`，自己部署的 ComfyUI 运行 `python3 main.py --listen 0.0.0.0 --port 8188 --disable-dynamic-vram`；
+- 或者出现问题时重启 ComfyUI。
+
+这个参数会让 ComfyUI 稍慢一些，只在遇到这个问题时使用。
+
 ## 隧道
 
 ### 安装脚本失败
