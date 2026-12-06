@@ -58,7 +58,7 @@ has four tiers — `off`, `low`, `high` and `xhigh` — and every OpenAI value m
 change.
 :::
 
-Thinking text arrives in `choices[0].message.reasoning`. The thinking token count is in
+Thinking text arrives in `choices[0].message.reasoning`; when streaming, in `choices[0].delta.reasoning`. The thinking token count is in
 `usage.completion_tokens_details.reasoning_tokens`, and it is included in
 `usage.completion_tokens`.
 
