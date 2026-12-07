@@ -26,11 +26,11 @@ The instance's system disk (where your home directory and the packages you insta
 
 ## How long persistent storage is kept
 
-Persistent workspace storage is kept while you use it. If **none of your instances has been running for more than 30 days**, your persistent `/workspace` is deleted:
+Persistent workspace storage is kept while you use it. This covers both persistent workspaces, 25 GB and 100 GB.
 
-- **3 days before deletion** you get a message in **Messages** in the console, with the deletion date.
-- Launching an instance before that date keeps your workspace, and the 30 days start again.
-- If your account is deleted or banned, its persistent workspace is deleted 30 days later, without a message.
+- If **none of your instances has run for more than 30 days**, we send you a message in **Messages** in the console, with a deletion date at least 3 days later (in UTC).
+- Unless you launch an instance before that date, your persistent workspaces are deleted on that date. Launching an instance keeps them, and the 30 days start again.
+- If your account is deleted or banned, its persistent workspaces are deleted 30 days later, without a message.
 
 Deleted workspaces are not guaranteed to be recoverable. Keep copies of anything important outside the platform (see [Before you destroy an instance](#before-you-destroy-an-instance)).
 
