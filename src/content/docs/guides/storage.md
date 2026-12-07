@@ -24,6 +24,18 @@ The 25 GB and 100 GB options are two separate volumes. Files saved with one don'
 
 The instance's system disk (where your home directory and the packages you install with `pip` live) holds up to 190 GB; writes past that fail. For large datasets, use a temporary workspace (local storage); for models, prefer a mounted model. Persistent workspace storage is 25 GB or 100 GB.
 
+## How long persistent storage is kept
+
+Persistent workspace storage is kept while you use it. If **none of your instances has been running for more than 30 days**, your persistent `/workspace` is deleted:
+
+- **3 days before deletion** you get a message in **Messages** in the console, with the deletion date.
+- Launching an instance before that date keeps your workspace, and the 30 days start again.
+- If your account is deleted or banned, its persistent workspace is deleted 30 days later, without a message.
+
+Deleted workspaces are not guaranteed to be recoverable. Keep copies of anything important outside the platform (see [Before you destroy an instance](#before-you-destroy-an-instance)).
+
+This applies from 2026-12-07.
+
 ## What to put under /workspace
 
 - Code, notebooks, configuration and results.
