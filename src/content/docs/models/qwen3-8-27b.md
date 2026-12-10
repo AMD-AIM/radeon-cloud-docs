@@ -13,6 +13,9 @@ sidebar:
 
 ## Specifications
 
+The weights served here are **[Qwen/Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8)**,
+Qwen's official FP8 release of Qwen3.8-27B.
+
 | | |
 |---|---|
 | Architecture | `Qwen3_5ForConditionalGeneration`, `model_type = qwen3_5` |

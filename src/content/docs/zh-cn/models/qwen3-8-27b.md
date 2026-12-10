@@ -13,6 +13,8 @@ sidebar:
 
 ## 规格
 
+这里跑的权重是 **[Qwen/Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8)**，通义官方发布的 Qwen3.8-27B FP8 量化版。
+
 | | |
 |---|---|
 | 架构 | `Qwen3_5ForConditionalGeneration`，`model_type = qwen3_5` |
