@@ -13,7 +13,7 @@ sidebar:
 
 ## 规格
 
-这里跑的权重是 **[Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**，通义官方发布的 Qwen4-35B-A3B FP8 量化版。
+这里跑的权重是 **[Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**。
 
 | | |
 |---|---|

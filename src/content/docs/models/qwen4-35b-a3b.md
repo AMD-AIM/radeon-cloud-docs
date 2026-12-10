@@ -13,8 +13,7 @@ sidebar:
 
 ## Specifications
 
-The weights served here are **[Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**,
-Qwen's official FP8 release of Qwen4-35B-A3B.
+The weights served here are **[Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**.
 
 | | |
 |---|---|
