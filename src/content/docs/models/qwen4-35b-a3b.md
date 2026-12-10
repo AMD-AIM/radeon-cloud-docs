@@ -27,7 +27,6 @@ Qwen's official FP8 release of Qwen4-35B-A3B.
 | Vocabulary | 248,320 |
 | Vision tower | 27 layers, width 1,152, 16 heads, patch 16, spatial merge 2 |
 | Multi-token prediction | 1 layer |
-| Quantisation | FP8, `e4m3`, block `[128, 128]`, dynamic activation scaling, applied to the routed experts (including those in the multi-token-prediction layer) and the n-gram embedding table; everything else stays in `bfloat16` |
 
 ## At a glance
 
