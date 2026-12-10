@@ -23,14 +23,17 @@ sidebar:
 
 **新增：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/)**（2026-11-29），速度快的纯文本模型，默认开启思考。
 
-**新增：[Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/)**（2026-11-30），TF 上的看图模型：读图表、发票、截图、照片，速度快、价格低。
-
 **新增：[Gemma-4-31B-IT](/radeon-cloud-docs/zh-cn/models/gemma-4-31b-it/)。** 下面各表也补上了
 [MiniCPM-V-4.7-1B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-1b/) 和
 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-35b-a3b/)。
 
 **MiniCPM5-1B 已不再对外提供**，其说明页已移除。
 同体量级由 [MiniCPM5-2B](/radeon-cloud-docs/zh-cn/models/minicpm5-2b/) 提供。
+:::
+
+:::caution[Inkling-2-Mini 将于 2026-12-12 00:00（北京时间）下线]
+下线后不再提供服务，请求会返回 `model_not_found` 错误。要发图片请改用
+[Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/)（把 `model` 改为 `Qwen4-35B-A3B`），或「图片输入」表里的其他模型。
 :::
 
 :::caution[DeepSeek-V4-Flash-Vision-Exp 已于 2026-10-25 下线]

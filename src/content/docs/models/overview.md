@@ -24,14 +24,18 @@ so the portable tier is now `medium` — see [One client for every model](#one-c
 
 **New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (2026-11-29), a fast text model with thinking on by default.
 
-**New: [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/)** (2026-11-30), TF's vision model: charts, invoices, screenshots and photos, fast and low-cost.
-
 **New: [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/).** The tables below now also
 cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/models/minicpm-v4-7-35b-a3b/).
 
 **MiniCPM5-1B is no longer published.** Its page has been removed;
 [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) serves the same size class.
+:::
+
+:::caution[Inkling-2-Mini will be retired at 2026-12-11 16:00 UTC (2026-12-12 00:00 Beijing time)]
+After that time it is no longer served and requests return a `model_not_found` error. For image input switch to
+[Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/) (change `model` to `Qwen4-35B-A3B`), or another model in
+[Image input](#image-input).
 :::
 
 :::caution[DeepSeek-V4-Flash-Vision-Exp was retired on 2026-10-25]

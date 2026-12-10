@@ -11,6 +11,11 @@ sidebar:
   <span class="rc-auth">model: <code>Inkling-2-Mini</code></span>
 </div>
 
+:::caution[This model will be retired at 2026-12-11 16:00 UTC (2026-12-12 00:00 Beijing time)]
+After that time Inkling-2-Mini is no longer served and requests return a `model_not_found` error. Switch to
+[Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/): change `model` to `Qwen4-35B-A3B`; image input works the same way.
+:::
+
 ## About the model
 
 **TF's vision model: charts, invoices, screenshots and photos, fast and low-cost.**
