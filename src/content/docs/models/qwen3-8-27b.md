@@ -22,7 +22,7 @@ sidebar:
 | Intermediate dimension | 17,408 |
 | Vocabulary | 248,320 |
 | Vision tower | 27 layers, width 1,152, 16 heads, patch 16, spatial merge 2 |
-| Precision | `bfloat16` — unquantised |
+| Quantisation | FP8, `e4m3`, block `[128, 128]`, dynamic activation scaling; token embeddings, output head and vision tower stay in `bfloat16` |
 
 ## At a glance
 
