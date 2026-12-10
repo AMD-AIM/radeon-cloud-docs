@@ -32,8 +32,8 @@ sidebar:
 :::
 
 :::caution[Inkling-2-Mini 将于 2026-12-12 00:00（北京时间）下线]
-下线后不再提供服务，请求会返回 `model_not_found` 错误。要发图片请改用
-[Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/)（把 `model` 改为 `Qwen4-35B-A3B`），或「图片输入」表里的其他模型。
+在此之前该模型已缩减容量，繁忙时请求可能被拒绝。下线后不再提供服务，请求会返回 `model_not_found` 错误。请改用
+[Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/)（支持思考、工具调用、长上下文和图片输入），只需看图理解的也可改用 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-35b-a3b/)；把 `model` 改为对应模型名即可。
 :::
 
 :::caution[DeepSeek-V4-Flash-Vision-Exp 已于 2026-10-25 下线]

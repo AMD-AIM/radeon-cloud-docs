@@ -12,8 +12,8 @@ sidebar:
 </div>
 
 :::caution[This model will be retired at 2026-12-11 16:00 UTC (2026-12-12 00:00 Beijing time)]
-After that time Inkling-2-Mini is no longer served and requests return a `model_not_found` error. Switch to
-[Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/): change `model` to `Qwen4-35B-A3B`; image input works the same way.
+Until then it runs with reduced capacity, so requests may be rejected when it is busy. After that time Inkling-2-Mini is no longer served and requests return a `model_not_found` error. Switch to
+[Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/) (thinking, tools, long context, image input), or to [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/models/minicpm-v4-7-35b-a3b/) for image understanding only: change `model`; image input works the same way.
 :::
 
 ## About the model
