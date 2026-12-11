@@ -18,7 +18,7 @@ To pick persistent storage, turn on **Customize** in the launch form and set **W
 
 ## Capacity
 
-Persistent storage is 25 GB. Some accounts can choose **100 GB large storage** under **Persistent workspace capacity**.
+Persistent storage is 25 GB. Some accounts can choose **100 GB large storage** under **Persistent workspace capacity**. In the CLI (1.2.0 or later), use `--pvc-size 100GB`; see [Manage GPU instances](/radeon-cloud-docs/cli/instances/#create-an-instance).
 
 The 25 GB and 100 GB options are two separate volumes. Files saved with one don't appear when you launch with the other, so stick to one capacity.
 

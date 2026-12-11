@@ -76,6 +76,25 @@ rcc instance create \
 By default the instance gets a temporary workspace that is deleted with it. To keep `/workspace` after
 the instance is deleted, add `--use-pvc`. See [Keep your data](/radeon-cloud-docs/guides/storage/).
 
+The persistent workspace is 25 GB. Some accounts can choose 100 GB instead with `--pvc-size`. This
+needs CLI 1.2.0 or later (check with `rcc --version`, see [Upgrade](/radeon-cloud-docs/cli/install/#upgrade)):
+
+```bash
+rcc instance create \
+  --env ENVIRONMENT \
+  --pod-type RESOURCE_POOL \
+  --resource-template RESOURCE_TEMPLATE \
+  --pvc-size 100GB
+```
+
+`--pvc-size` takes `25GB` or `100GB` (`25` and `100` also work) and turns on `--use-pvc` for you. It
+can't be combined with `--no-pvc`. Without it, `--use-pvc` gives you 25 GB. If your account can't
+use 100 GB, or the site doesn't support `--pvc-size` yet, the CLI tells you and creates nothing.
+
+The 25 GB and 100 GB workspaces are two separate volumes. Files saved on one don't appear when you
+create an instance with the other, so stick to one size. `--disk-size-gb` is something else: it sets
+the size of the temporary workspace, not the persistent one.
+
 The CLI creates notebook instances. To serve a model, use the console. See
 [Serve a model](/radeon-cloud-docs/guides/serve-model/).
 

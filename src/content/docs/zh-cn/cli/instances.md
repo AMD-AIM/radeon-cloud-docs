@@ -71,6 +71,24 @@ rcc instance create \
 
 默认使用临时工作区，实例删除时一起删除。如果希望实例删除后 `/workspace` 还在，加 `--use-pvc`，见[保存数据](/radeon-cloud-docs/zh-cn/guides/storage/)。
 
+持久化工作区默认 25 GB。部分账号可以用 `--pvc-size` 改选 100 GB。这个参数需要 CLI 1.2.0 或更高版本
+（用 `rcc --version` 查看，见[升级](/radeon-cloud-docs/zh-cn/cli/install/#升级)）：
+
+```bash
+rcc instance create \
+  --env ENVIRONMENT \
+  --pod-type RESOURCE_POOL \
+  --resource-template RESOURCE_TEMPLATE \
+  --pvc-size 100GB
+```
+
+`--pvc-size` 可以填 `25GB` 或 `100GB`（也可以写成 `25`、`100`），加了它就会自动打开 `--use-pvc`，
+不能和 `--no-pvc` 一起用。不加的话，`--use-pvc` 得到的是 25 GB。
+如果你的账号不能选 100 GB，或者当前站点还不支持 `--pvc-size`，CLI 会直接提示，不会创建实例。
+
+25 GB 和 100 GB 是两块独立的存储。用其中一种容量保存的文件，换成另一种容量创建实例后看不到。
+请始终使用同一种容量。`--disk-size-gb` 是另一回事，它设置的是临时工作区的大小，和持久化工作区无关。
+
 CLI 只能创建 Notebook 实例。要部署模型服务，请使用控制台，见[部署模型服务](/radeon-cloud-docs/zh-cn/guides/serve-model/)。
 
 CLI 默认会等到实例就绪才返回。只想提交请求、马上返回的话加 `--no-wait`，之后再查看进度：
