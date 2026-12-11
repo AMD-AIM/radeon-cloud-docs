@@ -33,7 +33,7 @@ cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
 :::
 
 :::caution[Inkling-2-Mini was retired at 2026-12-11 16:00 UTC (2026-12-12 00:00 Beijing time)]
-It is no longer served and requests return a `model_not_found` error. Its page and its rows in the tables below are kept for reference and marked *(retired)*. Switch to
+It is no longer served and requests return an HTTP 400 error ("Requested model Inkling-2-Mini not supported"). Its page and its rows in the tables below are kept for reference and marked *(retired)*. Switch to
 [Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/) (thinking, tools, long context, image input), or to [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/models/minicpm-v4-7-35b-a3b/) for image understanding only; change `model` accordingly.
 :::
 

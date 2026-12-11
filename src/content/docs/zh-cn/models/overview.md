@@ -32,7 +32,7 @@ sidebar:
 :::
 
 :::caution[Inkling-2-Mini 已于 2026-12-12 00:00（北京时间）下线]
-该模型已停止提供，请求会返回 `model_not_found` 错误；它的说明页和下面各表里的对应行保留备查，并标注「（已下线）」。请改用
+该模型已停止提供，请求会返回 HTTP 400 错误（"Requested model Inkling-2-Mini not supported"）；它的说明页和下面各表里的对应行保留备查，并标注「（已下线）」。请改用
 [Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/)（支持思考、工具调用、长上下文和图片输入），只需看图理解的也可改用 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-35b-a3b/)；把 `model` 改为对应模型名即可。
 :::
 
