@@ -31,8 +31,8 @@ sidebar:
 同体量级由 [MiniCPM5-2B](/radeon-cloud-docs/zh-cn/models/minicpm5-2b/) 提供。
 :::
 
-:::caution[Inkling-2-Mini 将于 2026-12-12 00:00（北京时间）下线]
-在此之前该模型已缩减容量，繁忙时请求可能被拒绝。下线后不再提供服务，请求会返回 `model_not_found` 错误。请改用
+:::caution[Inkling-2-Mini 已于 2026-12-12 00:00（北京时间）下线]
+该模型已停止提供，请求会返回 `model_not_found` 错误；它的说明页和下面各表里的对应行保留备查，并标注「（已下线）」。请改用
 [Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/)（支持思考、工具调用、长上下文和图片输入），只需看图理解的也可改用 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-35b-a3b/)；把 `model` 改为对应模型名即可。
 :::
 
@@ -68,7 +68,7 @@ sidebar:
 | [Qwen3.8-27B](/radeon-cloud-docs/zh-cn/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
-| [Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
+| [Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/)（已下线） | 131,072 | ✅ | ✅ |
 | [GLM-5.3-Flash](/radeon-cloud-docs/zh-cn/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/zh-cn/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/zh-cn/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -100,7 +100,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen4-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
-| Inkling-2-Mini | 0.035 | 0.07 | 0.0007 |
+| Inkling-2-Mini（已下线） | 0.035 | 0.07 | 0.0007 |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
 | MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 |
 | MiniCPM5-2B | 0.035 | 0.07 | 0.0007 |
@@ -132,7 +132,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | Qwen3.8-27B | `low` `medium` `xhigh` |
 | Qwen4-35B-A3B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
-| Inkling-2-Mini | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
+| Inkling-2-Mini（已下线） | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Hy4-flash | `none` `medium` `high` `xhigh` `max` |
@@ -196,7 +196,7 @@ GLM-5.3-Flash 用 `high`，DeepSeek 系列 `xhigh`、`max`、`high` 都收，彼
 | Qwen3.8-27B | **照样思考** | ❌ |
 | Qwen4-35B-A3B | **照样思考** | ✅ |
 | Qwen3.8-Flash-Next | **照样思考** | ❌ |
-| Inkling-2-Mini | **照样思考** | ❌ |
+| Inkling-2-Mini（已下线） | **照样思考** | ❌ |
 | GLM-5.3-Flash | **照样思考** | ❌ |
 | MiMo-V2.6-Flash | **照样思考** | ❌ |
 | MiniCPM5-2B | 不思考 | ❌ |
@@ -232,7 +232,7 @@ Qwen3.8-27B 上，不带 `reasoning_effort` 的请求照样思考，
 | Qwen3.8-27B | **可省略；如提供，最多一条且必须在首位** | `system` |
 | Qwen4-35B-A3B | 位置任意，可多条 | `system` 或 `developer` |
 | Qwen3.8-Flash-Next | 位置任意，可多条 | `system` 或 `developer` |
-| Inkling-2-Mini | 位置任意，可多条 | `system` 或 `developer` |
+| Inkling-2-Mini（已下线） | 位置任意，可多条 | `system` 或 `developer` |
 | GLM-5.3-Flash | 位置任意，可多条 | `system` |
 | MiMo-V2.6-Flash | 位置任意，可多条 | `system` 或 `developer` |
 | MiniCPM5-2B | 位置任意，可多条 | `system` |
@@ -285,7 +285,7 @@ Qwen3.8-27B 和 MiniCPM-V-4.7 两个模型的限制来自它们自带的 Jinja c
 | MiniCPM-V-4.7-1B | `usage.prompt_tokens_details.image_tokens` |
 | MiniCPM-V-4.7-35B-A3B | `usage.prompt_tokens_details.image_tokens` |
 | Gemma-4-31B-IT | 未验证 |
-| Inkling-2-Mini | 计入 `usage.prompt_tokens`，每张最多约 250 |
+| Inkling-2-Mini（已下线） | 计入 `usage.prompt_tokens`，每张最多约 250 |
 | Hy4-flash | `usage.prompt_tokens_details.image_tokens`，示例值 72 |
 
 :::caution[Qwen3.8-27B 的图片计数多嵌了一层]

@@ -32,8 +32,8 @@ cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
 [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) serves the same size class.
 :::
 
-:::caution[Inkling-2-Mini will be retired at 2026-12-11 16:00 UTC (2026-12-12 00:00 Beijing time)]
-Until then it runs with reduced capacity, so requests may be rejected when it is busy. After that time it is no longer served and requests return a `model_not_found` error. Switch to
+:::caution[Inkling-2-Mini was retired at 2026-12-11 16:00 UTC (2026-12-12 00:00 Beijing time)]
+It is no longer served and requests return a `model_not_found` error. Its page and its rows in the tables below are kept for reference and marked *(retired)*. Switch to
 [Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/) (thinking, tools, long context, image input), or to [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/models/minicpm-v4-7-35b-a3b/) for image understanding only; change `model` accordingly.
 :::
 
@@ -71,7 +71,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
 | [Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
-| [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) | 131,072 | ✅ | ✅ |
+| [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) *(retired)* | 131,072 | ✅ | ✅ |
 | [GLM-5.3-Flash](/radeon-cloud-docs/models/glm-5-3-flash/) | 262,144 | ❌ | ✅ |
 | [MiMo-V2.6-Flash](/radeon-cloud-docs/models/mimo-v2-6-flash/) | 1,048,576 | ✅ | ✅ |
 | [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) | 131,072 | ❌ | ❌ |
@@ -104,7 +104,7 @@ unless noted. They can change, so check the model's card for the current values.
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen4-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
-| Inkling-2-Mini | 0.035 | 0.07 | 0.0007 |
+| Inkling-2-Mini *(retired)* | 0.035 | 0.07 | 0.0007 |
 | GLM-5.3-Flash | 0.14 | 0.28 | 0.0028 |
 | MiMo-V2.6-Flash | 0.14 | 0.28 | 0.0028 |
 | MiniCPM5-2B | 0.035 | 0.07 | 0.0007 |
@@ -137,7 +137,7 @@ The accepted tiers differ per model:
 | Qwen3.8-27B | `low` `medium` `xhigh` |
 | Qwen4-35B-A3B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
-| Inkling-2-Mini | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
+| Inkling-2-Mini *(retired)* | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Hy4-flash | `none` `medium` `high` `xhigh` `max` |
@@ -208,7 +208,7 @@ against the table above.
 | Qwen3.8-27B | **thinks anyway** | ❌ |
 | Qwen4-35B-A3B | **thinks anyway** | ✅ |
 | Qwen3.8-Flash-Next | **thinks anyway** | ❌ |
-| Inkling-2-Mini | **thinks anyway** | ❌ |
+| Inkling-2-Mini *(retired)* | **thinks anyway** | ❌ |
 | GLM-5.3-Flash | **thinks anyway** | ❌ |
 | MiMo-V2.6-Flash | **thinks anyway** | ❌ |
 | MiniCPM5-2B | does not think | ❌ |
@@ -246,7 +246,7 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | Qwen3.8-27B | **optional; at most one, and first if present** | `system` |
 | Qwen4-35B-A3B | any position, more than one allowed | `system` or `developer` |
 | Qwen3.8-Flash-Next | any position, more than one allowed | `system` or `developer` |
-| Inkling-2-Mini | any position, more than one allowed | `system` or `developer` |
+| Inkling-2-Mini *(retired)* | any position, more than one allowed | `system` or `developer` |
 | GLM-5.3-Flash | any position, more than one allowed | `system` |
 | MiMo-V2.6-Flash | any position, more than one allowed | `system` or `developer` |
 | MiniCPM5-2B | any position, more than one allowed | `system` |
@@ -301,7 +301,7 @@ These chat models take images; put an `image_url` content part in the `content` 
 | MiniCPM-V-4.7-1B | `usage.prompt_tokens_details.image_tokens` |
 | MiniCPM-V-4.7-35B-A3B | `usage.prompt_tokens_details.image_tokens` |
 | Gemma-4-31B-IT | not verified |
-| Inkling-2-Mini | counted in `usage.prompt_tokens`, up to about 250 per image |
+| Inkling-2-Mini *(retired)* | counted in `usage.prompt_tokens`, up to about 250 per image |
 | Hy4-flash | `usage.prompt_tokens_details.image_tokens`, 72 in the sample |
 
 :::caution[Qwen3.8-27B nested the image count one level deeper]
