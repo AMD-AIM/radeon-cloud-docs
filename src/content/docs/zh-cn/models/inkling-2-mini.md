@@ -11,8 +11,8 @@ sidebar:
   <span class="rc-auth">model: <code>Inkling-2-Mini</code></span>
 </div>
 
-:::caution[本模型将于 2026-12-12 00:00（北京时间）下线]
-在此之前该模型已缩减容量，繁忙时请求可能被拒绝。下线后 Inkling-2-Mini 不再提供服务，请求会返回 `model_not_found` 错误。请改用
+:::caution[本模型已于 2026-12-12 00:00（北京时间）下线]
+Inkling-2-Mini 已停止提供，请求会返回 HTTP 400 错误（"Requested model Inkling-2-Mini not supported"）；本页保留备查。请改用
 [Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/)（支持思考、工具调用、长上下文和图片输入），只需看图理解的也可改用 [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-35b-a3b/)：改 `model` 即可，图片输入的用法不变。
 :::
 
