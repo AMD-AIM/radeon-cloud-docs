@@ -13,6 +13,8 @@ sidebar:
 
 ## 规格
 
+这里跑的权重是 **[Qwen/Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8)**。
+
 | | |
 |---|---|
 | 架构 | `Qwen3_5ForConditionalGeneration`，`model_type = qwen3_5` |
@@ -22,7 +24,6 @@ sidebar:
 | 中间维度 | 17,408 |
 | 词表 | 248,320 |
 | 视觉塔 | 27 层，宽度 1,152，16 头，patch 16，空间合并 2 |
-| 精度 | `bfloat16`——未量化 |
 
 ## 概览
 

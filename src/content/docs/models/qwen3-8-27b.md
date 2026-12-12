@@ -13,6 +13,8 @@ sidebar:
 
 ## Specifications
 
+The weights served here are **[Qwen/Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8)**.
+
 | | |
 |---|---|
 | Architecture | `Qwen3_5ForConditionalGeneration`, `model_type = qwen3_5` |
@@ -22,7 +24,6 @@ sidebar:
 | Intermediate dimension | 17,408 |
 | Vocabulary | 248,320 |
 | Vision tower | 27 layers, width 1,152, 16 heads, patch 16, spatial merge 2 |
-| Precision | `bfloat16` — unquantised |
 
 ## At a glance
 

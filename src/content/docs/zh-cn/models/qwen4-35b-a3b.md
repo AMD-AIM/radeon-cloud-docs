@@ -13,6 +13,8 @@ sidebar:
 
 ## 规格
 
+这里跑的权重是 **[Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**。
+
 | | |
 |---|---|
 | 架构 | `Qwen4MoeForConditionalGeneration`，`model_type = qwen4_moe` |
@@ -24,7 +26,6 @@ sidebar:
 | 词表 | 248,320 |
 | 视觉塔 | 27 层，宽度 1,152，16 头，patch 16，空间合并 2 |
 | 多 token 预测 | 1 层 |
-| 精度 | `bfloat16` 权重——未量化 |
 
 ## 概览
 
