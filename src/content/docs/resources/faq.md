@@ -45,10 +45,10 @@ Only files under `/workspace`, and only if you launched with **Persistent /works
 No. Storage is chosen at launch. Destroy the instance and launch again with **Persistent /workspace**.
 
 **How much persistent storage do I get?**
-25 GB. Some accounts can choose 100 GB. The two are separate volumes, so files saved on one don't show up on the other.
+25 GB. For large model weights, use **Mount a model** in the launch form instead of downloading them into `/workspace`. See [Keep your data](/radeon-cloud-docs/guides/storage/#mounted-models).
 
 **How big is the system disk?**
-Up to 190 GB. Your home directory and the packages you install with `pip` live on it; writes past 190 GB fail. For large datasets, use a temporary workspace (local storage); for models, prefer a mounted model. Persistent workspace storage is 25 GB or 100 GB.
+Up to 190 GB. Your home directory and the packages you install with `pip` live on it; writes past 190 GB fail. For large datasets, use a temporary workspace (local storage); for models, prefer a mounted model. Persistent workspace storage is 25 GB.
 
 ## Models and compatibility
 
