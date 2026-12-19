@@ -13,7 +13,7 @@ sidebar:
 
 ## 规格
 
-这里跑的权重是 **[Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**。
+本服务使用的权重为 **[Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**。
 
 | | |
 |---|---|
