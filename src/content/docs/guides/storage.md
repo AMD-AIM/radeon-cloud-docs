@@ -18,15 +18,13 @@ To pick persistent storage, turn on **Customize** in the launch form and set **W
 
 ## Capacity
 
-Persistent storage is 25 GB. Some accounts can choose **100 GB large storage** under **Persistent workspace capacity**.
+Persistent storage is 25 GB. For large model weights, use a [mounted model](#mounted-models) instead of downloading them into `/workspace`.
 
-The 25 GB and 100 GB options are two separate volumes. Files saved with one don't appear when you launch with the other, so stick to one capacity.
-
-The instance's system disk (where your home directory and the packages you install with `pip` live) holds up to 190 GB; writes past that fail. For large datasets, use a temporary workspace (local storage); for models, prefer a mounted model. Persistent workspace storage is 25 GB or 100 GB.
+The instance's system disk (where your home directory and the packages you install with `pip` live) holds up to 190 GB; writes past that fail. For large datasets, use a temporary workspace (local storage); for models, prefer a mounted model.
 
 ## How long persistent storage is kept
 
-Persistent workspace storage is kept while you use it. This covers both persistent workspaces, 25 GB and 100 GB.
+Persistent workspace storage is kept while you use it.
 
 - If **none of your instances has run for more than 30 days**, we send you a message in **Messages** in the console, with a deletion date at least 3 days later (in UTC).
 - Unless you launch an instance before that date, your persistent workspaces are deleted on that date. Launching an instance keeps them, and the 30 days start again.
@@ -48,7 +46,7 @@ This applies from 2026-12-07.
 
   Leave `torch` out of the file, so the image's ROCm build stays in place.
 
-Large datasets and model weights fill 25 GB quickly. Check usage with `du -sh /workspace/*` and `df -h /workspace`.
+Large datasets and model weights fill 25 GB quickly. Put model weights in a [mounted model](#mounted-models) instead. Check usage with `du -sh /workspace/*` and `df -h /workspace`.
 
 ## Mounted models
 
