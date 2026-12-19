@@ -13,6 +13,8 @@ sidebar:
 
 ## Specifications
 
+The weights served here are **[Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)**.
+
 | | |
 |---|---|
 | Architecture | `Qwen4MoeForConditionalGeneration`, `model_type = qwen4_moe` |
@@ -24,7 +26,6 @@ sidebar:
 | Vocabulary | 248,320 |
 | Vision tower | 27 layers, width 1,152, 16 heads, patch 16, spatial merge 2 |
 | Multi-token prediction | 1 layer |
-| Precision | `bfloat16` weights — unquantised |
 
 ## At a glance
 
