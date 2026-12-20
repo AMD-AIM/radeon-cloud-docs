@@ -29,8 +29,10 @@ Two models add a rule for long prompts. On [Qwen3.8-Flash-Next](/radeon-cloud-do
 
 | Limit | Scope | Typical value |
 |---|---|---|
-| Requests per minute | Per account | 20, on a 60-second sliding window |
+| Requests per minute | Per account | Depends on your tier (see below); counted over a 60-second sliding window |
 | Daily usage cap | Per account | Counted in Token Factory points (pts) over the calendar day in Beijing time; resets at 00:00 UTC+8 |
+
+Every API key gets a free daily base allowance. With **credit redemption** on, the first call each day uses 1 credit, and that day you get 2× the base allowance, up to 30 requests per minute. Later calls that day use no credits, and a day without calls uses none. With it off, the base allowance and rate may change with demand. The switch is on the [Token Factory](https://developer.amd.com.cn/radeon/tokenfactory) page.
 
 Chat, speech (`/v1/audio/speech`) and decision (`/v1/systemone`) requests all count against the same
 per-minute window and the same daily usage cap.
@@ -91,13 +93,15 @@ Gateway metering returns an OpenAI-shaped error at the top level, with the gener
 ```json
 {
   "error": {
-    "message": "Rate limit exceeded: maximum 20 requests per minute for this OneClick user. Please try again later.",
+    "message": "Rate limit exceeded: maximum N requests per minute for this OneClick user. Please retry in 18 seconds. 请 18 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numbers and capacity; redeem credits for stable limits: https://developer.amd.com.cn/radeon/tokenfactory?ui=new",
     "type": "rate_limit_error",
     "param": null,
     "code": "rate_limit_exceeded"
   }
 }
 ```
+
+`N` is your account's current limit, the same number as in `X-RateLimit-Limit-User-RPM`.
 
 Reaching the daily usage cap produces the same shape with `Daily usage limit exceeded: maximum $N per period for this OneClick user.`, and `Retry-After` set to the seconds remaining in the period.
 
@@ -160,6 +164,6 @@ def call_with_retry(payload, attempts=5):
     raise RuntimeError("rate limited after retries")
 ```
 
-If you consistently need more than the Token Factory allowance,
-[serve the model on your own instance](/radeon-cloud-docs/guides/serve-model/), where the only
+For more than the base tier, turn on credit redemption. If you consistently need more than Token
+Factory allows, [serve the model on your own instance](/radeon-cloud-docs/guides/serve-model/), where the only
 limit is what your instance can serve.
