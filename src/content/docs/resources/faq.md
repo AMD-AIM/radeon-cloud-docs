@@ -19,19 +19,25 @@ It depends on the sizes assigned to your account. **Size** in the launch form li
 **How do I get credits on the China site?**
 Exchange AMD AI Developer Program points for a coupon on [兑取算力](https://developer.amd.com.cn/points/redeem), then redeem it under **Credits & Usage → Redeem credits**. 1 point buys 1 hour, up to 20 points a day. See [AMD AI Developer Program](/radeon-cloud-docs/guides/developer-program/).
 
+**I registered for a hackathon. Why do I only see workshops?**
+Check that you're on the site in your invitation and that your account email matches the one you registered with. If the hackathon is still missing, ask the organizer to check the participant list. You don't need a workshop passcode. See [Join a hackathon](/radeon-cloud-docs/guides/community-event/#join-a-hackathon).
+
+**Do I need an SSH key if I only use the browser for a hackathon?**
+Yes. [Add your public key](/radeon-cloud-docs/guides/ssh/#add-your-public-key) in **Settings** before you launch. Once the instance is ready, you can open the notebook without connecting over SSH.
+
 **Who do I contact?**
 Email [member-service@mail.developer.amd.com.cn](mailto:member-service@mail.developer.amd.com.cn). [Troubleshooting](/radeon-cloud-docs/resources/troubleshooting/#still-stuck) lists what to include.
 
 ## Cost
 
 **What spends credits?**
-Running instances: 1 credit per GPU per hour. Token Factory doesn't use credits. A model service you run yourself does, because it runs on an instance.
+Standard instances, including those running your own model services, spend 1 credit per GPU per hour. Token Factory and instances launched from **Community → Event** don't spend your credits.
 
 **Am I charged while an instance is idle?**
-Yes. An instance spends credits for as long as it exists, whether or not you're using it. [Destroy it](/radeon-cloud-docs/guides/destroy/) when you're done.
+An idle standard instance still spends credits. An idle hackathon instance still uses the event's GPU-hours. [Destroy it](/radeon-cloud-docs/guides/destroy/) when you're done.
 
 **Will my instance be stopped for me?**
-Only when your credits run out, or when the **Auto-reclaim** time shown on the launch form has passed. Don't rely on either to save credits.
+Standard instances are deleted when you run out of credits or reach the **Auto-reclaim** time. [Event instances](/radeon-cloud-docs/guides/community-event/) have their own time limits. Save your files before you reach the limit.
 
 **Are Token Factory usage and credits the same thing?**
 No. Token Factory has its own daily usage cap, counted in points (pts). See it on **Credits & Usage**, or with [`GET /v1/usage`](/radeon-cloud-docs/api/usage/).

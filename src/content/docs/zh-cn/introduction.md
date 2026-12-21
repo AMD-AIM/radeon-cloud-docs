@@ -29,7 +29,7 @@ AMD Radeon Cloud 有两个站点，各自独立部署，分别服务不同地区
 
 实例可以在 [JupyterLab](/radeon-cloud-docs/zh-cn/guides/jupyterlab/) 里打开，也可以通过 [SSH](/radeon-cloud-docs/zh-cn/guides/ssh/) 连接，用法和一台带 GPU 的 Linux 机器一样：装软件包、下载权重、训练、做性能分析。
 
-实例运行期间每小时消耗[积分](/radeon-cloud-docs/zh-cn/guides/credits/)，用完请及时[销毁](/radeon-cloud-docs/zh-cn/guides/destroy/)。如果希望销毁后文件还在，启动时选择 **持久化 /workspace**，见[保存数据](/radeon-cloud-docs/zh-cn/guides/storage/)。在中国站，积分用 [AMD AI 开发者计划](/radeon-cloud-docs/zh-cn/guides/developer-program/) 的开发者积分兑换。
+普通实例运行期间每小时消耗[积分](/radeon-cloud-docs/zh-cn/guides/credits/)，用完请及时[销毁](/radeon-cloud-docs/zh-cn/guides/destroy/)。如果希望销毁后文件还在，启动时选择 **持久化 /workspace**，见[保存数据](/radeon-cloud-docs/zh-cn/guides/storage/)。在中国站，积分用 [AMD AI 开发者计划](/radeon-cloud-docs/zh-cn/guides/developer-program/) 的开发者积分兑换。
 
 实例还可以用 vLLM 部署你选的模型，对外提供兼容 OpenAI 的接口，见[部署模型服务](/radeon-cloud-docs/zh-cn/guides/serve-model/)。
 
@@ -50,6 +50,7 @@ AMD Radeon Cloud 有两个站点，各自独立部署，分别服务不同地区
 | 用途 | 入口 |
 |---|---|
 | 控制台：实例、积分、设置 | [developer.amd.com.cn/radeon](https://developer.amd.com.cn/radeon/) 或 [radeon-global.anruicloud.com](https://radeon-global.anruicloud.com/) |
+| 社区 → 活动：使用主办方提供的 GPU | [参加工作坊或黑客松](/radeon-cloud-docs/zh-cn/guides/community-event/) |
 | Token Factory：API Key、模型 | [developer.amd.com.cn/radeon/tokenfactory](https://developer.amd.com.cn/radeon/tokenfactory) |
 | Radeon Cloud CLI | [Radeon Cloud CLI](/radeon-cloud-docs/zh-cn/cli/overview/) |
 | AMD AI 开发者计划：开发者积分和优惠码（中国站） | [AMD AI 开发者计划](/radeon-cloud-docs/zh-cn/guides/developer-program/) |
