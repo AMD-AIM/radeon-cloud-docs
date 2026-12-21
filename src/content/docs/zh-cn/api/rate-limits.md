@@ -28,8 +28,10 @@ sidebar:
 
 | 限制 | 范围 | 典型值 |
 |---|---|---|
-| 每分钟请求数 | 每个账号 | 20，60 秒滑动窗口 |
+| 每分钟请求数 | 每个账号 | 按档位而定（见下文），60 秒滑动窗口 |
 | 每日用量上限 | 每个账号 | 以 Token Factory 的 pts 计量，按北京时间的自然日累计，每天 00:00（UTC+8）重置 |
+
+每个 API Key 每天有免费的基础额度。打开 **积分兑换** 后，每天第一次调用使用 1 积分，当天额度变为基础档的 2 倍，每分钟最多 30 次请求；当天之后的调用不再使用积分，当天不调用就不使用。未打开时，基础额度和速率可能随用户量调整。开关在 [Token Factory](https://developer.amd.com.cn/radeon/tokenfactory) 页面。
 
 聊天、语音合成（`/v1/audio/speech`）和决策（`/v1/systemone`）请求共用同一个每分钟窗口和同一个每日用量上限。
 
@@ -88,13 +90,15 @@ sidebar:
 ```json
 {
   "error": {
-    "message": "Rate limit exceeded: maximum 20 requests per minute for this OneClick user. Please try again later.",
+    "message": "Rate limit exceeded: maximum N requests per minute for this OneClick user. Please retry in 18 seconds. 请 18 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numbers and capacity; redeem credits for stable limits: https://developer.amd.com.cn/radeon/tokenfactory?ui=new",
     "type": "rate_limit_error",
     "param": null,
     "code": "rate_limit_exceeded"
   }
 }
 ```
+
+`N` 是账号当前的每分钟请求数，和响应头 `X-RateLimit-Limit-User-RPM` 里的数字相同。
 
 每日用量上限用完时，返回同样格式的错误，信息是 `Daily usage limit exceeded: maximum $N per period for this OneClick user.`，`Retry-After` 是本周期剩余的秒数。
 
@@ -148,4 +152,4 @@ def call_with_retry(payload, attempts=5):
     raise RuntimeError("rate limited after retries")
 ```
 
-如果长期需要比 Token Factory 额度更多的用量，请[在自己的实例上部署模型服务](/radeon-cloud-docs/zh-cn/guides/serve-model/)，那里的唯一限制是你的实例能处理多少请求。
+需要比基础档更多的用量，可以打开积分兑换。如果长期需要比 Token Factory 额度更多的用量，请[在自己的实例上部署模型服务](/radeon-cloud-docs/zh-cn/guides/serve-model/)，那里的唯一限制是你的实例能处理多少请求。
