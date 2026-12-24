@@ -9,7 +9,8 @@ sidebar:
 每个模型一页，对应 `https://developer.amd.com.cn/radeon/api/v1` 上提供的模型。
 
 当前有哪些模型以 [`GET /v1/models`](/radeon-cloud-docs/zh-cn/api/models/) 为准 ——
-这里有页面并不代表该模型当前在线。除以下五个各走自己的端点外，其余都在 `/v1/chat/completions` 上应答：
+这里有页面并不代表该模型当前在线。除以下六个各走自己的端点外，其余都在 `/v1/chat/completions` 上应答：
+[Qwen3-Embedding-8B](/radeon-cloud-docs/zh-cn/models/qwen3-embedding-8b/)（文本向量）、
 [MinerU2.5-Pro](/radeon-cloud-docs/zh-cn/models/mineru2-5-pro/)（文档 OCR）、
 [OmniVoice](/radeon-cloud-docs/zh-cn/models/omnivoice/)（语音合成），以及
 [Clef](/radeon-cloud-docs/zh-cn/models/clef/)、[d3](/radeon-cloud-docs/zh-cn/models/d3/) 和
@@ -22,6 +23,8 @@ sidebar:
 
 **新增：[Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/)**（2026-12-24），取代 Hy4-flash，老名字仍可调用。它不接受
 `reasoning_effort: "low"`，所以通用档位只有 `medium`，见[用一套代码调用所有模型](#用一套代码调用所有模型)。
+
+**新增：[Qwen3-Embedding-8B](/radeon-cloud-docs/zh-cn/models/qwen3-embedding-8b/)**（2026-12-16），文本向量模型，走 `/v1/embeddings`。
 
 **新增：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/)**（2026-11-29），速度快的纯文本模型，默认开启思考。
 
@@ -48,16 +51,19 @@ sidebar:
 
 `model` 字段要填模型 ID，一字不差。可以从 Token Factory 模型卡片上的 **Model** 一栏复制，
 也可以读 [`GET /v1/models`](/radeon-cloud-docs/zh-cn/api/models/) 里的 `id`。
-卡片标题和 `name` 字段可能与 ID 不同，都不能代替 ID 使用：
+卡片标题和 `name` 字段可能与 ID 不同，都不能代替 ID 使用，除非 `GET /v1/models` 把它们列在该模型的
+`aliases` 里：
 
 | 模型 ID（调用时填这个） | 卡片标题 | `/v1/models` 里的 `name` |
 |---|---|---|
 | `DeepSeek-V4-Flash` | DeepSeek-V4-Flash-0731 | DeepSeek-V4-Flash |
-| `DeepSeek-V4.1-Flash` | DeepSeek-V4.1-Flash-1017 | DeepSeek-V4.1-Flash |
+| `DeepSeek-V4.1-Flash` | DeepSeek-V4.1-Flash-1214 | DeepSeek-V4.1-Flash |
 | `Gemma-4-31B-IT` | Gemma-4-31B-IT | Gemma 4 31B |
 | `Muse-Glimmer-1.5-30B` | Muse-Glimmer-1.5-30B | Muse Glimmer 1.5 30B |
 
 其余模型的 ID、卡片标题和 `name` 都相同。
+
+目前有两个别名可用：`DeepSeek-V4.1-Flash-1214` 对应 `DeepSeek-V4.1-Flash`，`Hy4-flash` 对应 `Hy4.1-flash`。
 
 ## 规格
 
@@ -81,10 +87,11 @@ sidebar:
 | [Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/) | 1,048,320 | ✅ | ✅ |
 | [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/zh-cn/models/muse-glimmer-1-5-30b/) | 1,048,576 | ✅ | ✅ |
 
-以下五个模型不在此表，下面的参数对它们不适用：
+以下六个模型不在此表，下面的参数对它们不适用：
 
 | 模型 | 端点 | 输入 | 返回 | 计费单位 |
 |---|---|---|---|---|
+| [Qwen3-Embedding-8B](/radeon-cloud-docs/zh-cn/models/qwen3-embedding-8b/) | `POST /v1/embeddings` | 文本，每次最多 256 条 | 每条文本一个向量 | 输入 token |
 | [MinerU2.5-Pro](/radeon-cloud-docs/zh-cn/models/mineru2-5-pro/) | `POST /v1/ocr` | PDF 或图片 | Markdown | 页 |
 | [OmniVoice](/radeon-cloud-docs/zh-cn/models/omnivoice/) | `POST /v1/audio/speech` | 文本，最多 4,096 个字符 | 音频文件 | 输入字符 |
 | [Clef](/radeon-cloud-docs/zh-cn/models/clef/) | `POST /v1/systemone` | 情境、可选图片、带类型的问题 | 每个答案的概率 | 输入 token |
@@ -113,6 +120,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | Gemma-4-31B-IT | 0.035 | 0.07 | 0.0007 |
 | Hy4.1-flash | 0.14 | 0.28 | 0.0028 |
 | Muse-Glimmer-1.5-30B | 0.035 | 0.07 | 0.0007 |
+| Qwen3-Embedding-8B | 0.035 | — | — |
 | Clef | 0.035 | — | — |
 | d3 | 0.035 | — | — |
 | d3-flash | 0.035 | — | — |

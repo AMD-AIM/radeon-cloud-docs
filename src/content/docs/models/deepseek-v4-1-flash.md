@@ -12,9 +12,9 @@ sidebar:
 </div>
 
 :::note[Model ID and card title]
-The Token Factory card for this model is titled **DeepSeek-V4.1-Flash-1017**. Send
-`DeepSeek-V4.1-Flash` as `model`, the value in the card's **Model** field. The card title is not
-accepted as a model ID.
+The Token Factory card for this model is titled **DeepSeek-V4.1-Flash-1214**. Send
+`DeepSeek-V4.1-Flash` as `model`, the value in the card's **Model** field. The card title is
+accepted too, and reaches the same model.
 :::
 
 ## Specifications
@@ -88,11 +88,8 @@ image at 1,024 tokens.
 | JSON output | `response_format: {"type": "json_object"}` |
 | Thinking tiers | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
-Exceeding the window returns:
-
-```
-Requested token count exceeds the model's maximum context length of 1048576 tokens.
-```
+If the prompt plus `max_tokens` is over the window, `max_tokens` is lowered to fit. A prompt, or a
+`max_tokens`, that is over the window on its own returns 400.
 
 ## Example
 

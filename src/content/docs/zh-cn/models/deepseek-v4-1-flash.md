@@ -12,8 +12,8 @@ sidebar:
 </div>
 
 :::note[模型 ID 与卡片标题]
-Token Factory 上这个模型的卡片标题是 **DeepSeek-V4.1-Flash-1017**。调用时 `model` 填
-`DeepSeek-V4.1-Flash`，也就是卡片上 **Model** 一栏的值。卡片标题不能当作模型 ID 使用。
+Token Factory 上这个模型的卡片标题是 **DeepSeek-V4.1-Flash-1214**。调用时 `model` 填
+`DeepSeek-V4.1-Flash`，也就是卡片上 **Model** 一栏的值。填卡片标题也可以，调用的是同一个模型。
 :::
 
 ## 规格
@@ -85,11 +85,7 @@ Token Factory 上这个模型的卡片标题是 **DeepSeek-V4.1-Flash-1017**。�
 | JSON 输出 | `response_format: {"type": "json_object"}` |
 | 思考档位 | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
-超出窗口返回：
-
-```
-Requested token count exceeds the model's maximum context length of 1048576 tokens.
-```
+提示加 `max_tokens` 超出窗口时，`max_tokens` 会自动降到放得下；提示或 `max_tokens` 单独就超出窗口时返回 400。
 
 ## 示例
 

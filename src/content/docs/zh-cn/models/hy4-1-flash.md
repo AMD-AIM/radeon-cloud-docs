@@ -120,7 +120,7 @@ reasoning_effort error : low, should be no_think/high
 | 思考档位 | `none`（关闭）、`medium`、`high`、`xhigh`、`max`；`minimal` 和 `low` 返回 400 |
 | 工具调用 | `tool_choice: "auto"`；`required` 和指定函数不会强制生效 |
 
-提示加 `max_tokens` 超出窗口时，`max_tokens` 会自动降到放得下；提示本身就超出窗口时返回 400。
+提示加 `max_tokens` 超出窗口时，`max_tokens` 会自动降到放得下；提示或 `max_tokens` 单独就超出窗口时返回 400。
 
 :::caution[长提示很慢]
 整个窗口都能用，但接近 100 万 token 的提示，首个 token 可能要两分钟左右才返回。

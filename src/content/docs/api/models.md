@@ -90,7 +90,8 @@ Use any `id` from this list as the `model` field in [chat completions](/radeon-c
 | Field | Description |
 |---|---|
 | `id` | The name to send as `model`. |
-| `name`, `description`, `family`, `aliases` | Display metadata. |
+| `name`, `description`, `family` | Display metadata. |
+| `aliases` | Other names you can send as `model` for this entry. |
 | `architecture` | Input and output modalities, and the tokenizer family. |
 | `providers` | The backends serving this model, each with its own pricing and capability flags. |
 | `pricing` | Price per token as decimal strings: `prompt`, `completion`, and `input_cache_read` where prompt caching applies. A model billed by input characters, such as OmniVoice, puts its price per character in `prompt`. Counted against your daily allowance in Token Factory points, not charged as money. See [Usage and quota](/radeon-cloud-docs/api/usage/). |

@@ -128,8 +128,8 @@ rather than assuming one.
 | Thinking tiers | `none` (off), `medium`, `high`, `xhigh`, `max`; `minimal` and `low` are a 400 |
 | Tool calling | `tool_choice: "auto"`; `required` and named functions are not enforced |
 
-If the prompt plus `max_tokens` is over the window, `max_tokens` is lowered to fit. A prompt that is
-over the window on its own returns 400.
+If the prompt plus `max_tokens` is over the window, `max_tokens` is lowered to fit. A prompt, or a
+`max_tokens`, that is over the window on its own returns 400.
 
 :::caution[Long prompts are slow]
 The whole window is usable, but a prompt near 1M tokens can take about two minutes before the

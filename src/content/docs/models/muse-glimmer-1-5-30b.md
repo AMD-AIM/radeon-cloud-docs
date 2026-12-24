@@ -123,8 +123,8 @@ before using it.
 | Thinking tiers | `low`, `medium`, `high`, `xhigh`; cannot be turned off |
 | Tool calling | `tool_choice: "auto"`; `required` and named functions are not enforced |
 
-If the prompt plus `max_tokens` is over the window, `max_tokens` is lowered to fit. A prompt that is
-over the window on its own returns 400.
+If the prompt plus `max_tokens` is over the window, `max_tokens` is lowered to fit. A prompt, or a
+`max_tokens`, that is over the window on its own returns 400.
 
 :::caution[Long prompts take a while to start]
 The whole window is usable, but the model reads the full prompt before its first token. On an idle

@@ -10,7 +10,8 @@ One page per model, for the models served at `https://developer.amd.com.cn/radeo
 
 [`GET /v1/models`](/radeon-cloud-docs/api/models/) is the source of truth for what is available —
 a page existing here does not guarantee the model is currently published. All of them answer on
-`/v1/chat/completions` except five, which have their own endpoints:
+`/v1/chat/completions` except six, which have their own endpoints:
+[Qwen3-Embedding-8B](/radeon-cloud-docs/models/qwen3-embedding-8b/) (text embeddings),
 [MinerU2.5-Pro](/radeon-cloud-docs/models/mineru2-5-pro/) (document OCR),
 [OmniVoice](/radeon-cloud-docs/models/omnivoice/) (text-to-speech), and
 [Clef](/radeon-cloud-docs/models/clef/), [d3](/radeon-cloud-docs/models/d3/) and
@@ -24,6 +25,8 @@ Behaviour can change when a model moves to a different inference engine.
 **New: [Hy4.1-flash](/radeon-cloud-docs/models/hy4-1-flash/)** (2026-12-24), which replaces Hy4-flash; the old name still
 works. It rejects `reasoning_effort: "low"`, so the portable tier is `medium` — see
 [One client for every model](#one-client-for-every-model).
+
+**New: [Qwen3-Embedding-8B](/radeon-cloud-docs/models/qwen3-embedding-8b/)** (2026-12-16), text embeddings on `/v1/embeddings`.
 
 **New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (2026-11-29), a fast text model with thinking on by default.
 
@@ -51,16 +54,20 @@ rows in the tables below are kept for reference and marked *(retired)*. For imag
 
 Send the model ID in `model`, exactly as written. Copy it from the **Model** field on the model's
 card in Token Factory, or from `id` in [`GET /v1/models`](/radeon-cloud-docs/api/models/). The
-card title and the `name` field can differ from the ID, and neither is accepted in its place:
+card title and the `name` field can differ from the ID. They don't work in its place, unless
+`GET /v1/models` lists them in the model's `aliases`:
 
 | Model ID (send this) | Card title | `name` in `/v1/models` |
 |---|---|---|
 | `DeepSeek-V4-Flash` | DeepSeek-V4-Flash-0731 | DeepSeek-V4-Flash |
-| `DeepSeek-V4.1-Flash` | DeepSeek-V4.1-Flash-1017 | DeepSeek-V4.1-Flash |
+| `DeepSeek-V4.1-Flash` | DeepSeek-V4.1-Flash-1214 | DeepSeek-V4.1-Flash |
 | `Gemma-4-31B-IT` | Gemma-4-31B-IT | Gemma 4 31B |
 | `Muse-Glimmer-1.5-30B` | Muse-Glimmer-1.5-30B | Muse Glimmer 1.5 30B |
 
 For every other model, the ID, the card title and `name` are the same.
+
+Two aliases work today: `DeepSeek-V4.1-Flash-1214` for `DeepSeek-V4.1-Flash`, and `Hy4-flash` for
+`Hy4.1-flash`.
 
 ## Specifications
 
@@ -85,10 +92,11 @@ For every other model, the ID, the card title and `name` are the same.
 | [Hy4.1-flash](/radeon-cloud-docs/models/hy4-1-flash/) | 1,048,320 | ✅ | ✅ |
 | [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/models/muse-glimmer-1-5-30b/) | 1,048,576 | ✅ | ✅ |
 
-Five models are not in this table, and the parameters below do not apply to them:
+Six models are not in this table, and the parameters below do not apply to them:
 
 | Model | Endpoint | Takes | Returns | Billed per |
 |---|---|---|---|---|
+| [Qwen3-Embedding-8B](/radeon-cloud-docs/models/qwen3-embedding-8b/) | `POST /v1/embeddings` | text, up to 256 per request | a vector for every text | input token |
 | [MinerU2.5-Pro](/radeon-cloud-docs/models/mineru2-5-pro/) | `POST /v1/ocr` | a PDF or an image | Markdown | page |
 | [OmniVoice](/radeon-cloud-docs/models/omnivoice/) | `POST /v1/audio/speech` | text, up to 4,096 characters | an audio file | input character |
 | [Clef](/radeon-cloud-docs/models/clef/) | `POST /v1/systemone` | a state, optional images, typed questions | a probability for every answer | input token |
@@ -118,6 +126,7 @@ unless noted. They can change, so check the model's card for the current values.
 | Gemma-4-31B-IT | 0.035 | 0.07 | 0.0007 |
 | Hy4.1-flash | 0.14 | 0.28 | 0.0028 |
 | Muse-Glimmer-1.5-30B | 0.035 | 0.07 | 0.0007 |
+| Qwen3-Embedding-8B | 0.035 | — | — |
 | Clef | 0.035 | — | — |
 | d3 | 0.035 | — | — |
 | d3-flash | 0.035 | — | — |

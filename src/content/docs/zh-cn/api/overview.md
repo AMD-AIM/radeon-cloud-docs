@@ -47,7 +47,7 @@ Token Factory 使用你的 `rc-` API Key，模型服务使用它卡片上的 `sk
 - [`POST /v1/messages/count_tokens`](/radeon-cloud-docs/zh-cn/api/messages/#计算-token)：这些客户端发请求前先调用的 token 计数接口
 - [`GET /v1/usage`](/radeon-cloud-docs/zh-cn/api/usage/)：你的用量和今天剩余的额度
 
-有些模型使用 `/v1` 下的其他路径，例如语音合成用 `/v1/audio/speech`，文档解析用 `/v1/ocr`。[模型目录](/radeon-cloud-docs/zh-cn/models/overview/)里每个模型的页面都会列出它使用的路径。没有任何模型提供的路径返回 `404`。
+有些模型使用 `/v1` 下的其他路径，例如文本向量用 `/v1/embeddings`，语音合成用 `/v1/audio/speech`，文档解析用 `/v1/ocr`。[模型目录](/radeon-cloud-docs/zh-cn/models/overview/)里每个模型的页面都会列出它使用的路径。没有任何模型提供的路径返回 `404`。
 
 所有路径加不加 `/api` 前缀都可以：`/api/v1/models` 和 `/v1/models` 是同一个接口。
 
