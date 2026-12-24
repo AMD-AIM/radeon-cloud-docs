@@ -1,17 +1,48 @@
 ---
 title: Model Recipes
-description: Check an existing instance or launch a managed Qwen4 or Qwen3.8 service and verify inference.
+description: Deploy Qwen4, Qwen3.8 or MiniCPM-V on a Radeon PRO W7900D with RCC and verify your service.
 ---
 
-[Sign in with RCC](/radeon-cloud-docs/cli/quickstart/) and run `rcc ps`. If you have a development instance, start with the first option. Otherwise go to managed deployment.
+Choose **Qwen4-35B-A3B** or **Qwen3.8-Flash-Next** for text chat with Strata. For questions about an image, choose **MiniCPM-V-4.6**. The builder selects vLLM automatically.
 
-## Interactive Model Recipes
+Run `rcc serve` locally to allocate a GPU and launch a managed service. If you already have a development instance, [run inside that instance](#run-inside-an-existing-instance) to avoid a second allocation.
 
-Choose a model to preview or copy a command. Only running a launch command in your terminal consumes credits.
+## Before you begin
 
-[Open the model and command builder in a full tab ↗](/radeon-cloud-docs/recipes/?lang=en)
+1. [Sign in with RCC](/radeon-cloud-docs/cli/quickstart/) on the target site. RCC 1.4.0 uses V2 by default.
+2. Run `rcc doctor` to check your environment, `rcc ps` to check your instance and `rcc serve list` to see the recipes available to your account.
+3. Check the resource template. These Global test site recipes use one **AMD Radeon PRO W7900D** with 48 GB of VRAM and 55 GiB of system memory. Availability and permissions vary by site.
 
-<iframe title="Interactive Model Recipes" src="/radeon-cloud-docs/recipes/?lang=en" width="100%" height="740" loading="lazy" allow="clipboard-write" style="border:0;border-radius:12px"></iframe>
+## Launch a managed service
+
+Select a model and run the **Dry run** command locally. Check the model, engine and resource template before running **Launch**. **A dry run allocates no GPU. Launching a service consumes credits.**
+
+<iframe data-recipes="true" title="Model recipes and RCC command builder" src="/radeon-cloud-docs/recipes/?lang=en" width="100%" height="740" allow="clipboard-write" style="border:0;display:block"></iframe>
+
+[Open the builder in a separate tab ↗](/radeon-cloud-docs/recipes/?lang=en)
+
+## Choose your settings
+
+**Launch** requests the site default by model name. **Full recipe** pins the profile ID and version and returns immediately with `--no-wait`. Run only one. Choose **Full recipe** to reproduce the settings in your dry run.
+
+### Text chat with Strata
+
+Qwen4 uses UD-Q4_K_XL weights and Qwen3.8 uses IQ3_XXS. Both use an INT8 KV cache. Leave TP and EP to the engine. The configured context limit is `--max-model-len 262144`. Both profiles passed short chat tests on the Global test site. Test long prompts separately.
+
+Use `Qwen4-35B-A3B` or `Qwen3.8-Flash-Next-IQ3_XXS` in API requests. Check the model ID returned by the service.
+
+### Visual questions with vLLM
+
+MiniCPM-V runs on one GPU with `--tp 1`. The scheduler considers up to 64 sequences per iteration with `--max-num-seqs 64`. Actual concurrency depends on image size and text length. The engine budgets 90% of GPU memory with `--gpu-memory-utilization 0.9`. Start with one image and a short question using `minicpm-v`.
+
+## Verify and release
+
+```bash
+rcc serve status --until-ready --interval 5 --timeout 600
+rcc serve probe
+```
+
+Wait for `ready` before probing. Check both model discovery and inference. A timeout stops the wait while billing may continue. Inspect `rcc serve logs`, `rcc events` and `rcc serve history --limit 5`. Save your work and confirm the target with `rcc ps`. Only run `rcc instance delete --yes` when you intend to release the current instance. Check `rcc ps` again.
 
 ## Run inside an existing instance
 
@@ -27,50 +58,12 @@ command -v strata
 
 Check the version and weight format for the engine you plan to use. Leave any running service intact.
 
-**vLLM example** — With a compatible vLLM image and complete Qwen2.5 weights, replace the directory with your local model path and bind the server to loopback.
+**vLLM example** — With a compatible vLLM image and complete MiniCPM-V-4.6 weights, replace the directory with your local model path and bind the server to loopback.
 
 ```bash
-vllm serve /models/Qwen2.5-0.5B-Instruct --tensor-parallel-size 1 --host 127.0.0.1 --port 8000
+vllm serve /models/MiniCPM-V-4.6 --tensor-parallel-size 1 --host 127.0.0.1 --port 8000
 ```
 
 In another instance terminal run `curl -fsS http://127.0.0.1:8000/v1/models` and verify the model ID. Use a [tunnel](/radeon-cloud-docs/guides/tunnel/) for local access. Press Ctrl+C in the server terminal to stop it.
 
-**Strata** — Qwen4 needs the corresponding stage and DF2 pack. Qwen3.8 needs MTP and its dedicated pack. If the image provides `strata`, check `strata --help` and follow the launcher and configuration shipped with that image. Stop if the required files are missing. The presets below apply only to managed deployments.
-
-## Create a managed service with RCC
-
-RCC 1.4.0 defaults to V2. Run `rcc serve list` to check your account's catalog. The following profiles passed short chat requests on one HF GPU on the Global test site. Other sites may have different catalogs and permissions.
-
-| Model | Engine and quantization | Model ID for requests |
-| --- | --- | --- |
-| Qwen4-35B-A3B | Strata · UD-Q4_K_XL | `Qwen4-35B-A3B` |
-| Qwen3.8-Flash-Next | Strata · IQ3_XXS | `Qwen3.8-Flash-Next-IQ3_XXS` |
-
-### Preview the plan
-
-```bash
-rcc serve Qwen4-35B-A3B --engine strata --dry-run
-rcc serve Qwen3.8-Flash-Next --engine strata --dry-run
-```
-
-A dry run allocates no instance. Check the model, engine and resource template. Remove unsupported overrides. Both profiles use INT8 KV cache. Omit TP and EP.
-
-### Start one model
-
-The commands below allocate a GPU and consume credits. Check your current instance first and choose only one command.
-
-| Deployment | Command |
-| --- | --- |
-| Qwen4 site default | `rcc serve Qwen4-35B-A3B` |
-| Qwen3.8 site default | `rcc serve Qwen3.8-Flash-Next` |
-| Pin the Qwen4 Strata profile | `rcc serve strata-qwen4-35b-a3b-ud-q4-k-xl` |
-| Pin the Qwen3.8 Strata profile | `rcc serve strata-qwen38-flash-next-iq3-xxs` |
-
-### Verify and release
-
-```bash
-rcc serve status --until-ready --interval 5 --timeout 600
-rcc serve probe
-```
-
-Wait for `ready` before probing. Check both model discovery and inference. A timeout stops the wait while billing may continue. Inspect `rcc serve logs`, `rcc events` and `rcc serve history --limit 5`. Save your work and confirm the target with `rcc ps`. Only run `rcc instance delete --yes` when you intend to release the current instance. Check `rcc ps` again.
+**Strata** — Qwen4 needs the corresponding stage and DF2 pack. Qwen3.8 needs MTP and its dedicated pack. If the image provides `strata`, check `strata --help` and follow the launcher and configuration shipped with that image. Stop if the required files are missing.
