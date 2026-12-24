@@ -5,6 +5,14 @@ description: Check an existing instance or launch a managed Qwen4 or Qwen3.8 ser
 
 [Sign in with RCC](/radeon-cloud-docs/cli/quickstart/) and run `rcc ps`. If you have a development instance, start with the first option. Otherwise go to managed deployment.
 
+## Interactive Model Recipes
+
+Choose a model to preview or copy a command. Only running a launch command in your terminal consumes credits.
+
+[Open the model and command builder in a full tab ↗](/radeon-cloud-docs/recipes/?lang=en)
+
+<iframe title="Interactive Model Recipes" src="/radeon-cloud-docs/recipes/?lang=en" width="100%" height="740" loading="lazy" allow="clipboard-write" style="border:0;border-radius:12px"></iframe>
+
 ## Run inside an existing instance
 
 Compare the image version or digest, GPU count, free memory, weight revision and mount path with the requirements of your model. A tag alone cannot confirm an exact image match. Check these manually. A managed dry run does not inspect software inside an instance.

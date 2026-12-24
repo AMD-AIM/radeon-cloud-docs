@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCC Model Recipes · Radeon Cloud</title>
+<style>
+* { box-sizing:border-box}
+body { margin:0; color:#182337; background:#f6f8fb; font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+header,nav,.row,.brand,.top { display:flex; align-items:center; gap:12px}
+header { background:white; border-bottom:1px solid #dde3ee; padding:0 4%; height:70px; gap:5%}
+.brand { font-size:20px; letter-spacing:-.7px; font-weight:700}
+nav { gap:26px; height:100%}
+button,input,select { font:inherit; color:inherit; border:1px solid #dae0ea; border-radius:7px; background:white; padding:8px 12px; min-width:0}
+button,select,summary { cursor:pointer}
+button:hover { background:#eef4ff}
+button:disabled { opacity:.44; cursor:default}
+nav button,.flat { border:none; background:none; padding:0}
+nav button { height:100%; border-radius:0; font-weight:600; color:#637086}
+nav .on { color:#235ce5; box-shadow:inset 0 -3px}
+a,.flat { color:#235dd7; text-decoration:none}
+.push { margin-left:auto}
+main { width:92%; max-width:1440px; margin:32px auto}
+.layout { display:grid; grid-template-columns:238px minmax(0,1fr); gap:32px}
+.box,article { background:white; border:1px solid #dfe5ef; border-radius:13px; padding:23px; box-shadow:0 2px 4px #14274704}
+aside.box { padding:16px 12px; align-self:start}
+aside input { width:100%; background:#f8fafc}
+small,p,.hint { color:#68768d}
+small,.hint { font-size:12px}
+h1,h2,h3,p { margin:0}
+h1 { font-size:31px; letter-spacing:-1px}
+h2 { font-size:18px}
+h3 { font-size:15px}
+aside h3 { margin:0 5px 14px}
+aside small { display:block; margin:18px 8px 6px}
+#list button { width:100%; display:flex; gap:10px; align-items:center; text-align:left; border:none; padding:10px 8px; font-weight:500; font-size:13px; overflow-wrap:anywhere}
+.avatar { display:grid; place-items:center; width:25px; height:25px; flex:none; border-radius:7px; background:var(--bg); color:var(--fg); font-weight:800; font-size:15px}
+#list .on { background:#eaf1ff; color:#1856d8; font-weight:650}
+.tag { font-size:12px; background:#fff3dd; color:#995409; border-radius:5px; padding:3px 8px; font-weight:500; white-space:nowrap}
+.green { background:#e3f7ee; color:#127554}
+.top { justify-content:space-between; margin:4px 0 21px}
+.cols { display:grid; grid-template-columns:1.16fr 1fr; gap:20px; align-items:start}
+.cols>* { min-width:0}
+.row { flex-wrap:wrap; gap:9px}
+.choices { display:flex; gap:9px}
+.choices button { flex:1; padding:10px 5px; font-weight:600}
+.choices .on,.toggle .on { color:#1856d8; background:#eef4ff; border-color:#306cff; box-shadow:inset 0 0 0 .4px #306cff}
+.choices small { display:block; font-weight:400}
+.group { border-top:1px solid #e9edf3; margin-top:19px; padding-top:17px}
+.group h3 { margin-bottom:10px; font-size:14px}
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:14px}
+label { font-size:13px; color:#526079}
+select,input { width:100%; margin-top:5px}
+.term { background:#121b2d; color:white; border-radius:13px; overflow:hidden}
+.term .row { padding:15px 19px; background:#1c273d}
+.term button { background:#35415a; color:white; border:none; padding:5px 12px; font-size:13px}
+.term button:hover { background:#49597a}
+pre,code { font-family:Consolas,monospace}
+pre { margin:0; padding:21px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; line-height:1.95; color:#e9efff}
+pre b { color:#70e6cd}
+pre i { color:#93befb; font-style:normal}
+.term footer { padding:13px 20px; border-top:1px solid #303b51; color:#aab9d2; font-size:12px}
+.detail { margin-top:17px; font-size:13px}
+.detail p { margin-top:9px}
+.detail code,article code { background:#eef3fa; padding:2px 5px; border-radius:4px; overflow-wrap:anywhere}
+.toggle { display:flex; gap:5px; margin-top:14px}
+.toggle button { flex:1; font-size:13px}
+.err { color:#ffb4ab}
+article { max-width:1060px; margin:auto; padding:32px}
+article h2 { margin:26px 0 9px}
+article p { margin:10px 0}
+table { width:100%; text-align:left; border-collapse:collapse; font-size:13px}
+td,th { padding:11px; border-bottom:1px solid #e7ebf1; overflow-wrap:anywhere}
+th { background:#f5f7fc}
+summary { font-weight:600; color:#255ed6}
+article img { display:block; width:100%; max-width:880px; margin:auto}
+details { margin:20px 0}
+.scroll { overflow:auto}
+.mono { font:13px Consolas,monospace}
+.eyebrow { color:#3467d6; font-size:11px; font-weight:700; letter-spacing:1.7px}
+.sub { margin-top:5px; font-size:13px}
+.hero { display:flex; align-items:center; gap:14px}
+.hero .avatar { width:49px; height:49px; font-size:28px; border-radius:13px}
+
+@media(max-width:1150px) { .layout { grid-template-columns:205px minmax(0,1fr); gap:18px}
+.cols { gap:12px}
+.box { padding:16px}
+.choices button { font-size:12px}
+pre { font-size:12px}
+}
+
+@media(max-width:990px) { .cols { grid-template-columns:1fr}
+.top { flex-wrap:wrap}
+header { gap:20px}
+.push.link { display:none}
+}
+
+@media(max-width:720px) { header { height:auto; flex-wrap:wrap; padding-top:12px; gap:8px}
+nav { height:43px; width:100%; justify-content:space-between; gap:5px}
+.layout { display:block}
+aside.box { margin-bottom:20px}
+#list { max-height:125px; overflow:auto}
+aside small { margin:6px}
+main { margin:16px auto}
+article { padding:15px}
+h1 { font-size:24px}
+.hero .avatar { display:none}
+td,th { padding:6px}
+table { min-width:510px}
+.hero { flex-wrap:wrap; gap:6px}
+}
+
+.choices { flex-wrap:wrap}
+.choices select { flex:1}
+.choices button { min-width:75px}
+#list button { overflow-wrap:anywhere}
+.avatar { font-family:Arial}
+#list button { font-family:"Segoe UI",sans-serif}
+@media(min-width:721px) { #list { max-height:740px; overflow:auto}
+}
+@media(max-width:1150px) { .choices button { min-width:42%}
+}
+[hidden] { display:none!important }
+.avatar { background:#e8efff; color:#225cd5 }
+.hardware { margin-bottom:12px; color:#1b50b7 }
+#concurrency button { min-width:38px; padding:7px 4px }
+#vision { display:block; margin-top:10px }
+#mm { width:auto; accent-color:#235de0 }
+#probe { background:#f1f5fb; color:#183051; padding:10px; margin-top:10px }
+summary { margin-bottom:12px }
+@media(min-width:991px) { .output { position:sticky; top:16px } }
+#list button small { margin:3px 0; font-weight:400; }
+#site { margin-bottom:6px; }
+#placement { margin-top:14px; display:flex; align-items:center; justify-content:space-between; }
+#pool { width:auto; }
+@media(max-width:720px) { #list { max-height:290px; } }
+
+.tone0 { --bg:#e4edff; --fg:#275dea }
+.tone1 { --bg:#e0f7f5; --fg:#05867e }
+.tone2 { --bg:#f0eaff; --fg:#7640d4 }
+.tone3 { --bg:#ffece3; --fg:#bd5427 }
+.avatar { background:var(--bg,#e4edff); color:var(--fg,#275dea) }
+.layout > section,.top > div,.hero h1 { min-width:0; overflow-wrap:anywhere }
+#managedEngines span { flex:1; border:1px solid #dae0ea; border-radius:7px; text-align:center; padding:10px 2px; font-weight:600; color:#68768d; font-size:13px }
+#managedEngines .on { color:#1856d8; border-color:#306cff }
+#facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:0 }
+#facts dt { color:#526079; font-size:13px }
+#facts dd { margin:5px 0 0; border:1px solid #dae0ea; padding:8px 12px; border-radius:7px; font-size:13px; background:#fafbfd; overflow-wrap:anywhere }
+#profile details:last-of-type { margin-bottom:0 }
+.commandLine { display:block; overflow-wrap:anywhere }
+.commandLine + .commandLine { padding-left:1ch }
+.commandLine:not(:last-child)::after { content:" \\"; color:#aab9d2 }
+#cmd { font-size:13px; line-height:2.1 }
+#profile .hint { margin-top:9px }
+@media(max-width:540px) {
+  #managedEngines span { flex-basis:42% }
+  #managed .choices select { flex-basis:100% }
+  #facts { gap:10px }
+  #facts dd { padding:7px }
+  .hero h1 { font-size:21px }
+}
+[hidden]{display:none!important}
+header{gap:16px}
+header .brand{gap:10px}
+nav{gap:20px}
+#list button{margin:4px 0}
+#list small{margin:0;font-size:12px;font-weight:400}
+#list .on small{color:#315bab}
+.choices span{white-space:nowrap}
+#facts dd{user-select:all}
+.term footer{color:#c9d4e8}
+#cmd{white-space:pre-wrap;overflow-wrap:anywhere;min-height:76px}
+#params{width:100%;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#notice{color:#465976}
+#links{padding:8px 0}
+#group{font-weight:600}
+#search{margin-top:10px}
+.toggle button{min-width:66px;padding:9px 4px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #3674e4;outline-offset:2px}
+@media(max-width:990px){.output{grid-row:1}.top{flex-wrap:wrap;gap:10px}.layout{grid-template-columns:185px minmax(0,1fr)}}
+@media(max-width:720px){header{padding:12px 4%}header .brand{font-size:17px}header .tag{display:none}.layout{display:block}aside.box{padding:12px}#list{display:flex;overflow:auto;gap:6px;max-height:none}#list button{min-width:158px;padding:8px}#list .avatar{display:none}#filters{display:flex;gap:8px}#filters>*{margin:0;width:50%}#list small{margin:0}.top{margin-bottom:12px}.toggle{flex-wrap:wrap}.toggle button{flex:1 0 40%}#title{font-size:21px}#check{max-width:45%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="#df253e" aria-hidden="true"><path d="M3 2H30V29L22 21V10H11ZM2 11L10 19V22H13L21 30H2Z"/></svg>Radeon Cloud</div>
+  <span class="tag" id="preview"></span><button id="lang" class="push">English</button>
+</header>
+<main>
+<div class="layout">
+  <aside class="box">
+    <h3 id="group"></h3>
+    <div id="filters"><select id="engine"><option value="">全部引擎</option><option>Strata</option><option>vLLM</option></select>
+    <input id="search" type="search"></div>
+    <small id="total" aria-live="polite"></small><div id="list"></div>
+    <p class="hint group" id="notice"></p>
+  </aside>
+  <section>
+    <div class="eyebrow">MODEL RECIPES　 /　 RCC SERVE</div>
+    <div class="top">
+      <div><div class="hero"><span class="avatar tone0" id="avatar" aria-hidden="true"></span><h1 id="title"></h1><span id="badge" class="tag green"></span></div>
+      <p id="observed" class="sub"></p></div>
+      <button id="share"></button>
+    </div>
+    <div class="cols">
+      <section class="box">
+        <div class="row"><h2 id="config"></h2><span class="tag green push" id="task"></span></div>
+        <div class="group"><h3 id="hardware"></h3><strong>AMD Radeon PRO W7900D</strong><p class="sub" id="gpu"></p></div>
+        <div class="group"><h3 id="framework"></h3><div class="choices" id="managedEngines"></div></div>
+        <div class="group"><h3 id="parameters"></h3><dl id="facts"></dl></div>
+        <details><summary id="native"></summary><pre id="params"></pre><p id="nativeNote"></p></details>
+      </section>
+      <section class="output">
+        <div class="term">
+          <div class="row"><strong id="cmdTitle"></strong><button class="push" id="copy"></button></div>
+          <pre id="cmd" aria-live="polite"></pre><footer id="state"></footer>
+        </div>
+        <div class="toggle" id="tabs"></div>
+        <div class="box detail"><h3 id="before"></h3><p id="preflight"></p><pre>rcc doctor
+rcc serve list</pre></div>
+        <div class="box detail"><div class="row"><h3 id="verify"></h3><button id="check" class="flat push"></button></div>
+          <pre id="probe">rcc serve probe</pre><p id="probeNote"></p>
+          <details><summary id="trouble"></summary><pre>rcc serve status --until-ready
+rcc serve logs
+rcc serve history --limit 5
+rcc ps</pre></details>
+        </div>
+        <p id="feedback" role="status"></p><input id="fallback" readonly hidden aria-label="Copy manually">
+      </section>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+(() => {
+  'use strict';
+  // Public example profiles only. This page never calls a cloud API.
+  const models = [
+    {name:'Qwen4-35B-A3B', id:'strata-qwen4-35b-a3b-ud-q4-k-xl', quant:'ud-q4-k-xl', api:'Qwen4-35B-A3B'},
+    {name:'Qwen3.8-Flash-Next', id:'strata-qwen38-flash-next-iq3-xxs', quant:'iq3-xxs', api:'Qwen3.8-Flash-Next-IQ3_XXS'},
+    {name:'Qwen2.5-0.5B-Instruct', id:'qwen2.5-0.5b-hf', api:'Qwen/Qwen2.5-0.5B-Instruct'},
+    {name:'MiniCPM5-1B', id:'minicpm5-1b-hf', api:'OpenBMB/MiniCPM5-1B'},
+    {name:'MiniCPM-V-4.6', id:'minicpm-v46', api:'minicpm-v', vision:true},
+    {name:'PaddleOCR-VL', id:'paddleocr-vl-0.9b', api:'PaddleOCR-VL-0.9B', ocr:true}
+  ];
+  const $ = id => document.getElementById(id);
+  const engine = m => m.quant ? 'Strata' : 'vLLM';
+  const initial = new URLSearchParams(location.hash.slice(1) || location.search);
+  let en = initial.get('lang') === 'en';
+  let selected = models.find(m => m.id === initial.get('model')) || models[0];
+  let tab = ['0','1','2','3'].includes(initial.get('view')) ? Number(initial.get('view')) : 0;
+  const t = (zh,english) => en ? english : zh;
+  const set = (id, text) => $(id).textContent = text;
+  function element(tag,text,cls='') {
+    const el=document.createElement(tag);
+    el.textContent=text;
+    el.className=cls;
+    return el;
+  }
+  function task(m) {
+    return m.ocr ? t('文档识别','OCR') : m.vision ? t('视觉问答','Visual Q&A') : t('文本对话','Chat');
+  }
+  function link() {
+    const url = new URL(location.href);
+    url.hash = new URLSearchParams({model:selected.id,view:tab,lang:en?'en':'zh'});
+    return url.href;
+  }
+  function list() {
+    const q=$('search').value.trim().toLowerCase();
+    const matches=models.filter(m=>(!$('engine').value || engine(m)===$('engine').value)
+      && (m.name+' '+m.id+' '+engine(m)).toLowerCase().includes(q));
+    set('total', matches.length ? t('匹配配方 · ','Matching profiles · ')+matches.length : t('未找到配方，请修改筛选条件。','No matches. Change the filters.'));
+    if (matches.length && !matches.includes(selected)) selected=matches[0];
+    $('list').replaceChildren(...matches.map(m=>{
+      const btn=element('button','',m===selected?'on':'');
+      const label=element('span',m.name);
+      label.append(element('small',task(m)+' · '+engine(m)));
+      btn.setAttribute('aria-pressed', String(m===selected));
+      btn.append(element('span',m.name[0],'avatar tone'+(models.indexOf(m)%4)),label);
+      btn.onclick=()=>{selected=m;render();};
+      return btn;
+    }));
+    document.querySelector('main .layout > section').hidden=!matches.length;
+  }
+  function render() {
+    document.documentElement.lang=en?'en':'zh-CN';
+    set('lang',t('English','简体中文'));
+    set('preview',t('交互预览 · 不创建实例','Preview · No resources allocated'));
+    set('group',t('RCC 模型目录','RCC model catalog'));
+    $('engine').options[0].textContent=t('全部引擎','All engines');
+    $('engine').setAttribute('aria-label',t('筛选引擎','Filter engines'));
+    $('search').placeholder=t('搜索模型…','Search models…');
+    $('search').setAttribute('aria-label',$('search').placeholder);
+    list();
+    const m=selected;
+    const e=engine(m);
+    const version=m.quant?'gt-strata-1':'gt-hf-3';
+    set('title',m.name);
+    set('avatar',m.name[0]);
+    set('badge',t('推理已验证','Inference tested'));
+    set('observed',t('Global 测试站 · HF 单卡示例','Global test site · Single GPU on HF'));
+    set('share',t('复制配置链接','Copy link'));
+    set('notice',t('示例来自测试站。实际支持的模型和资源以当前账号目录为准。','Examples from a test site. Check your account catalog for actual availability.'));
+    set('config',t('部署配置','Deployment'));
+    set('hardware',t('硬件规格','Hardware'));
+    set('gpu',t('1 GPU · 48 GB 显存 · 55 GiB 内存','1 GPU · 48 GB VRAM · 55 GiB RAM'));
+    set('task',task(m));
+    set('framework',t('推理框架','Engine'));
+    $('managedEngines').replaceChildren(element('span',e,'on'));
+    set('parameters',t('推理参数','Parameters'));
+    const facts=[
+      [t('模型 ID','Profile ID'),m.id],
+      [t('配方版本','Recipe version'),version],
+      [t('API 模型名','API model name'),m.api],
+      [t('张量并行','Tensor parallelism'),m.quant?t('引擎默认','Engine default'):'1']
+    ];
+    const args=['--engine '+e.toLowerCase(),'--gpu-count 1','--recipe-version '+version];
+    if(m.quant) {
+      facts.push([t('量化','Quantization'),m.quant.toUpperCase()],['KV cache','INT8'],[t('启动上下文','Context limit'),'262144']);
+      args.push('--quantization '+m.quant,'--kv-cache-dtype int8','--max-model-len 262144');
+    } else {
+      args.push('--tp 1');
+      if(m.vision) args.push('--max-model-len 4096','--max-num-seqs 64','--gpu-memory-utilization 0.9');
+      if(m.vision) facts.push([t('启动上下文','Context limit'),'4096'],[t('最大并发','Max sequences'),'64']);
+    }
+    $('facts').replaceChildren(...facts.map(([key,value])=>{
+      const pair=document.createElement('div');
+      pair.append(element('dt',key),element('dd',value));
+      return pair;
+    }));
+    set('native',t('查看引擎参数','Engine settings'));
+    set('params',m.quant?'--cards 1 --max-context 262144 --kv int8':'--tensor-parallel-size 1'+
+      (m.vision?' --dtype bfloat16 --max-model-len 4096 --max-num-seqs 64 --gpu-memory-utilization 0.9':
+      m.ocr?' --max-num-batched-tokens 8192 --no-enable-prefix-caching --mm-processor-cache-gb 0':''));
+    set('nativeNote',t('仅供核对该预设。已有实例需要另行检查镜像、权重和启动脚本。','Reference only. Check the image, weights and launcher on an existing instance.'));
+    const labels=en?['Launch','Dry run','Catalog','Full recipe']:['启动命令','参数预检','查询目录','完整配方'];
+    $('tabs').replaceChildren(...labels.map((label,i)=>{
+      const button=element('button',label,tab===i?'on':'');
+      button.setAttribute('aria-pressed',String(tab===i));
+      button.onclick=()=>{tab=i;render();};
+      return button;
+    }));
+    set('cmdTitle','❯_  '+labels[tab]);
+    const parts=[['rcc serve '+m.name],['rcc serve '+m.id,'--dry-run',...args],['rcc serve list'],['rcc serve '+m.id,...args,'--no-wait']][tab];
+    $('cmd').replaceChildren(...parts.map((part,i)=>element('span',(i?' ':'')+part,'commandLine')));
+    set('state',tab===1?t('只验证配方，不会创建实例。','Check the recipe without allocating a GPU.'):
+      tab===2?t('查询当前账号的可用模型。','List models available to your account.'):
+      t('仅复制不会创建实例。在终端执行此命令会申请 GPU 并消耗积分。','Copying is free. Running this command allocates a GPU and consumes credits.'));
+    set('before',t('部署前确认','Before launch'));
+    set('preflight',t('需要支持 V2 的 RCC 1.4.0。先确认站点和模型可用，再执行参数预检。','Use a V2-enabled RCC 1.4.0 client. Check your site and catalog before a dry run.'));
+    set('verify',t('验证服务','Verify service'));
+    set('probeNote',t('等待 ready 后再探测。超时后实例可能仍在计费。','Probe after ready. Billing may continue after a timeout.'));
+    set('trouble',t('查看进度与日志','Progress and logs'));
+    for(const id of ['copy','check']) set(id,t('复制命令','Copy'));
+    set('feedback','');
+    $('fallback').hidden=true;
+    history.replaceState(null,'',link());
+  }
+  async function copy(id,value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      set(id,t('已复制','Copied'));
+    } catch {
+      $('fallback').hidden=false;
+      $('fallback').value=value;
+      $('fallback').select();
+      set('feedback',t('请手动复制选中的内容。','Copy the selected text manually.'));
+    }
+  }
+  $('lang').onclick=()=>{en=!en;render();};
+  $('search').oninput=render;
+  $('engine').onchange=render;
+  $('copy').onclick=()=>copy('copy',$('cmd').textContent);
+  $('check').onclick=()=>copy('check',$('probe').textContent);
+  $('share').onclick=()=>copy('share',link());
+  render();
+})();
+</script>
+</body>
+</html>

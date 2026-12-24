@@ -5,6 +5,14 @@ description: 选择已有实例或托管部署，预检 Qwen4 和 Qwen3.8 配方
 
 先按 [RCC 终端快速入门](/radeon-cloud-docs/zh-cn/cli/quickstart/) 登录，运行 `rcc ps`。如果已经有可访问的开发实例，先看第一种方式。如果没有实例，直接使用第二种方式。
 
+## Model Recipes 交互预览
+
+选择模型后可切换启动命令、参数预检、查询目录和完整配方。页面只生成命令，运行启动命令会消耗积分。
+
+[全屏打开模型配方与命令生成器 ↗](/radeon-cloud-docs/recipes/)
+
+<iframe title="Model Recipes 交互预览" src="/radeon-cloud-docs/recipes/" width="100%" height="740" loading="lazy" allow="clipboard-write" style="border:0;border-radius:12px"></iframe>
+
 ## 在已有实例中运行
 
 先在控制台核对当前实例的镜像版本或摘要、GPU 卡数、可用显存、权重版本和挂载目录。镜像只有标签、没有可核对的摘要时，不能确认它与配方完全一致。这里需要手动核对。`rcc serve --dry-run` 用于查询托管配方，无法验证实例里的依赖。
