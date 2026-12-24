@@ -18,9 +18,10 @@ model. It mixes sparse-attention and sliding-window layers, takes text and image
 answering unless you turn that off.
 
 :::note[Hy4.1-flash replaced Hy4-flash on 2026-12-24]
-The architecture, context window and usage rates are the same. Tencent reports better results in
-office work, frontend development and computer use. Requests that still send `Hy4-flash` are
-answered by Hy4.1-flash; switch to the new name when you can.
+The architecture and context window are the same. Tencent reports better results in office work,
+frontend development and computer use. Usage rates were halved on 2026-12-25; see
+[Usage rates](/radeon-cloud-docs/models/overview/#usage-rates). Requests that still send
+`Hy4-flash` are answered by Hy4.1-flash; switch to the new name when you can.
 :::
 
 ### Architecture
@@ -43,6 +44,9 @@ From the shipped `config.json`:
 The vision encoder has 27 layers, hidden size 1,152, patch 16 and a 2×2 spatial merge.
 
 ## On Radeon Cloud
+
+The weights served here are **[tencent/Hy4.1-flash-INT4](https://huggingface.co/tencent/Hy4.1-flash-INT4)**,
+Tencent's official INT4 release.
 
 ### At a glance
 
@@ -132,7 +136,7 @@ If the prompt plus `max_tokens` is over the window, `max_tokens` is lowered to f
 `max_tokens`, that is over the window on its own returns 400.
 
 :::caution[Long prompts are slow]
-The whole window is usable, but a prompt near 1M tokens can take about two minutes before the
+The whole window is usable, but a prompt near 1M tokens can take a few minutes before the
 first token. Raise your client timeout before sending prompts of several hundred thousand tokens.
 :::
 
