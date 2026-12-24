@@ -25,7 +25,6 @@ h2 { font-size:18px; line-height:1.4 }
 p { color:var(--dim); font-size:15px }
 .hero { margin:26px 0 20px; justify-content:space-between }
 .hero p { margin-top:6px }
-.tag { background:#def6ea; color:#096443; font-size:13px; font-weight:600; padding:4px 10px; border-radius:6px }
 .layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; padding-bottom:36px }
 .panel { background:white; border:1px solid var(--line); border-radius:14px; min-width:0 }
 .block { padding:20px 23px }
@@ -103,7 +102,6 @@ pre + p { margin-top:10px }
   .hero { gap:8px }
   dl div { font-size:14px }
 }
-#summary { max-width:78ch; line-height:1.7; margin-top:8px }
 .hero > div { flex:1 1 360px }
 .embedded header { display:none }
 body.embedded { background:transparent }
@@ -126,8 +124,7 @@ body.embedded { background:transparent }
 </div></header>
 <main>
   <div class="hero">
-    <div><div class="row"><h1 id="title"></h1><span id="badge" class="tag"></span></div>
-      <p id="observed"></p><p id="summary" aria-live="polite"></p></div>
+    <div><h1 id="title"></h1><p id="scope"></p></div>
     <button id="share"></button>
   </div>
   <div class="layout">
@@ -222,28 +219,19 @@ rcc ps</pre></details>
     const m=selected;
     const e=engine(m);
     const version=m.quant?'gt-strata-1':'gt-hf-3';
-    set('title',m.name);
-
-    set('badge',m.quant?t('短对话已验证','Chat tested'):t('视觉问答','Visual Q&A'));
-    set('summary',m.vision
-      ? t('用一张图片和一个问题检查视觉问答。vLLM 使用 BF16，图像和文字都要占用 4,096 个 token 的上下文预算。',
-          'Try one image and a short question. This vLLM recipe uses BF16. Image and text tokens share the 4,096-token context window.')
-      : m.quant==='iq3-xxs'
-        ? t('这款文本配方使用 IQ3_XXS 权重和 INT8 KV 缓存。复用实例时，请检查镜像是否包含匹配的 MTP 文件和专用权重包。',
-            'This text recipe pairs IQ3_XXS weights with an INT8 KV cache. On an existing instance, check for the matching MTP files and model pack.')
-        : t('这款文本配方使用 UD-Q4_K_XL 权重和 INT8 KV 缓存。先用短对话验证服务，再逐步增加输入长度。',
-            'This text recipe pairs UD-Q4_K_XL weights with an INT8 KV cache. Verify a short conversation before increasing the prompt length.'));
-    set('observed',e+t(' · Global 测试站 · 单卡配方',' · Global test site · Single GPU'));
+    set('title',t('生成部署命令','Build a launch command'));
+    set('scope',t('下方为示例配方。运行 rcc serve list 查看当前站点对你开放的全部配方。',
+      'These are example recipes. Run rcc serve list to see the full catalog available to your account on this site.'));
     set('share',t('复制配置链接','Copy link'));
     set('notice',t('选择模型后自动匹配引擎。更换引擎时，模型会随之切换。','Selecting a model sets its engine. Changing the engine selects a compatible model.'));
     set('config',t('模型与引擎','Model and engine'));
-    set('hardware',t('硬件规格','Hardware'));
+    set('hardware',t('示例硬件规格','Example hardware'));
     set('gpu',t('1 GPU · 48 GB 显存 · 55 GiB 内存','1 GPU · 48 GB VRAM · 55 GiB RAM'));
 
     set('framework',t('推理框架','Engine'));
     set('parameters',t('推理参数','Parameters'));
     const facts=[
-      [t('模型 ID','Profile ID'),m.id],
+      [t('配方 ID','Profile ID'),m.id],
       [t('配方版本','Recipe version'),version],
       [t('API 模型名','API model name'),m.api],
       [t('张量并行','Tensor parallelism'),m.quant?t('引擎默认','Engine default'):'1']
