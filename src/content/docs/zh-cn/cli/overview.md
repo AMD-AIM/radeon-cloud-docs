@@ -18,6 +18,8 @@ JSON，方便写进脚本。
 
 ## 快速上手
 
+使用 RCC 1.4.0 时，可以从 [终端快速入门](/radeon-cloud-docs/zh-cn/cli/quickstart/) 开始。要部署推理服务，请看 [Model Recipes](/radeon-cloud-docs/zh-cn/cli/model-recipes/)。
+
 ### 1. 安装
 
 ```bash
