@@ -116,10 +116,10 @@ curl https://developer.amd.com.cn/radeon/api/v1/chat/completions \
   }'
 ```
 
-`choices[0].message.content` in the reply:
+The reply in `choices[0].message.content` looks like this. The wording can vary slightly:
 
 ```text
-把当前用户加入 render 和 video 组，然后重新登录：sudo usermod -a -G render,video $LOGNAME
+把当前用户加入 render 和 video 组，然后重新登录。命令为：sudo usermod -a -G render,video $LOGNAME。
 
 参考：[1]
 ```
