@@ -65,7 +65,7 @@ vLLM 支持、并且装得进所选规格显存的模型都可以。权重在首
 支持。聊天补全请求里设置 `stream: true`。
 
 **可以发多条 `system` 消息吗？**
-取决于模型。Qwen3.8-27B 和 MiniCPM-V-4.7 两个模型的 `system` 消息可以省略，只发一条 `user` 消息也有效。如提供 `system`，最多一条且必须是第一条；出现第二条，或放在后面，都会返回 `400 System message must be at the beginning.`。在开头放一条 `system` 消息，所有模型都支持。参见[疑难排查](/radeon-cloud-docs/zh-cn/resources/troubleshooting/)。
+取决于模型。Qwen3.8-27B、ROCm-Handbook-27B 和 MiniCPM-V-4.7 两个模型的 `system` 消息可以省略，只发一条 `user` 消息也有效。如提供 `system`，最多一条且必须是第一条；出现第二条，或放在后面，都会返回 `400 System message must be at the beginning.`。在开头放一条 `system` 消息，所有模型都支持。参见[疑难排查](/radeon-cloud-docs/zh-cn/resources/troubleshooting/)。
 
 **有 embedding 接口吗？**
 有。在 Token Factory 上用 [Qwen3-Embedding-8B](/radeon-cloud-docs/zh-cn/models/qwen3-embedding-8b/)，请求发到 `POST /v1/embeddings`。实例上的模型服务提供 vLLM 支持的接口，通常也包括 `/v1/embeddings`。

@@ -20,6 +20,8 @@ a page existing here does not guarantee the model is currently published. All of
 :::note[Last updated 2026-12-24]
 Behaviour can change when a model moves to a different inference engine.
 
+**New: [ROCm-Handbook-27B](/radeon-cloud-docs/models/rocm-handbook-27b/)** (2026-12-24), a Chinese question-answering model for AMD ROCm. Include reference text in every question.
+
 **New: [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/models/muse-glimmer-1-5-30b/)** (2026-12-24), Meta's 30B model with a 1M-token context, image input and tools. It always thinks.
 
 **New: [Hy4.1-flash](/radeon-cloud-docs/models/hy4-1-flash/)** (2026-12-24), which replaces Hy4-flash; the old name still
@@ -80,6 +82,7 @@ Two aliases work today: `DeepSeek-V4.1-Flash-1214` for `DeepSeek-V4.1-Flash`, an
 | [DeepSeek-V4-Flash-Vision-Exp](/radeon-cloud-docs/models/deepseek-v4-flash-vision-exp/) *(retired)* | 1,048,576 | ✅ | ❌ |
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
+| [ROCm-Handbook-27B](/radeon-cloud-docs/models/rocm-handbook-27b/) | 262,144 | ✅ | ❌ |
 | [Qwen4-35B-A3B](/radeon-cloud-docs/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
 | [Inkling-2-Mini](/radeon-cloud-docs/models/inkling-2-mini/) *(retired)* | 131,072 | ✅ | ✅ |
@@ -115,6 +118,7 @@ unless noted. They can change, so check the model's card for the current values.
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | 0.14 | 0.28 | 0.0028 |
 | DeepSeek-V4.1-Flash | 0.28 | 0.56 | 0.0056 |
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
+| ROCm-Handbook-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen4-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
 | Inkling-2-Mini *(retired)* | 0.035 | 0.07 | 0.0007 |
@@ -150,6 +154,7 @@ The accepted tiers differ per model:
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
+| ROCm-Handbook-27B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen4-35B-A3B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Inkling-2-Mini *(retired)* | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
@@ -163,6 +168,8 @@ The parameter may also be omitted entirely. MiniCPM5-2B does not return separate
 
 MiMo-V2.6-Flash accepts every value but doesn't act on it: in tests on 2026-10-19, every value,
 `none` included, returned the same short `reasoning`. You can't turn its thinking off.
+
+ROCm-Handbook-27B also accepts every value and ignores it. It never thinks.
 
 Muse-Glimmer-1.5-30B also accepts every value and always thinks: `none` and `minimal` give the same tier as
 `low`, its shortest.
@@ -225,6 +232,7 @@ against the table above.
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | does not think | ✅ |
 | DeepSeek-V4.1-Flash | does not think | ✅ |
 | Qwen3.8-27B | **thinks anyway** | ❌ |
+| ROCm-Handbook-27B | does not think | ✅ |
 | Qwen4-35B-A3B | **thinks anyway** | ✅ |
 | Qwen3.8-Flash-Next | **thinks anyway** | ❌ |
 | Inkling-2-Mini *(retired)* | **thinks anyway** | ❌ |
@@ -239,8 +247,8 @@ against the table above.
 
 The Qwen3.8-27B usage values were measured on its earlier vLLM deployment.
 
-Thinking text arrives in `choices[0].message.reasoning`. MiniCPM5-2B answers directly, so that
-field is empty and `reasoning_tokens` is `0` — read `content` for its answer.
+Thinking text arrives in `choices[0].message.reasoning`. MiniCPM5-2B and ROCm-Handbook-27B answer
+directly, so that field is empty and `reasoning_tokens` is `0` — read `content` for their answers.
 
 For the token count use **`usage.completion_tokens_details.reasoning_tokens`**. There are two
 exceptions. [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) omitted the
@@ -265,6 +273,7 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | any position, more than one allowed | `system` or `developer` |
 | DeepSeek-V4.1-Flash | any position, more than one allowed | `system` or `developer` |
 | Qwen3.8-27B | **optional; at most one, and first if present** | `system` |
+| ROCm-Handbook-27B | **optional; at most one, and first if present** | `system` |
 | Qwen4-35B-A3B | any position, more than one allowed | `system` or `developer` |
 | Qwen3.8-Flash-Next | any position, more than one allowed | `system` or `developer` |
 | Inkling-2-Mini *(retired)* | any position, more than one allowed | `system` or `developer` |
@@ -278,7 +287,7 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | Muse-Glimmer-1.5-30B | any position, more than one allowed | `system` or `developer` |
 
 The three DeepSeek models, MiMo-V2.6-Flash, Qwen3.8-Flash-Next, Inkling-2-Mini, Hy4.1-flash and Muse-Glimmer-1.5-30B accept `developer` as an alias for `system`.
-Qwen3.8-27B rejects it with `Unexpected message role.`, and GLM-5.3-Flash and
+Qwen3.8-27B and ROCm-Handbook-27B reject it with `Unexpected message role.`, and GLM-5.3-Flash and
 MiniCPM5-2B reject it with a deserialisation error naming the offending index:
 
 ```
@@ -288,7 +297,7 @@ Failed to deserialize the JSON body into the target type: messages[0]: unknown r
 The `developer` role has not been verified on the MiniCPM-V-4.7 models or Gemma-4-31B-IT. Newer
 OpenAI SDKs emit `developer` in place of `system`. If yours does, override it back.
 
-The constraints on Qwen3.8-27B and the two MiniCPM-V-4.7 models come from the Jinja chat templates
+The constraints on Qwen3.8-27B, ROCm-Handbook-27B and the two MiniCPM-V-4.7 models come from the Jinja chat templates
 shipped with their weights, not from a gateway rule. A violation returns
 `System message must be at the beginning.`
 
@@ -320,6 +329,7 @@ These chat models take images; put an `image_url` content part in the `content` 
 | DeepSeek-V4-Flash-Vision-Exp *(retired)* | `usage.prompt_tokens_details.image_tokens`, 115 in the sample |
 | DeepSeek-V4.1-Flash | `usage.prompt_tokens_details.image_tokens`, 202 in the sample |
 | Qwen3.8-27B | `usage.prompt_tokens_details.multimodal_tokens.image`, 72 in the sample, on its earlier deployment |
+| ROCm-Handbook-27B | `usage.prompt_tokens_details.image_tokens`, 1,024 for a 1024×1024 image |
 | MiMo-V2.6-Flash | `usage.prompt_tokens_details.image_tokens` |
 | MiniCPM-V-4.7-1B | `usage.prompt_tokens_details.image_tokens` |
 | MiniCPM-V-4.7-35B-A3B | `usage.prompt_tokens_details.image_tokens` |
