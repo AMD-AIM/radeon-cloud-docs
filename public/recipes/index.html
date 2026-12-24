@@ -26,14 +26,14 @@ p { color:var(--dim); font-size:15px }
 .hero { margin:26px 0 20px; justify-content:space-between }
 .hero p { margin-top:6px }
 .tag { background:#def6ea; color:#096443; font-size:13px; font-weight:600; padding:4px 10px; border-radius:6px }
-.layout { display:grid; grid-template-columns:minmax(0,45fr) minmax(0,55fr); gap:22px; align-items:start; padding-bottom:36px }
+.layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; padding-bottom:36px }
 .panel { background:white; border:1px solid var(--line); border-radius:14px; min-width:0 }
 .block { padding:20px 23px }
 .block + .block { border-top:1px solid var(--line) }
-.filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(110px,32%); gap:12px; margin:15px 0 9px }
+.filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:15px 0 9px }
 label { color:var(--dim); font-size:14px; font-weight:600 }
-select { width:100%; display:block; font-size:16px; margin-top:5px; padding:10px; font-weight:600 }
-#model { border-color:#5283dc; background:#f3f7ff }
+select { width:100%; height:46px; display:block; font-size:16px; margin-top:5px; padding:0 10px; font-weight:600; border-color:#89a9df; background:#f3f7ff }
+.filters label { min-width:0 }
 #notice,#nativeNote { font-size:14px }
 .hardware { display:flex; gap:13px; align-items:center; padding:14px; border:1px solid #99baf5; border-radius:10px; margin-top:12px; background:#eff5ff }
 .hardware svg { flex:none; color:var(--blue) }
@@ -66,7 +66,11 @@ pre + p { margin-top:10px }
 #feedback:empty { display:none }
 #feedback { margin-top:12px }
 #fallback { width:100%; padding:10px }
-@media(max-width:1000px) {
+@media(min-width:801px) {
+  .panel { display:flex; flex-direction:column }
+  .panel > .block { flex:1 0 auto }
+}
+@media(max-width:1070px) {
   .layout { gap:14px }
   .block { padding:16px }
   .filters { grid-template-columns:1fr }
@@ -77,7 +81,7 @@ pre + p { margin-top:10px }
   .settings { display:contents }
   .settings .block { background:white; border:1px solid var(--line); border-radius:12px }
   .parameters { order:2 }
-  .filters { grid-template-columns:minmax(0,1fr) minmax(110px,30%) }
+  .filters { grid-template-columns:repeat(2,minmax(0,1fr)) }
   #tabs { grid-template-columns:repeat(4,1fr) }
   .hero { margin:16px 0 }
   .brand small { font-size:14px }
