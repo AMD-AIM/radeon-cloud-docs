@@ -16,8 +16,10 @@ a page existing here does not guarantee the model is currently published. All of
 [Clef](/radeon-cloud-docs/models/clef/), [d3](/radeon-cloud-docs/models/d3/) and
 [d3-flash](/radeon-cloud-docs/models/d3-flash/) (decisions).
 
-:::note[Last updated 2026-12-06]
+:::note[Last updated 2026-12-24]
 Behaviour can change when a model moves to a different inference engine.
+
+**New: [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/models/muse-glimmer-1-5-30b/)** (2026-12-24), Meta's 30B model with a 1M-token context, image input and tools. It always thinks.
 
 **New: [Hy4-flash](/radeon-cloud-docs/models/hy4-flash/).** It rejects `reasoning_effort: "low"`,
 so the portable tier is now `medium` — see [One client for every model](#one-client-for-every-model).
@@ -55,6 +57,7 @@ card title and the `name` field can differ from the ID, and neither is accepted 
 | `DeepSeek-V4-Flash` | DeepSeek-V4-Flash-0731 | DeepSeek-V4-Flash |
 | `DeepSeek-V4.1-Flash` | DeepSeek-V4.1-Flash-1017 | DeepSeek-V4.1-Flash |
 | `Gemma-4-31B-IT` | Gemma-4-31B-IT | Gemma 4 31B |
+| `Muse-Glimmer-1.5-30B` | Muse-Glimmer-1.5-30B | Muse Glimmer 1.5 30B |
 
 For every other model, the ID, the card title and `name` are the same.
 
@@ -79,6 +82,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/models/minicpm-v4-7-35b-a3b/) | 262,144 | ✅ | ❌ |
 | [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/) | 262,144 | ✅ | ❌ |
 | [Hy4-flash](/radeon-cloud-docs/models/hy4-flash/) | 1,048,320 | ✅ | ✅ |
+| [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/models/muse-glimmer-1-5-30b/) | 1,048,576 | ✅ | ✅ |
 
 Five models are not in this table, and the parameters below do not apply to them:
 
@@ -112,6 +116,7 @@ unless noted. They can change, so check the model's card for the current values.
 | MiniCPM-V-4.7-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Gemma-4-31B-IT | 0.035 | 0.07 | 0.0007 |
 | Hy4-flash | 0.14 | 0.28 | 0.0028 |
+| Muse-Glimmer-1.5-30B | 0.035 | 0.07 | 0.0007 |
 | Clef | 0.035 | — | — |
 | d3 | 0.035 | — | — |
 | d3-flash | 0.035 | — | — |
@@ -141,12 +146,16 @@ The accepted tiers differ per model:
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Hy4-flash | `none` `medium` `high` `xhigh` `max` |
+| Muse-Glimmer-1.5-30B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
 The parameter may also be omitted entirely. MiniCPM5-2B does not return separated thinking, so
 `reasoning_effort` does not apply to it.
 
 MiMo-V2.6-Flash accepts every value but doesn't act on it: in tests on 2026-10-19, every value,
 `none` included, returned the same short `reasoning`. You can't turn its thinking off.
+
+Muse-Glimmer-1.5-30B also accepts every value and always thinks: `none` and `minimal` give the same tier as
+`low`, its shortest.
 
 MiniCPM-V-4.7-1B, MiniCPM-V-4.7-35B-A3B and Gemma-4-31B-IT turn thinking on with
 `chat_template_kwargs: {"enable_thinking": true}` instead. How they treat `reasoning_effort` has
@@ -216,6 +225,7 @@ against the table above.
 | MiniCPM-V-4.7-35B-A3B | does not think | not verified |
 | Gemma-4-31B-IT | does not think | not verified |
 | Hy4-flash | **thinks anyway** | ✅ |
+| Muse-Glimmer-1.5-30B | **thinks anyway** | ✅ |
 
 The Qwen3.8-27B usage values were measured on its earlier vLLM deployment.
 
@@ -227,7 +237,8 @@ exceptions. [Qwen3.8-27B](/radeon-cloud-docs/models/qwen3-8-27b/) omitted the
 `completion_tokens_details` object on its earlier deployment, and
 [MiMo-V2.6-Flash](/radeon-cloud-docs/models/mimo-v2-6-flash/) reports `0` there even when it
 thinks. Their thinking tokens cannot be separated from the rest of the output. They are still
-counted in `usage.completion_tokens`, and still billed.
+counted in `usage.completion_tokens`, and still billed. Muse-Glimmer-1.5-30B reports `0` only in
+non-streaming replies to `reasoning_effort: "none"`; send `low` to get the count.
 
 :::caution[Thinking is on by default on Qwen3.8-27B and GLM-5.3-Flash, and it spends `max_tokens`]
 On Qwen3.8-27B a request with no `reasoning_effort` still thinks, and the
@@ -254,8 +265,9 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | MiniCPM-V-4.7-35B-A3B | **optional; at most one, and first if present** | `system` |
 | Gemma-4-31B-IT | one, first; other placements not verified | `system` |
 | Hy4-flash | any position, more than one allowed | `system` or `developer` |
+| Muse-Glimmer-1.5-30B | any position, more than one allowed | `system` or `developer` |
 
-The three DeepSeek models, MiMo-V2.6-Flash, Qwen3.8-Flash-Next, Inkling-2-Mini and Hy4-flash accept `developer` as an alias for `system`.
+The three DeepSeek models, MiMo-V2.6-Flash, Qwen3.8-Flash-Next, Inkling-2-Mini, Hy4-flash and Muse-Glimmer-1.5-30B accept `developer` as an alias for `system`.
 Qwen3.8-27B rejects it with `Unexpected message role.`, and GLM-5.3-Flash and
 MiniCPM5-2B reject it with a deserialisation error naming the offending index:
 
@@ -283,9 +295,10 @@ Every chat model here supports:
 `parallel_tool_calls` is accepted everywhere, but emitting several `tool_calls` in one turn is the
 model's own choice — do not build on it.
 
-:::caution[`tool_choice` cannot force a call on Hy4-flash]
-[Hy4-flash](/radeon-cloud-docs/models/hy4-flash/) accepts `tool_choice: "required"` and named
-functions but does not enforce them: it may answer in text with no `tool_calls`.
+:::caution[`tool_choice` cannot force a call on Hy4-flash or Muse-Glimmer-1.5-30B]
+[Hy4-flash](/radeon-cloud-docs/models/hy4-flash/) and
+[Muse-Glimmer-1.5-30B](/radeon-cloud-docs/models/muse-glimmer-1-5-30b/) accept `tool_choice: "required"`
+and named functions but do not enforce them: they may answer in text with no `tool_calls`.
 :::
 
 ## Image input
@@ -303,6 +316,7 @@ These chat models take images; put an `image_url` content part in the `content` 
 | Gemma-4-31B-IT | not verified |
 | Inkling-2-Mini *(retired)* | counted in `usage.prompt_tokens`, up to about 250 per image |
 | Hy4-flash | `usage.prompt_tokens_details.image_tokens`, 72 in the sample |
+| Muse-Glimmer-1.5-30B | `usage.prompt_tokens_details.image_tokens`, 1,369 for a 1024×1024 image |
 
 :::caution[Qwen3.8-27B nested the image count one level deeper]
 On its earlier deployment, Qwen3.8-27B reported `prompt_tokens_details.multimodal_tokens.image`
