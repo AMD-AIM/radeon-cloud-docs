@@ -128,7 +128,7 @@ unless noted. They can change, so check the model's card for the current values.
 | MiniCPM-V-4.7-1B | 0.035 | 0.07 | 0.0007 |
 | MiniCPM-V-4.7-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Gemma-4-31B-IT | 0.035 | 0.07 | 0.0007 |
-| Hy4.1-flash | 0.14 | 0.28 | 0.0028 |
+| Hy4.1-flash | 0.07 | 0.14 | 0.0014 |
 | Muse-Glimmer-1.5-30B | 0.035 | 0.07 | 0.0007 |
 | Qwen3-Embedding-8B | 0.035 | — | — |
 | Clef | 0.035 | — | — |
