@@ -10,6 +10,8 @@ can check your credits and the resources available to you, create a GPU instance
 connect over SSH, follow its status and logs, and delete it when you are done. Results can be
 printed as JSON for scripts.
 
+For RCC 1.4.0, start with the [terminal quickstart](/radeon-cloud-docs/cli/quickstart/) or deploy an inference service with [Model Recipes](/radeon-cloud-docs/cli/model-recipes/).
+
 :::note[Before you begin]
 - A Radeon Cloud account
 - Python 3.9 or newer

@@ -138,6 +138,8 @@ export default defineConfig({
           label: 'Radeon Cloud CLI',
           items: [
             { slug: 'cli/overview' },
+            { slug: 'cli/quickstart' },
+            { slug: 'cli/model-recipes' },
             { slug: 'cli/install' },
             { slug: 'cli/authentication' },
             { slug: 'cli/instances' },
