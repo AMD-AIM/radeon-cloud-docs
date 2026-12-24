@@ -116,6 +116,8 @@ sidebar:
 | 思考档位 | `low`、`medium`、`high`、`xhigh`，不能关闭 |
 | 工具调用 | `tool_choice: "auto"`；`required` 和指定函数不会强制生效 |
 
+提示加 `max_tokens` 超出窗口时，`max_tokens` 会自动降到放得下；提示本身就超出窗口时返回 400。
+
 :::caution[提示越长，等第一个 token 越久]
 整个窗口都能用，但模型要先读完提示才开始输出。服务空闲时，第一个 token 大约要等：128K 提示 20 秒，
 256K 1 分钟，512K 3 分钟，接近 1M 时 11 分钟；忙时更久。请用流式（`stream: true`），并调大客户端超时。

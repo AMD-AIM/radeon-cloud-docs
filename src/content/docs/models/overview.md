@@ -21,8 +21,9 @@ Behaviour can change when a model moves to a different inference engine.
 
 **New: [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/models/muse-glimmer-1-5-30b/)** (2026-12-24), Meta's 30B model with a 1M-token context, image input and tools. It always thinks.
 
-**New: [Hy4-flash](/radeon-cloud-docs/models/hy4-flash/).** It rejects `reasoning_effort: "low"`,
-so the portable tier is now `medium` — see [One client for every model](#one-client-for-every-model).
+**New: [Hy4.1-flash](/radeon-cloud-docs/models/hy4-1-flash/)** (2026-12-24), which replaces Hy4-flash; the old name still
+works. It rejects `reasoning_effort: "low"`, so the portable tier is `medium` — see
+[One client for every model](#one-client-for-every-model).
 
 **New: [Qwen3.8-Flash-Next](/radeon-cloud-docs/models/qwen3-8-flash-next/)** (2026-11-29), a fast text model with thinking on by default.
 
@@ -81,7 +82,7 @@ For every other model, the ID, the card title and `name` are the same.
 | [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) | 262,144 | ✅ | ❌ |
 | [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/models/minicpm-v4-7-35b-a3b/) | 262,144 | ✅ | ❌ |
 | [Gemma-4-31B-IT](/radeon-cloud-docs/models/gemma-4-31b-it/) | 262,144 | ✅ | ❌ |
-| [Hy4-flash](/radeon-cloud-docs/models/hy4-flash/) | 1,048,320 | ✅ | ✅ |
+| [Hy4.1-flash](/radeon-cloud-docs/models/hy4-1-flash/) | 1,048,320 | ✅ | ✅ |
 | [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/models/muse-glimmer-1-5-30b/) | 1,048,576 | ✅ | ✅ |
 
 Five models are not in this table, and the parameters below do not apply to them:
@@ -115,7 +116,7 @@ unless noted. They can change, so check the model's card for the current values.
 | MiniCPM-V-4.7-1B | 0.035 | 0.07 | 0.0007 |
 | MiniCPM-V-4.7-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Gemma-4-31B-IT | 0.035 | 0.07 | 0.0007 |
-| Hy4-flash | 0.14 | 0.28 | 0.0028 |
+| Hy4.1-flash | 0.14 | 0.28 | 0.0028 |
 | Muse-Glimmer-1.5-30B | 0.035 | 0.07 | 0.0007 |
 | Clef | 0.035 | — | — |
 | d3 | 0.035 | — | — |
@@ -145,7 +146,7 @@ The accepted tiers differ per model:
 | Inkling-2-Mini *(retired)* | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
-| Hy4-flash | `none` `medium` `high` `xhigh` `max` |
+| Hy4.1-flash | `none` `medium` `high` `xhigh` `max` |
 | Muse-Glimmer-1.5-30B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
 The parameter may also be omitted entirely. MiniCPM5-2B does not return separated thinking, so
@@ -187,8 +188,8 @@ the status codes differ too — GLM-5.3-Flash returns **422** because the value 
 deserialisation, while Qwen3.8-27B returns **400** from a validator.
 :::
 
-:::caution[`low` is a 400 on Hy4-flash]
-[Hy4-flash](/radeon-cloud-docs/models/hy4-flash/)'s chat template has only two modes, off and
+:::caution[`low` is a 400 on Hy4.1-flash]
+[Hy4.1-flash](/radeon-cloud-docs/models/hy4-1-flash/)'s chat template has only two modes, off and
 `high`. `none` turns thinking off and `medium` and above keep it on; `minimal` and `low` are
 rejected:
 
@@ -224,7 +225,7 @@ against the table above.
 | MiniCPM-V-4.7-1B | does not think | not verified |
 | MiniCPM-V-4.7-35B-A3B | does not think | not verified |
 | Gemma-4-31B-IT | does not think | not verified |
-| Hy4-flash | **thinks anyway** | ✅ |
+| Hy4.1-flash | **thinks anyway** | ✅ |
 | Muse-Glimmer-1.5-30B | **thinks anyway** | ✅ |
 
 The Qwen3.8-27B usage values were measured on its earlier vLLM deployment.
@@ -264,10 +265,10 @@ a non-thinking model can come back with an empty `content`. Either raise `max_to
 | MiniCPM-V-4.7-1B | **optional; at most one, and first if present** | `system` |
 | MiniCPM-V-4.7-35B-A3B | **optional; at most one, and first if present** | `system` |
 | Gemma-4-31B-IT | one, first; other placements not verified | `system` |
-| Hy4-flash | any position, more than one allowed | `system` or `developer` |
+| Hy4.1-flash | any position, more than one allowed | `system` or `developer` |
 | Muse-Glimmer-1.5-30B | any position, more than one allowed | `system` or `developer` |
 
-The three DeepSeek models, MiMo-V2.6-Flash, Qwen3.8-Flash-Next, Inkling-2-Mini, Hy4-flash and Muse-Glimmer-1.5-30B accept `developer` as an alias for `system`.
+The three DeepSeek models, MiMo-V2.6-Flash, Qwen3.8-Flash-Next, Inkling-2-Mini, Hy4.1-flash and Muse-Glimmer-1.5-30B accept `developer` as an alias for `system`.
 Qwen3.8-27B rejects it with `Unexpected message role.`, and GLM-5.3-Flash and
 MiniCPM5-2B reject it with a deserialisation error naming the offending index:
 
@@ -295,8 +296,8 @@ Every chat model here supports:
 `parallel_tool_calls` is accepted everywhere, but emitting several `tool_calls` in one turn is the
 model's own choice — do not build on it.
 
-:::caution[`tool_choice` cannot force a call on Hy4-flash or Muse-Glimmer-1.5-30B]
-[Hy4-flash](/radeon-cloud-docs/models/hy4-flash/) and
+:::caution[`tool_choice` cannot force a call on Hy4.1-flash or Muse-Glimmer-1.5-30B]
+[Hy4.1-flash](/radeon-cloud-docs/models/hy4-1-flash/) and
 [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/models/muse-glimmer-1-5-30b/) accept `tool_choice: "required"`
 and named functions but do not enforce them: they may answer in text with no `tool_calls`.
 :::
@@ -315,7 +316,7 @@ These chat models take images; put an `image_url` content part in the `content` 
 | MiniCPM-V-4.7-35B-A3B | `usage.prompt_tokens_details.image_tokens` |
 | Gemma-4-31B-IT | not verified |
 | Inkling-2-Mini *(retired)* | counted in `usage.prompt_tokens`, up to about 250 per image |
-| Hy4-flash | `usage.prompt_tokens_details.image_tokens`, 72 in the sample |
+| Hy4.1-flash | `usage.prompt_tokens_details.image_tokens`, 72 in the sample |
 | Muse-Glimmer-1.5-30B | `usage.prompt_tokens_details.image_tokens`, 1,369 for a 1024×1024 image |
 
 :::caution[Qwen3.8-27B nested the image count one level deeper]
@@ -346,7 +347,7 @@ Markdown and is billed per page.
 The shape every chat model here accepts:
 
 - a single `system` message at index `0`, with the role spelled `system`
-- `reasoning_effort` of `medium`, or omitted entirely — **not `low`** (400 on Hy4-flash),
+- `reasoning_effort` of `medium`, or omitted entirely — **not `low`** (400 on Hy4.1-flash),
   **not `high`** (400 on Qwen3.8-27B) and **not `xhigh`** (422 on GLM-5.3-Flash)
 - read thinking text from `choices[0].message.reasoning`
 - read thinking tokens from `usage.completion_tokens_details.reasoning_tokens` (Qwen3.8-27B

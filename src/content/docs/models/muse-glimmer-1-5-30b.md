@@ -123,6 +123,9 @@ before using it.
 | Thinking tiers | `low`, `medium`, `high`, `xhigh`; cannot be turned off |
 | Tool calling | `tool_choice: "auto"`; `required` and named functions are not enforced |
 
+If the prompt plus `max_tokens` is over the window, `max_tokens` is lowered to fit. A prompt that is
+over the window on its own returns 400.
+
 :::caution[Long prompts take a while to start]
 The whole window is usable, but the model reads the full prompt before its first token. On an idle
 server that takes about 20 seconds at 128K tokens, 1 minute at 256K, 3 minutes at 512K and 11

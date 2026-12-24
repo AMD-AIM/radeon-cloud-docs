@@ -20,8 +20,8 @@ sidebar:
 
 **新增：[Muse-Glimmer-1.5-30B](/radeon-cloud-docs/zh-cn/models/muse-glimmer-1-5-30b/)**（2026-12-24），Meta 的 30B 模型，100 万上下文，支持图片输入和工具调用，每次都会思考。
 
-**新增：[Hy4-flash](/radeon-cloud-docs/zh-cn/models/hy4-flash/)。** 它不接受 `reasoning_effort: "low"`，
-所以通用档位只剩 `medium`，见[用一套代码调用所有模型](#用一套代码调用所有模型)。
+**新增：[Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/)**（2026-12-24），取代 Hy4-flash，老名字仍可调用。它不接受
+`reasoning_effort: "low"`，所以通用档位只有 `medium`，见[用一套代码调用所有模型](#用一套代码调用所有模型)。
 
 **新增：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/)**（2026-11-29），速度快的纯文本模型，默认开启思考。
 
@@ -78,7 +78,7 @@ sidebar:
 | [MiniCPM-V-4.7-1B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-1b/) | 262,144 | ✅ | ❌ |
 | [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-35b-a3b/) | 262,144 | ✅ | ❌ |
 | [Gemma-4-31B-IT](/radeon-cloud-docs/zh-cn/models/gemma-4-31b-it/) | 262,144 | ✅ | ❌ |
-| [Hy4-flash](/radeon-cloud-docs/zh-cn/models/hy4-flash/) | 1,048,320 | ✅ | ✅ |
+| [Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/) | 1,048,320 | ✅ | ✅ |
 | [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/zh-cn/models/muse-glimmer-1-5-30b/) | 1,048,576 | ✅ | ✅ |
 
 以下五个模型不在此表，下面的参数对它们不适用：
@@ -111,7 +111,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | MiniCPM-V-4.7-1B | 0.035 | 0.07 | 0.0007 |
 | MiniCPM-V-4.7-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Gemma-4-31B-IT | 0.035 | 0.07 | 0.0007 |
-| Hy4-flash | 0.14 | 0.28 | 0.0028 |
+| Hy4.1-flash | 0.14 | 0.28 | 0.0028 |
 | Muse-Glimmer-1.5-30B | 0.035 | 0.07 | 0.0007 |
 | Clef | 0.035 | — | — |
 | d3 | 0.035 | — | — |
@@ -140,7 +140,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | Inkling-2-Mini（已下线） | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
-| Hy4-flash | `none` `medium` `high` `xhigh` `max` |
+| Hy4.1-flash | `none` `medium` `high` `xhigh` `max` |
 | Muse-Glimmer-1.5-30B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
 这个参数可以整个不传。MiniCPM5-2B 不返回分离的思考内容，`reasoning_effort` 对它不适用。
@@ -177,8 +177,8 @@ reasoning_effort: unknown variant `xhigh`, expected one of `low`, `medium`, `hig
 Qwen3.8-27B 返回的是校验器报的 **400**。
 :::
 
-:::caution[`low` 在 Hy4-flash 上是 400]
-[Hy4-flash](/radeon-cloud-docs/zh-cn/models/hy4-flash/) 的 chat template 只有两种模式：关闭和 `high`。
+:::caution[`low` 在 Hy4.1-flash 上是 400]
+[Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/) 的 chat template 只有两种模式：关闭和 `high`。
 `none` 关闭思考，`medium` 及以上开启；`minimal` 和 `low` 被拒绝：
 
 ```
@@ -211,7 +211,7 @@ GLM-5.3-Flash 用 `high`，DeepSeek 系列 `xhigh`、`max`、`high` 都收，彼
 | MiniCPM-V-4.7-1B | 不思考 | 未验证 |
 | MiniCPM-V-4.7-35B-A3B | 不思考 | 未验证 |
 | Gemma-4-31B-IT | 不思考 | 未验证 |
-| Hy4-flash | **照样思考** | ✅ |
+| Hy4.1-flash | **照样思考** | ✅ |
 | Muse-Glimmer-1.5-30B | **照样思考** | ✅ |
 
 Qwen3.8-27B 的用量字段是在它更早的 vLLM 部署上测得的。
@@ -249,10 +249,10 @@ Qwen3.8-27B 上，不带 `reasoning_effort` 的请求照样思考，
 | MiniCPM-V-4.7-1B | **可省略；如提供，最多一条且必须在首位** | `system` |
 | MiniCPM-V-4.7-35B-A3B | **可省略；如提供，最多一条且必须在首位** | `system` |
 | Gemma-4-31B-IT | 一条，放在首位；其他位置未验证 | `system` |
-| Hy4-flash | 位置任意，可多条 | `system` 或 `developer` |
+| Hy4.1-flash | 位置任意，可多条 | `system` 或 `developer` |
 | Muse-Glimmer-1.5-30B | 位置任意，可多条 | `system` 或 `developer` |
 
-三个 DeepSeek 模型、MiMo-V2.6-Flash、Qwen3.8-Flash-Next、Inkling-2-Mini、Hy4-flash 和 Muse-Glimmer-1.5-30B 把 `developer` 当作 `system` 的别名接受。
+三个 DeepSeek 模型、MiMo-V2.6-Flash、Qwen3.8-Flash-Next、Inkling-2-Mini、Hy4.1-flash 和 Muse-Glimmer-1.5-30B 把 `developer` 当作 `system` 的别名接受。
 Qwen3.8-27B 报 `Unexpected message role.`，GLM-5.3-Flash 和
 MiniCPM5-2B 报反序列化错误，并指出是第几条消息：
 
@@ -278,8 +278,8 @@ Qwen3.8-27B 和 MiniCPM-V-4.7 两个模型的限制来自它们自带的 Jinja c
 `parallel_tool_calls` 参数各模型都接受，但一轮返回多个 `tool_calls` 属于模型自主行为，
 不要在设计上依赖它。
 
-:::caution[Hy4-flash 和 Muse-Glimmer-1.5-30B 的 `tool_choice` 不能强制调用]
-[Hy4-flash](/radeon-cloud-docs/zh-cn/models/hy4-flash/) 和
+:::caution[Hy4.1-flash 和 Muse-Glimmer-1.5-30B 的 `tool_choice` 不能强制调用]
+[Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/) 和
 [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/zh-cn/models/muse-glimmer-1-5-30b/) 接受 `tool_choice: "required"` 和指定函数，
 但不强制执行：它们可能直接用文字回答，没有 `tool_calls`。
 :::
@@ -298,7 +298,7 @@ Qwen3.8-27B 和 MiniCPM-V-4.7 两个模型的限制来自它们自带的 Jinja c
 | MiniCPM-V-4.7-35B-A3B | `usage.prompt_tokens_details.image_tokens` |
 | Gemma-4-31B-IT | 未验证 |
 | Inkling-2-Mini（已下线） | 计入 `usage.prompt_tokens`，每张最多约 250 |
-| Hy4-flash | `usage.prompt_tokens_details.image_tokens`，示例值 72 |
+| Hy4.1-flash | `usage.prompt_tokens_details.image_tokens`，示例值 72 |
 | Muse-Glimmer-1.5-30B | `usage.prompt_tokens_details.image_tokens`，1024×1024 的图计 1,369 |
 
 :::caution[Qwen3.8-27B 的图片计数多嵌了一层]
@@ -327,7 +327,7 @@ Qwen3.8-27B 和 MiniCPM-V-4.7 两个模型的限制来自它们自带的 Jinja c
 所有对话模型都接受的写法：
 
 - 一条 `system` 消息，放在下标 `0`，角色名写 `system`
-- `reasoning_effort` 用 `medium`，或者整个不传（**别用 `low`**，Hy4-flash 会 400；**别用 `high`**，Qwen3.8-27B 会 400；
+- `reasoning_effort` 用 `medium`，或者整个不传（**别用 `low`**，Hy4.1-flash 会 400；**别用 `high`**，Qwen3.8-27B 会 400；
   **也别用 `xhigh`**，GLM-5.3-Flash 会 422）
 - 思考文本从 `choices[0].message.reasoning` 读
 - 思考 token 数从 `usage.completion_tokens_details.reasoning_tokens` 读（Qwen3.8-27B 在更早的部署上不给，MiMo-V2.6-Flash 报 `0`）
