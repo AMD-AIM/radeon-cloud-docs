@@ -1,69 +1,70 @@
 ---
 title: Model Recipes
-description: Deploy Qwen4, Qwen3.8 or MiniCPM-V on a Radeon PRO W7900D with RCC and verify your service.
+description: Choose a recipe from your site catalog, launch a managed inference service, or run an engine on an existing GPU instance.
 ---
 
-Choose **Qwen4-35B-A3B** or **Qwen3.8-Flash-Next** for text chat with Strata. For questions about an image, choose **MiniCPM-V-4.6**. The builder selects vLLM automatically.
+A model recipe pairs model weights with a runtime image, an inference engine and launch settings. To use your site's default recipe, give RCC the model name. RCC allocates the GPU resources and starts the inference service.
 
-Run `rcc serve` locally to allocate a GPU and launch a managed service. If you already have a development instance, [run inside that instance](#run-inside-an-existing-instance) to avoid a second allocation.
+Already have a GPU instance? [Run the engine on that instance](#run-on-an-existing-instance) to avoid a second allocation.
 
-## Before you begin
+## Find available recipes
 
-1. [Sign in with RCC](/radeon-cloud-docs/cli/quickstart/) on the target site. RCC 1.4.0 uses V2 by default.
-2. Run `rcc doctor` to check your environment, `rcc ps` to check your instance and `rcc serve list` to see the recipes available to your account.
-3. Check the resource template. These Global test site recipes use one **AMD Radeon PRO W7900D** with 48 GB of VRAM and 55 GiB of system memory. Availability and permissions vary by site.
+[Sign in to your site](/radeon-cloud-docs/cli/quickstart/) and run this command in your local terminal.
+
+```bash
+rcc serve list
+```
+
+Your site and account permissions determine which recipes you can use. The builder shows a few examples. You can deploy any model in your catalog through the CLI, even if it does not appear in the dropdown.
 
 ## Launch a managed service
 
-Select a model and run the **Dry run** command locally. Check the model, engine and resource template before running **Launch**. **A dry run allocates no GPU. Launching a service consumes credits.**
+Replace `MODEL` with a model name from the catalog. Run the first command to check the recipe and its settings. Run the second command when you are ready. RCC checks the image and GPU availability at launch. **A dry run creates no instance. Launching a service consumes credits.**
+
+```bash
+rcc serve MODEL --dry-run
+```
+
+```bash
+rcc serve MODEL
+```
+
+### Choose a configuration
+
+- **Use site defaults.** Choose **Launch** to let the site select its default recipe by model name.
+- **Pin a recipe version.** Run **Dry run** followed by **Full recipe**. Both commands use the same profile ID, version and engine settings. The `--no-wait` flag returns control to your terminal while the service loads the model.
 
 <iframe data-recipes="true" title="Model recipes and RCC command builder" src="/radeon-cloud-docs/recipes/?lang=en" width="100%" height="740" allow="clipboard-write" style="border:0;display:block"></iframe>
 
-[Open the builder in a separate tab ↗](/radeon-cloud-docs/recipes/?lang=en)
+[Open the command builder in a separate tab ↗](/radeon-cloud-docs/recipes/?lang=en)
 
-## Choose your settings
+### Understand the settings
 
-**Launch** requests the site default by model name. **Full recipe** pins the profile ID and version and returns immediately with `--no-wait`. Run only one. Choose **Full recipe** to reproduce the settings in your dry run.
+The GPU count determines the allocation. Tensor parallelism controls how the engine splits the model across GPUs. Quantization must match the weights, and KV cache precision affects memory use. Context and concurrency limits are engine settings. Actual throughput depends on input length and available GPU memory.
 
-### Text chat with Strata
-
-Qwen4 uses UD-Q4_K_XL weights and Qwen3.8 uses IQ3_XXS. Both use an INT8 KV cache. Leave TP and EP to the engine. The configured context limit is `--max-model-len 262144`. Both profiles passed short chat tests on the Global test site. Test long prompts separately.
-
-Use `Qwen4-35B-A3B` or `Qwen3.8-Flash-Next-IQ3_XXS` in API requests. Check the model ID returned by the service.
-
-### Visual questions with vLLM
-
-MiniCPM-V runs on one GPU with `--tp 1`. The scheduler considers up to 64 sequences per iteration with `--max-num-seqs 64`. Actual concurrency depends on image size and text length. The engine budgets 90% of GPU memory with `--gpu-memory-utilization 0.9`. Start with one image and a short question using `minicpm-v`.
+Engines accept different options. After changing a setting, add `--dry-run` to the same command to check compatibility. Use the model name returned by the service for API requests. The profile ID identifies a deployment configuration.
 
 ## Verify and release
+
+If the service is still starting, wait for `ready`. Then run the probe to check the model list and send an inference request.
 
 ```bash
 rcc serve status --until-ready --interval 5 --timeout 600
 rcc serve probe
 ```
 
-Wait for `ready` before probing. Check both model discovery and inference. A timeout stops the wait while billing may continue. Inspect `rcc serve logs`, `rcc events` and `rcc serve history --limit 5`. Save your work and confirm the target with `rcc ps`. Only run `rcc instance delete --yes` when you intend to release the current instance. Check `rcc ps` again.
+Billing may continue after a timeout. Check `rcc serve logs` for startup logs and `rcc events` for resource events. Save your work and check the current instance with `rcc ps`. Run `rcc instance delete --yes` only when you intend to release that instance. Run `rcc ps` again to confirm release.
 
-## Run inside an existing instance
+## Run on an existing instance
 
-Compare the image version or digest, GPU count, free memory, weight revision and mount path with the requirements of your model. A tag alone cannot confirm an exact image match. Check these manually. A managed dry run does not inspect software inside an instance.
+Check the image version and digest, available GPU memory, weight format and mount path manually. A managed dry run cannot inspect dependencies in an existing instance. Once SSH is configured, connect with `rcc instance ssh` and run `rocm-smi` inside the instance.
 
-Connect with `rcc instance ssh` after configuring SSH. Run these checks inside the instance.
-
-```bash
-rocm-smi
-command -v vllm
-command -v strata
-```
-
-Check the version and weight format for the engine you plan to use. Leave any running service intact.
-
-**vLLM example** — With a compatible vLLM image and complete MiniCPM-V-4.6 weights, replace the directory with your local model path and bind the server to loopback.
+For a single-GPU vLLM deployment, check that `command -v vllm` finds the engine. Replace `/path/to/model` with the local weights directory and choose an unused port.
 
 ```bash
-vllm serve /models/MiniCPM-V-4.6 --tensor-parallel-size 1 --host 127.0.0.1 --port 8000
+vllm serve /path/to/model --tensor-parallel-size 1 --host 127.0.0.1 --port 8000
 ```
 
-In another instance terminal run `curl -fsS http://127.0.0.1:8000/v1/models` and verify the model ID. Use a [tunnel](/radeon-cloud-docs/guides/tunnel/) for local access. Press Ctrl+C in the server terminal to stop it.
+In a second instance terminal, run `curl -fsS http://127.0.0.1:8000/v1/models` to check the model ID. Use a [tunnel](/radeon-cloud-docs/guides/tunnel/) for local access. Press Ctrl+C to stop the foreground service. The instance keeps running.
 
-**Strata** — Qwen4 needs the corresponding stage and DF2 pack. Qwen3.8 needs MTP and its dedicated pack. If the image provides `strata`, check `strata --help` and follow the launcher and configuration shipped with that image. Stop if the required files are missing.
+For engines such as Strata that ship with a dedicated launcher, follow the image instructions to check the engine version, model files and configuration pack before running the supplied script.
