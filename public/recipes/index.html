@@ -174,10 +174,7 @@ rcc ps</pre></details>
   const models = [
     {name:'Qwen4-35B-A3B', id:'strata-qwen4-35b-a3b-ud-q4-k-xl', quant:'ud-q4-k-xl', api:'Qwen4-35B-A3B'},
     {name:'Qwen3.8-Flash-Next', id:'strata-qwen38-flash-next-iq3-xxs', quant:'iq3-xxs', api:'Qwen3.8-Flash-Next-IQ3_XXS'},
-    {name:'Qwen2.5-0.5B-Instruct', id:'qwen2.5-0.5b-hf', api:'Qwen/Qwen2.5-0.5B-Instruct'},
-    {name:'MiniCPM5-1B', id:'minicpm5-1b-hf', api:'OpenBMB/MiniCPM5-1B'},
-    {name:'MiniCPM-V-4.6', id:'minicpm-v46', api:'minicpm-v', vision:true},
-    {name:'PaddleOCR-VL', id:'paddleocr-vl-0.9b', api:'PaddleOCR-VL-0.9B', ocr:true}
+    {name:'MiniCPM-V-4.6', id:'minicpm-v46', api:'minicpm-v', vision:true}
   ];
   const $ = id => document.getElementById(id);
   const engine = m => m.quant ? 'Strata' : 'vLLM';
@@ -194,7 +191,7 @@ rcc ps</pre></details>
     return el;
   }
   function task(m) {
-    return m.ocr ? t('文档识别','OCR') : m.vision ? t('视觉问答','Visual Q&A') : t('文本对话','Chat');
+    return m.vision ? t('视觉问答','Visual Q&A') : t('文本对话','Chat');
   }
   function link() {
     const url = new URL(location.href);
@@ -248,8 +245,7 @@ rcc ps</pre></details>
     }));
     set('native',t('查看引擎参数','Engine settings'));
     set('params',m.quant?'--cards 1 --max-context 262144 --kv int8':'--tensor-parallel-size 1'+
-      (m.vision?' --dtype bfloat16 --max-model-len 4096 --max-num-seqs 64 --gpu-memory-utilization 0.9':
-      m.ocr?' --max-num-batched-tokens 8192 --no-enable-prefix-caching --mm-processor-cache-gb 0':''));
+      (m.vision?' --dtype bfloat16 --max-model-len 4096 --max-num-seqs 64 --gpu-memory-utilization 0.9':''));
     set('nativeNote',t('仅供核对该预设。已有实例需要另行检查镜像、权重和启动脚本。','Reference only. Check the image, weights and launcher on an existing instance.'));
     const labels=en?['Launch','Dry run','Catalog','Full recipe']:['启动命令','参数预检','查询目录','完整配方'];
     const refocus=$('tabs').contains(document.activeElement);
