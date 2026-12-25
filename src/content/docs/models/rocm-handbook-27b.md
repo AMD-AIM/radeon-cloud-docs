@@ -59,8 +59,9 @@ To build the search, you can use [Qwen3-Embedding-8B](/radeon-cloud-docs/models/
 
 ## Thinking
 
-This model never thinks. It accepts every `reasoning_effort` value and ignores it.
-`usage.completion_tokens_details.reasoning_tokens` is always `0`.
+This model never thinks. It accepts every `reasoning_effort` value and ignores it, so
+[`GET /v1/models`](/radeon-cloud-docs/api/models/) still lists `reasoning_effort` for it and reports
+`reasoning: true`. `usage.completion_tokens_details.reasoning_tokens` is always `0`.
 
 ## `messages`
 

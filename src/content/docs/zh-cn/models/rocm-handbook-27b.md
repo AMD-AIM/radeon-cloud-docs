@@ -54,7 +54,8 @@ ROCm-Handbook-27B 回答开发者关于 AMD ROCm 的问题，比如安装、驱�
 
 ## 思考模式
 
-这个模型不思考。`reasoning_effort` 传什么值都接受，但不起作用；
+这个模型不思考。`reasoning_effort` 传什么值都接受，但不起作用，所以
+[`GET /v1/models`](/radeon-cloud-docs/zh-cn/api/models/) 里它仍然列着 `reasoning_effort`，`reasoning` 也是 `true`。
 `usage.completion_tokens_details.reasoning_tokens` 始终是 `0`。
 
 ## `messages`
