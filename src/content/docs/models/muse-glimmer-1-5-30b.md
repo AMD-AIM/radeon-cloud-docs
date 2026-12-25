@@ -54,11 +54,6 @@ omitting it gives `xhigh`, the longest:
 
 Any other value returns 400.
 
-:::tip[Send `low` for simple questions]
-At the default tier even a greeting can take a few hundred thinking tokens. At `low` it takes a
-few dozen.
-:::
-
 :::caution[`none` doesn't turn thinking off]
 `none` and `chat_template_kwargs: {"enable_thinking": false}` are accepted, but the model still
 thinks at the `low` tier and still returns `reasoning`. Without streaming, `reasoning_tokens` then
@@ -125,15 +120,6 @@ before using it.
 
 If the prompt plus `max_tokens` is over the window, `max_tokens` is lowered to fit. A prompt, or a
 `max_tokens`, that is over the window on its own returns 400.
-
-:::caution[Long prompts take a while to start]
-The whole window is usable, but the model reads the full prompt before its first token. On an idle
-server that takes about 20 seconds at 128K tokens, 1 minute at 256K, 3 minutes at 512K and 11
-minutes near 1M. It takes longer when the service is busy. Use `stream: true` and raise your client
-timeout.
-
-Follow-up requests that start with the same text usually reuse the cache and begin within seconds.
-:::
 
 ## Example
 

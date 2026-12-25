@@ -63,7 +63,7 @@ Query:What is the capital of China?
 ```
 
 Adapt the instruction to your task, and write it in English even when your text is in another
-language. Qwen reports 1–5% better results with an instruction than without.
+language.
 
 ## Response
 

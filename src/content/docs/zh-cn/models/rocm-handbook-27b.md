@@ -22,7 +22,7 @@ ROCm-Handbook-27B 回答开发者关于 AMD ROCm 的问题，比如安装、驱�
 
 | | |
 |---|---|
-| 语言 | 中文。用英文提问也能回答，但英文效果没有评测过 |
+| 语言 | 中文 |
 | 上下文长度 | 262,144 token |
 | 输入模态 | 文本 + 图片 |
 | 流式 | ✅ |
@@ -74,7 +74,7 @@ System message must be at the beginning.
 都接受，一条消息可以放多张图。`https://` 图片由服务端下载，下载失败时返回 400。
 
 图片 token 数在 `usage.prompt_tokens_details.image_tokens` 里，图越大越多：1024×1024 的图计 1,024，
-4096×4096 的图计 16,384。大图请先缩小再发。
+4096×4096 的图计 16,384。
 
 ## 限制
 
@@ -85,9 +85,6 @@ System message must be at the beginning.
 | 工具调用 | `tool_choice` 可用 `auto`、`none`、`required` 和指定函数 |
 
 提示超出窗口时返回 400。`max_tokens` 超出窗口剩下的部分时，会自动降低。
-
-服务空闲时，12.8 万 token 的提示约 20 秒出第一个字，25 万 token 约 30 秒，长提示请用 `stream: true`。
-接近满窗口时准确率会下降：在查找测试里，20 万 token 时 10 题全对，25 万 token 时对 8 题。
 
 ## 示例
 

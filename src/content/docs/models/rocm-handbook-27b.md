@@ -24,7 +24,7 @@ Without it, model names, versions and figures may be wrong.
 
 | | |
 |---|---|
-| Language | Chinese. It also answers in English, but its English has not been evaluated |
+| Language | Chinese |
 | Context length | 262,144 tokens |
 | Input modalities | text + images |
 | Streaming | ✅ |
@@ -81,8 +81,7 @@ URLs are accepted, and a message can hold several images. An `https://` image is
 server; if the download fails, the request returns 400.
 
 Image tokens are reported in `usage.prompt_tokens_details.image_tokens`. They grow with the image
-size: 1,024 for a 1024×1024 image and 16,384 for a 4096×4096 one. Scale large images down before
-you send them.
+size: 1,024 for a 1024×1024 image and 16,384 for a 4096×4096 one.
 
 ## Limits
 
@@ -94,10 +93,6 @@ you send them.
 
 A prompt over the window returns 400. If `max_tokens` doesn't fit in the rest of the window, it is
 lowered to fit.
-
-On an idle server the first token takes about 20 seconds at 128K tokens and 30 seconds at 250K, so
-use `stream: true` for long prompts. Accuracy drops near the full window: in a lookup test the
-model got 10 of 10 right at 200K tokens and 8 of 10 at 250K.
 
 ## Example
 

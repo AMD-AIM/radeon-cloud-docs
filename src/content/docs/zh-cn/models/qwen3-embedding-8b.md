@@ -59,7 +59,7 @@ Instruct: Given a web search query, retrieve relevant passages that answer the q
 Query:中国的首都是哪里？
 ```
 
-说明可以按你的任务改写。即使文本是中文，也建议用英文写这一行。据通义的测试，加上说明后效果能提高 1%–5%。
+说明可以按你的任务改写。即使文本是中文，也建议用英文写这一行。
 
 ## 响应
 

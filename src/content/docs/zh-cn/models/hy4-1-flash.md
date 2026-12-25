@@ -17,8 +17,7 @@ sidebar:
 滑动窗口层，接受文本和图像，默认先思考再回答。
 
 :::note[2026-12-24 起，Hy4.1-flash 取代 Hy4-flash]
-架构和上下文窗口都没变。腾讯称它在办公、前端开发和操作电脑方面比 Hy4-flash 更强。
-用量单价自 2026-12-25 起减半，见[用量单价](/radeon-cloud-docs/zh-cn/models/overview/#用量单价)。
+架构和上下文窗口都没变。用量单价自 2026-12-25 起减半，见[用量单价](/radeon-cloud-docs/zh-cn/models/overview/#用量单价)。
 请求里仍写 `Hy4-flash` 的，会由 Hy4.1-flash 应答；建议尽快改用新名字。
 :::
 
@@ -125,11 +124,6 @@ reasoning_effort error : low, should be no_think/high
 | 工具调用 | `tool_choice: "auto"`；`required` 和指定函数不会强制生效 |
 
 提示加 `max_tokens` 超出窗口时，`max_tokens` 会自动降到放得下；提示或 `max_tokens` 单独就超出窗口时返回 400。
-
-:::caution[长提示很慢]
-整个窗口都能用，但接近 100 万 token 的提示，首个 token 可能要等几分钟才返回。
-发几十万 token 以上的提示前，先调大客户端超时。
-:::
 
 ### 示例
 
