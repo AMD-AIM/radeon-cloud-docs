@@ -9,17 +9,24 @@ sidebar:
 每个模型一页，对应 `https://developer.amd.com.cn/radeon/api/v1` 上提供的模型。
 
 当前有哪些模型以 [`GET /v1/models`](/radeon-cloud-docs/zh-cn/api/models/) 为准 ——
-这里有页面并不代表该模型当前在线。除以下五个各走自己的端点外，其余都在 `/v1/chat/completions` 上应答：
+这里有页面并不代表该模型当前在线。除以下六个各走自己的端点外，其余都在 `/v1/chat/completions` 上应答：
+[Qwen3-Embedding-8B](/radeon-cloud-docs/zh-cn/models/qwen3-embedding-8b/)（文本向量）、
 [MinerU2.5-Pro](/radeon-cloud-docs/zh-cn/models/mineru2-5-pro/)（文档 OCR）、
 [OmniVoice](/radeon-cloud-docs/zh-cn/models/omnivoice/)（语音合成），以及
 [Clef](/radeon-cloud-docs/zh-cn/models/clef/)、[d3](/radeon-cloud-docs/zh-cn/models/d3/) 和
 [d3-flash](/radeon-cloud-docs/zh-cn/models/d3-flash/)（决策）。
 
-:::note[最后更新：2026-12-06]
+:::note[最后更新：2026-12-24]
 模型换了推理引擎，行为就可能跟着变。
 
-**新增：[Hy4-flash](/radeon-cloud-docs/zh-cn/models/hy4-flash/)。** 它不接受 `reasoning_effort: "low"`，
-所以通用档位只剩 `medium`，见[用一套代码调用所有模型](#用一套代码调用所有模型)。
+**新增：[ROCm-Handbook-27B](/radeon-cloud-docs/zh-cn/models/rocm-handbook-27b/)**（2026-12-24），AMD ROCm 中文问答模型，每次提问都要附上参考资料。
+
+**新增：[Muse-Glimmer-1.5-30B](/radeon-cloud-docs/zh-cn/models/muse-glimmer-1-5-30b/)**（2026-12-24），Meta 的 30B 模型，100 万上下文，支持图片输入和工具调用，每次都会思考。
+
+**新增：[Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/)**（2026-12-24），取代 Hy4-flash，老名字仍可调用。它不接受
+`reasoning_effort: "low"`，所以通用档位只有 `medium`，见[用一套代码调用所有模型](#用一套代码调用所有模型)。
+
+**新增：[Qwen3-Embedding-8B](/radeon-cloud-docs/zh-cn/models/qwen3-embedding-8b/)**（2026-12-16），文本向量模型，走 `/v1/embeddings`。
 
 **新增：[Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/)**（2026-11-29），速度快的纯文本模型，默认开启思考。
 
@@ -46,15 +53,19 @@ sidebar:
 
 `model` 字段要填模型 ID，一字不差。可以从 Token Factory 模型卡片上的 **Model** 一栏复制，
 也可以读 [`GET /v1/models`](/radeon-cloud-docs/zh-cn/api/models/) 里的 `id`。
-卡片标题和 `name` 字段可能与 ID 不同，都不能代替 ID 使用：
+卡片标题和 `name` 字段可能与 ID 不同，都不能代替 ID 使用，除非 `GET /v1/models` 把它们列在该模型的
+`aliases` 里：
 
 | 模型 ID（调用时填这个） | 卡片标题 | `/v1/models` 里的 `name` |
 |---|---|---|
 | `DeepSeek-V4-Flash` | DeepSeek-V4-Flash-0731 | DeepSeek-V4-Flash |
-| `DeepSeek-V4.1-Flash` | DeepSeek-V4.1-Flash-1017 | DeepSeek-V4.1-Flash |
+| `DeepSeek-V4.1-Flash` | DeepSeek-V4.1-Flash-1214 | DeepSeek-V4.1-Flash |
 | `Gemma-4-31B-IT` | Gemma-4-31B-IT | Gemma 4 31B |
+| `Muse-Glimmer-1.5-30B` | Muse-Glimmer-1.5-30B | Muse Glimmer 1.5 30B |
 
 其余模型的 ID、卡片标题和 `name` 都相同。
+
+目前有两个别名可用：`DeepSeek-V4.1-Flash-1214` 对应 `DeepSeek-V4.1-Flash`，`Hy4-flash` 对应 `Hy4.1-flash`。
 
 ## 规格
 
@@ -66,6 +77,7 @@ sidebar:
 | [DeepSeek-V4-Flash-Vision-Exp](/radeon-cloud-docs/zh-cn/models/deepseek-v4-flash-vision-exp/)（已下线） | 1,048,576 | ✅ | ❌ |
 | [DeepSeek-V4.1-Flash](/radeon-cloud-docs/zh-cn/models/deepseek-v4-1-flash/) | 1,048,576 | ✅ | ❌ |
 | [Qwen3.8-27B](/radeon-cloud-docs/zh-cn/models/qwen3-8-27b/) | 262,144 | ✅ | ✅ |
+| [ROCm-Handbook-27B](/radeon-cloud-docs/zh-cn/models/rocm-handbook-27b/) | 262,144 | ✅ | ❌ |
 | [Qwen4-35B-A3B](/radeon-cloud-docs/zh-cn/models/qwen4-35b-a3b/) | 1,048,576 | ✅ | ✅ |
 | [Qwen3.8-Flash-Next](/radeon-cloud-docs/zh-cn/models/qwen3-8-flash-next/) | 262,144 | ❌ | ✅ |
 | [Inkling-2-Mini](/radeon-cloud-docs/zh-cn/models/inkling-2-mini/)（已下线） | 131,072 | ✅ | ✅ |
@@ -75,12 +87,14 @@ sidebar:
 | [MiniCPM-V-4.7-1B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-1b/) | 262,144 | ✅ | ❌ |
 | [MiniCPM-V-4.7-35B-A3B](/radeon-cloud-docs/zh-cn/models/minicpm-v4-7-35b-a3b/) | 262,144 | ✅ | ❌ |
 | [Gemma-4-31B-IT](/radeon-cloud-docs/zh-cn/models/gemma-4-31b-it/) | 262,144 | ✅ | ❌ |
-| [Hy4-flash](/radeon-cloud-docs/zh-cn/models/hy4-flash/) | 1,048,320 | ✅ | ✅ |
+| [Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/) | 1,048,320 | ✅ | ✅ |
+| [Muse-Glimmer-1.5-30B](/radeon-cloud-docs/zh-cn/models/muse-glimmer-1-5-30b/) | 1,048,576 | ✅ | ✅ |
 
-以下五个模型不在此表，下面的参数对它们不适用：
+以下六个模型不在此表，下面的参数对它们不适用：
 
 | 模型 | 端点 | 输入 | 返回 | 计费单位 |
 |---|---|---|---|---|
+| [Qwen3-Embedding-8B](/radeon-cloud-docs/zh-cn/models/qwen3-embedding-8b/) | `POST /v1/embeddings` | 文本，每次最多 256 条 | 每条文本一个向量 | 输入 token |
 | [MinerU2.5-Pro](/radeon-cloud-docs/zh-cn/models/mineru2-5-pro/) | `POST /v1/ocr` | PDF 或图片 | Markdown | 页 |
 | [OmniVoice](/radeon-cloud-docs/zh-cn/models/omnivoice/) | `POST /v1/audio/speech` | 文本，最多 4,096 个字符 | 音频文件 | 输入字符 |
 | [Clef](/radeon-cloud-docs/zh-cn/models/clef/) | `POST /v1/systemone` | 情境、可选图片、带类型的问题 | 每个答案的概率 | 输入 token |
@@ -98,6 +112,7 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | 0.14 | 0.28 | 0.0028 |
 | DeepSeek-V4.1-Flash | 0.28 | 0.56 | 0.0056 |
 | Qwen3.8-27B | 0.035 | 0.07 | 0.0007 |
+| ROCm-Handbook-27B | 0.035 | 0.07 | 0.0007 |
 | Qwen4-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Qwen3.8-Flash-Next | 0.03666 | 0.07333 | 0.00073 |
 | Inkling-2-Mini（已下线） | 0.035 | 0.07 | 0.0007 |
@@ -107,7 +122,9 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | MiniCPM-V-4.7-1B | 0.035 | 0.07 | 0.0007 |
 | MiniCPM-V-4.7-35B-A3B | 0.035 | 0.07 | 0.0007 |
 | Gemma-4-31B-IT | 0.035 | 0.07 | 0.0007 |
-| Hy4-flash | 0.14 | 0.28 | 0.0028 |
+| Hy4.1-flash | 0.07 | 0.14 | 0.0014 |
+| Muse-Glimmer-1.5-30B | 0.035 | 0.07 | 0.0007 |
+| Qwen3-Embedding-8B | 0.035 | — | — |
 | Clef | 0.035 | — | — |
 | d3 | 0.035 | — | — |
 | d3-flash | 0.035 | — | — |
@@ -130,16 +147,22 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | DeepSeek-V4.1-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-27B | `low` `medium` `xhigh` |
+| ROCm-Handbook-27B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen4-35B-A3B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Qwen3.8-Flash-Next | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | Inkling-2-Mini（已下线） | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 | GLM-5.3-Flash | `low` `medium` `high` |
 | MiMo-V2.6-Flash | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
-| Hy4-flash | `none` `medium` `high` `xhigh` `max` |
+| Hy4.1-flash | `none` `medium` `high` `xhigh` `max` |
+| Muse-Glimmer-1.5-30B | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
 
 这个参数可以整个不传。MiniCPM5-2B 不返回分离的思考内容，`reasoning_effort` 对它不适用。
 
 MiMo-V2.6-Flash 接受所有取值，但不会按取值调整：2026-10-19 的测试中，包括 `none` 在内的每个取值，返回的都是同样简短的 `reasoning`。它的思考无法关闭。
+
+ROCm-Handbook-27B 也接受所有取值，但都不起作用，它不思考。
+
+Muse-Glimmer-1.5-30B 也接受所有取值，思考同样无法关闭：`none` 和 `minimal` 与 `low` 同档，是最短的一档。
 
 MiniCPM-V-4.7-1B、MiniCPM-V-4.7-35B-A3B 和 Gemma-4-31B-IT 用
 `chat_template_kwargs: {"enable_thinking": true}` 开启思考。它们如何处理 `reasoning_effort` 尚未验证。
@@ -169,8 +192,8 @@ reasoning_effort: unknown variant `xhigh`, expected one of `low`, `medium`, `hig
 Qwen3.8-27B 返回的是校验器报的 **400**。
 :::
 
-:::caution[`low` 在 Hy4-flash 上是 400]
-[Hy4-flash](/radeon-cloud-docs/zh-cn/models/hy4-flash/) 的 chat template 只有两种模式：关闭和 `high`。
+:::caution[`low` 在 Hy4.1-flash 上是 400]
+[Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/) 的 chat template 只有两种模式：关闭和 `high`。
 `none` 关闭思考，`medium` 及以上开启；`minimal` 和 `low` 被拒绝：
 
 ```
@@ -194,6 +217,7 @@ GLM-5.3-Flash 用 `high`，DeepSeek 系列 `xhigh`、`max`、`high` 都收，彼
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | 不思考 | ✅ |
 | DeepSeek-V4.1-Flash | 不思考 | ✅ |
 | Qwen3.8-27B | **照样思考** | ❌ |
+| ROCm-Handbook-27B | 不思考 | ✅ |
 | Qwen4-35B-A3B | **照样思考** | ✅ |
 | Qwen3.8-Flash-Next | **照样思考** | ❌ |
 | Inkling-2-Mini（已下线） | **照样思考** | ❌ |
@@ -203,18 +227,20 @@ GLM-5.3-Flash 用 `high`，DeepSeek 系列 `xhigh`、`max`、`high` 都收，彼
 | MiniCPM-V-4.7-1B | 不思考 | 未验证 |
 | MiniCPM-V-4.7-35B-A3B | 不思考 | 未验证 |
 | Gemma-4-31B-IT | 不思考 | 未验证 |
-| Hy4-flash | **照样思考** | ✅ |
+| Hy4.1-flash | **照样思考** | ✅ |
+| Muse-Glimmer-1.5-30B | **照样思考** | ✅ |
 
 Qwen3.8-27B 的用量字段是在它更早的 vLLM 部署上测得的。
 
-思考文本从 `choices[0].message.reasoning` 读。MiniCPM5-2B 直接给答案，该字段为空、
-`reasoning_tokens` 为 `0`，答案从 `content` 读。
+思考文本从 `choices[0].message.reasoning` 读。MiniCPM5-2B 和 ROCm-Handbook-27B 直接给答案，
+该字段为空、`reasoning_tokens` 为 `0`，答案从 `content` 读。
 
 token 数用 **`usage.completion_tokens_details.reasoning_tokens`**，有两个例外：
 [Qwen3.8-27B](/radeon-cloud-docs/zh-cn/models/qwen3-8-27b/) 在更早的部署上完全不返回
 `completion_tokens_details` 对象；[MiMo-V2.6-Flash](/radeon-cloud-docs/zh-cn/models/mimo-v2-6-flash/)
 即使思考了也在这里报 `0`。所以它们的思考 token 无法与其余输出分开统计，
-但仍然计入 `usage.completion_tokens`，也仍然计费。
+但仍然计入 `usage.completion_tokens`，也仍然计费。Muse-Glimmer-1.5-30B 只有在传
+`reasoning_effort: "none"` 且非流式时报 `0`，要看准确数字请传 `low`。
 
 :::caution[Qwen3.8-27B 和 GLM-5.3-Flash 默认就在思考，而且思考要花 `max_tokens`]
 Qwen3.8-27B 上，不带 `reasoning_effort` 的请求照样思考，
@@ -230,6 +256,7 @@ Qwen3.8-27B 上，不带 `reasoning_effort` 的请求照样思考，
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | 位置任意，可多条 | `system` 或 `developer` |
 | DeepSeek-V4.1-Flash | 位置任意，可多条 | `system` 或 `developer` |
 | Qwen3.8-27B | **可省略；如提供，最多一条且必须在首位** | `system` |
+| ROCm-Handbook-27B | **可省略；如提供，最多一条且必须在首位** | `system` |
 | Qwen4-35B-A3B | 位置任意，可多条 | `system` 或 `developer` |
 | Qwen3.8-Flash-Next | 位置任意，可多条 | `system` 或 `developer` |
 | Inkling-2-Mini（已下线） | 位置任意，可多条 | `system` 或 `developer` |
@@ -239,10 +266,11 @@ Qwen3.8-27B 上，不带 `reasoning_effort` 的请求照样思考，
 | MiniCPM-V-4.7-1B | **可省略；如提供，最多一条且必须在首位** | `system` |
 | MiniCPM-V-4.7-35B-A3B | **可省略；如提供，最多一条且必须在首位** | `system` |
 | Gemma-4-31B-IT | 一条，放在首位；其他位置未验证 | `system` |
-| Hy4-flash | 位置任意，可多条 | `system` 或 `developer` |
+| Hy4.1-flash | 位置任意，可多条 | `system` 或 `developer` |
+| Muse-Glimmer-1.5-30B | 位置任意，可多条 | `system` 或 `developer` |
 
-三个 DeepSeek 模型、MiMo-V2.6-Flash、Qwen3.8-Flash-Next、Inkling-2-Mini 和 Hy4-flash 把 `developer` 当作 `system` 的别名接受。
-Qwen3.8-27B 报 `Unexpected message role.`，GLM-5.3-Flash 和
+三个 DeepSeek 模型、MiMo-V2.6-Flash、Qwen3.8-Flash-Next、Inkling-2-Mini、Hy4.1-flash 和 Muse-Glimmer-1.5-30B 把 `developer` 当作 `system` 的别名接受。
+Qwen3.8-27B 和 ROCm-Handbook-27B 报 `Unexpected message role.`，GLM-5.3-Flash 和
 MiniCPM5-2B 报反序列化错误，并指出是第几条消息：
 
 ```
@@ -252,7 +280,7 @@ Failed to deserialize the JSON body into the target type: messages[0]: unknown r
 MiniCPM-V-4.7 两个模型和 Gemma-4-31B-IT 尚未验证 `developer` 角色。
 较新的 OpenAI SDK 会发 `developer` 代替 `system`，如果你用的是这种，请改回。
 
-Qwen3.8-27B 和 MiniCPM-V-4.7 两个模型的限制来自它们自带的 Jinja chat template，不是网关加的规则。
+Qwen3.8-27B、ROCm-Handbook-27B 和 MiniCPM-V-4.7 两个模型的限制来自它们自带的 Jinja chat template，不是网关加的规则。
 违规时报 `System message must be at the beginning.`
 
 **所有模型都能接受的写法**：一条 `system` 消息、放在数组下标 `0`、角色名写 `system`。
@@ -267,9 +295,10 @@ Qwen3.8-27B 和 MiniCPM-V-4.7 两个模型的限制来自它们自带的 Jinja c
 `parallel_tool_calls` 参数各模型都接受，但一轮返回多个 `tool_calls` 属于模型自主行为，
 不要在设计上依赖它。
 
-:::caution[Hy4-flash 的 `tool_choice` 不能强制调用]
-[Hy4-flash](/radeon-cloud-docs/zh-cn/models/hy4-flash/) 接受 `tool_choice: "required"` 和指定函数，
-但不强制执行：它可能直接用文字回答，没有 `tool_calls`。
+:::caution[Hy4.1-flash 和 Muse-Glimmer-1.5-30B 的 `tool_choice` 不能强制调用]
+[Hy4.1-flash](/radeon-cloud-docs/zh-cn/models/hy4-1-flash/) 和
+[Muse-Glimmer-1.5-30B](/radeon-cloud-docs/zh-cn/models/muse-glimmer-1-5-30b/) 接受 `tool_choice: "required"` 和指定函数，
+但不强制执行：它们可能直接用文字回答，没有 `tool_calls`。
 :::
 
 ## 图片输入
@@ -281,12 +310,14 @@ Qwen3.8-27B 和 MiniCPM-V-4.7 两个模型的限制来自它们自带的 Jinja c
 | DeepSeek-V4-Flash-Vision-Exp（已下线） | `usage.prompt_tokens_details.image_tokens`，示例值 115 |
 | DeepSeek-V4.1-Flash | `usage.prompt_tokens_details.image_tokens`，示例值 202 |
 | Qwen3.8-27B | `usage.prompt_tokens_details.multimodal_tokens.image`，示例值 72，测于更早的部署 |
+| ROCm-Handbook-27B | `usage.prompt_tokens_details.image_tokens`，1024×1024 的图计 1,024 |
 | MiMo-V2.6-Flash | `usage.prompt_tokens_details.image_tokens` |
 | MiniCPM-V-4.7-1B | `usage.prompt_tokens_details.image_tokens` |
 | MiniCPM-V-4.7-35B-A3B | `usage.prompt_tokens_details.image_tokens` |
 | Gemma-4-31B-IT | 未验证 |
 | Inkling-2-Mini（已下线） | 计入 `usage.prompt_tokens`，每张最多约 250 |
-| Hy4-flash | `usage.prompt_tokens_details.image_tokens`，示例值 72 |
+| Hy4.1-flash | `usage.prompt_tokens_details.image_tokens`，示例值 72 |
+| Muse-Glimmer-1.5-30B | `usage.prompt_tokens_details.image_tokens`，1024×1024 的图计 1,369 |
 
 :::caution[Qwen3.8-27B 的图片计数多嵌了一层]
 在更早的部署上，Qwen3.8-27B 报的是 `prompt_tokens_details.multimodal_tokens.image`，
@@ -314,7 +345,7 @@ Qwen3.8-27B 和 MiniCPM-V-4.7 两个模型的限制来自它们自带的 Jinja c
 所有对话模型都接受的写法：
 
 - 一条 `system` 消息，放在下标 `0`，角色名写 `system`
-- `reasoning_effort` 用 `medium`，或者整个不传（**别用 `low`**，Hy4-flash 会 400；**别用 `high`**，Qwen3.8-27B 会 400；
+- `reasoning_effort` 用 `medium`，或者整个不传（**别用 `low`**，Hy4.1-flash 会 400；**别用 `high`**，Qwen3.8-27B 会 400；
   **也别用 `xhigh`**，GLM-5.3-Flash 会 422）
 - 思考文本从 `choices[0].message.reasoning` 读
 - 思考 token 数从 `usage.completion_tokens_details.reasoning_tokens` 读（Qwen3.8-27B 在更早的部署上不给，MiMo-V2.6-Flash 报 `0`）

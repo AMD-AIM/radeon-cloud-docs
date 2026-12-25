@@ -1,5 +1,5 @@
 ---
-title: Hy4-flash
+title: Hy4.1-flash
 description: 腾讯的稀疏 MoE 模型，上下文 100 万 token，支持图像输入。默认思考，reasoning_effort 只接受 none 和 medium 及以上。
 sidebar:
   order: 8.5
@@ -8,13 +8,18 @@ sidebar:
 <div class="rc-endpoint">
   <span class="rc-method" data-m="POST">POST</span>
   <span class="rc-path">/v1/chat/completions</span>
-  <span class="rc-auth">model: <code>Hy4-flash</code></span>
+  <span class="rc-auth">model: <code>Hy4.1-flash</code></span>
 </div>
 
 ## 模型简介
 
-**Hy4-flash** 是腾讯的稀疏 MoE 模型，混合使用稀疏注意力层和滑动窗口层，接受文本和图像，
-默认先思考再回答。
+**[Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)** 是腾讯的稀疏 MoE 模型，混合使用稀疏注意力层和
+滑动窗口层，接受文本和图像，默认先思考再回答。
+
+:::note[2026-12-24 起，Hy4.1-flash 取代 Hy4-flash]
+架构和上下文窗口都没变。用量单价自 2026-12-25 起减半，见[用量单价](/radeon-cloud-docs/zh-cn/models/overview/#用量单价)。
+请求里仍写 `Hy4-flash` 的，会由 Hy4.1-flash 应答；建议尽快改用新名字。
+:::
 
 ### 架构
 
@@ -31,12 +36,14 @@ sidebar:
 | 专家混合 | 512 个路由专家 + 1 个共享专家，每 token **激活 16 个**，专家中间维度 1,536 |
 | 词表 | 120,832 |
 | 原生上下文 | 1,048,576 |
-| 量化 | FP8，`e4m3`，块 `[128, 128]`，激活动态缩放 |
 | 许可证 | 腾讯自有许可证（Hugging Face 上标为 `other`） |
 
 视觉编码器 27 层，隐藏维度 1,152，patch 16，空间合并 2×2。
 
 ## 在 Radeon Cloud 上的行为
+
+本服务使用的权重为 **[tencent/Hy4.1-flash-INT4](https://huggingface.co/tencent/Hy4.1-flash-INT4)**，
+是腾讯官方发布的 INT4 版本。
 
 ### 概览
 
@@ -83,7 +90,7 @@ reasoning_effort error : low, should be no_think/high
 
 ### 图像输入
 
-图片用 `image_url` 内容块传入，支持 base64 data URL：
+图片用 `image_url` 内容块传入，base64 data URL 和 `https://` URL 都可以：
 
 ```json
 {
@@ -116,16 +123,7 @@ reasoning_effort error : low, should be no_think/high
 | 思考档位 | `none`（关闭）、`medium`、`high`、`xhigh`、`max`；`minimal` 和 `low` 返回 400 |
 | 工具调用 | `tool_choice: "auto"`；`required` 和指定函数不会强制生效 |
 
-提示加 `max_tokens` 超出窗口时返回 400：
-
-```
-Requested token count exceeds the model's maximum context length of 1048320 tokens.
-```
-
-:::caution[长提示很慢]
-整个窗口都能用，但接近 100 万 token 的提示，首个 token 可能要两分钟左右才返回。
-发几十万 token 以上的提示前，先调大客户端超时。
-:::
+提示加 `max_tokens` 超出窗口时，`max_tokens` 会自动降到放得下；提示或 `max_tokens` 单独就超出窗口时返回 400。
 
 ### 示例
 
@@ -134,7 +132,7 @@ curl https://developer.amd.com.cn/radeon/api/v1/chat/completions \
   -H "Authorization: Bearer $RADEON_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "Hy4-flash",
+    "model": "Hy4.1-flash",
     "reasoning_effort": "none",
     "messages": [
       { "role": "user", "content": "天空为什么是蓝色的？" }

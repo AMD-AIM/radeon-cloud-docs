@@ -32,8 +32,8 @@ Two models add a rule for long prompts. On [Qwen3.8-Flash-Next](/radeon-cloud-do
 | Requests per minute | Per account | 20, on a 60-second sliding window |
 | Daily usage cap | Per account | Counted in Token Factory points (pts) over the calendar day in Beijing time; resets at 00:00 UTC+8 |
 
-Chat, speech (`/v1/audio/speech`) and decision (`/v1/systemone`) requests all count against the same
-per-minute window and the same daily usage cap.
+Chat, embedding (`/v1/embeddings`), speech (`/v1/audio/speech`) and decision (`/v1/systemone`)
+requests all count against the same per-minute window and the same daily usage cap.
 
 :::tip[Your quota is on every response]
 Every successful call carries the current counters as headers, so you rarely need to poll

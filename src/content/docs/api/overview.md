@@ -47,7 +47,7 @@ Always on, nothing to launch, and no credits spent. AMD chooses which models are
 - [`POST /v1/messages/count_tokens`](/radeon-cloud-docs/api/messages/#counting-tokens): the token count those clients ask for first
 - [`GET /v1/usage`](/radeon-cloud-docs/api/usage/): your usage and remaining daily allowance
 
-Some models use other paths under `/v1`, such as `/v1/audio/speech` for speech or `/v1/ocr` for document parsing. Each model's page in the [model catalog](/radeon-cloud-docs/models/overview/) lists the paths it uses. A path that no model serves returns `404`.
+Some models use other paths under `/v1`, such as `/v1/embeddings` for text embeddings, `/v1/audio/speech` for speech or `/v1/ocr` for document parsing. Each model's page in the [model catalog](/radeon-cloud-docs/models/overview/) lists the paths it uses. A path that no model serves returns `404`.
 
 Every path works with and without the `/api` prefix: `/api/v1/models` and `/v1/models` are the same endpoint.
 

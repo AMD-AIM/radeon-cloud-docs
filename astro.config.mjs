@@ -24,6 +24,8 @@ export default defineConfig({
     '/zh-cn/guides/dedicated-models/': `${BASE}/zh-cn/guides/serve-model/`,
     '/api/dedicated-endpoints/': `${BASE}/api/model-services/`,
     '/zh-cn/api/dedicated-endpoints/': `${BASE}/zh-cn/api/model-services/`,
+    '/models/hy4-flash/': `${BASE}/models/hy4-1-flash/`,
+    '/zh-cn/models/hy4-flash/': `${BASE}/zh-cn/models/hy4-1-flash/`,
   },
   integrations: [
     askAiCorpus({ site: SITE, base: BASE }),

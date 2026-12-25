@@ -1,5 +1,5 @@
 ---
-title: Hy4-flash
+title: Hy4.1-flash
 description: "Tencent's sparse MoE model with a 1M-token context and image input. It thinks by default; reasoning_effort takes none, or medium and above."
 sidebar:
   order: 8.5
@@ -8,14 +8,20 @@ sidebar:
 <div class="rc-endpoint">
   <span class="rc-method" data-m="POST">POST</span>
   <span class="rc-path">/v1/chat/completions</span>
-  <span class="rc-auth">model: <code>Hy4-flash</code></span>
+  <span class="rc-auth">model: <code>Hy4.1-flash</code></span>
 </div>
 
 ## About the model
 
-**Hy4-flash** is Tencent's sparse Mixture-of-Experts model. It mixes sparse-attention and
-sliding-window layers, takes text and images, and thinks before answering unless you turn that
-off.
+**[Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)** is Tencent's sparse Mixture-of-Experts
+model. It mixes sparse-attention and sliding-window layers, takes text and images, and thinks before
+answering unless you turn that off.
+
+:::note[Hy4.1-flash replaced Hy4-flash on 2026-12-24]
+The architecture and context window are the same. Usage rates were halved on 2026-12-25; see
+[Usage rates](/radeon-cloud-docs/models/overview/#usage-rates). Requests that still send
+`Hy4-flash` are answered by Hy4.1-flash; switch to the new name when you can.
+:::
 
 ### Architecture
 
@@ -32,12 +38,14 @@ From the shipped `config.json`:
 | Mixture of Experts | 512 routed experts + 1 shared, **16 activated** per token, expert intermediate 1,536 |
 | Vocabulary | 120,832 |
 | Native context | 1,048,576 |
-| Quantisation | FP8, `e4m3`, block `[128, 128]`, dynamic activation scaling |
 | Licence | Tencent's own licence (`other` on Hugging Face) |
 
 The vision encoder has 27 layers, hidden size 1,152, patch 16 and a 2×2 spatial merge.
 
 ## On Radeon Cloud
+
+The weights served here are **[tencent/Hy4.1-flash-INT4](https://huggingface.co/tencent/Hy4.1-flash-INT4)**,
+Tencent's official INT4 release.
 
 ### At a glance
 
@@ -87,7 +95,7 @@ Reasoning tokens are billed as output and draw on the same `max_tokens` budget a
 
 ### Image input
 
-Pass images as `image_url` content parts; base64 data URLs work:
+Pass images as `image_url` content parts; base64 data URLs and `https://` URLs both work:
 
 ```json
 {
@@ -123,16 +131,8 @@ rather than assuming one.
 | Thinking tiers | `none` (off), `medium`, `high`, `xhigh`, `max`; `minimal` and `low` are a 400 |
 | Tool calling | `tool_choice: "auto"`; `required` and named functions are not enforced |
 
-A prompt plus `max_tokens` over the window is a 400:
-
-```
-Requested token count exceeds the model's maximum context length of 1048320 tokens.
-```
-
-:::caution[Long prompts are slow]
-The whole window is usable, but a prompt near 1M tokens can take about two minutes before the
-first token. Raise your client timeout before sending prompts of several hundred thousand tokens.
-:::
+If the prompt plus `max_tokens` is over the window, `max_tokens` is lowered to fit. A prompt, or a
+`max_tokens`, that is over the window on its own returns 400.
 
 ### Example
 
@@ -141,7 +141,7 @@ curl https://developer.amd.com.cn/radeon/api/v1/chat/completions \
   -H "Authorization: Bearer $RADEON_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "Hy4-flash",
+    "model": "Hy4.1-flash",
     "reasoning_effort": "none",
     "messages": [
       { "role": "user", "content": "Why is the sky blue?" }
