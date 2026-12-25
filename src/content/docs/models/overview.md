@@ -17,7 +17,7 @@ a page existing here does not guarantee the model is currently published. All of
 [Clef](/radeon-cloud-docs/models/clef/), [d3](/radeon-cloud-docs/models/d3/) and
 [d3-flash](/radeon-cloud-docs/models/d3-flash/) (decisions).
 
-:::note[Last updated 2026-12-24]
+:::note[Last updated 2026-12-25]
 Behaviour can change when a model moves to a different inference engine.
 
 **New: [ROCm-Handbook-27B](/radeon-cloud-docs/models/rocm-handbook-27b/)** (2026-12-24), a Chinese question-answering model for AMD ROCm. Include reference text in every question.
@@ -38,6 +38,11 @@ cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
 
 **MiniCPM5-1B is no longer published.** Its page has been removed;
 [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) serves the same size class.
+:::
+
+:::caution[d3 and d3-flash retire at 2026-12-31 16:00 UTC (2027-01-01 00:00 Beijing time)]
+After that they are no longer served. On the same endpoint (`POST /v1/systemone`), switch to
+[Clef](/radeon-cloud-docs/models/clef/): change `model` to `Clef`. It has the same three question types (`choice`, `noul`, `score`), but some fields differ (how a `noul` question is written, at most 10 `score` levels), so check the Clef page. Clef takes no video, and a `state` over 16,384 tokens is truncated rather than rejected.
 :::
 
 :::caution[Inkling-2-Mini was retired at 2026-12-11 16:00 UTC (2026-12-12 00:00 Beijing time)]
