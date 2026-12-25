@@ -11,6 +11,11 @@ sidebar:
   <span class="rc-auth">model: <code>d3-flash</code></span>
 </div>
 
+:::caution[d3 and d3-flash retire at 2026-12-31 16:00 UTC (2027-01-01 00:00 Beijing time)]
+After that they are no longer served. On the same endpoint (`POST /v1/systemone`), switch to
+[Clef](/radeon-cloud-docs/models/clef/): change `model` to `Clef`. It has the same three question types (`choice`, `noul`, `score`), but some fields differ (how a `noul` question is written, at most 10 `score` levels), so check the Clef page. Clef takes no video, and a `state` over 16,384 tokens is truncated rather than rejected.
+:::
+
 :::caution[This model is not on `/v1/chat/completions`]
 d3-flash does not write text: it answers typed questions with a probability for every option.
 `messages`, `max_tokens`, `temperature` and `stream` do not apply.

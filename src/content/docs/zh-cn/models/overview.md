@@ -16,7 +16,7 @@ sidebar:
 [Clef](/radeon-cloud-docs/zh-cn/models/clef/)、[d3](/radeon-cloud-docs/zh-cn/models/d3/) 和
 [d3-flash](/radeon-cloud-docs/zh-cn/models/d3-flash/)（决策）。
 
-:::note[最后更新：2026-12-24]
+:::note[最后更新：2026-12-25]
 模型换了推理引擎，行为就可能跟着变。
 
 **新增：[ROCm-Handbook-27B](/radeon-cloud-docs/zh-cn/models/rocm-handbook-27b/)**（2026-12-24），AMD ROCm 中文问答模型，每次提问都要附上参考资料。
@@ -36,6 +36,11 @@ sidebar:
 
 **MiniCPM5-1B 已不再对外提供**，其说明页已移除。
 同体量级由 [MiniCPM5-2B](/radeon-cloud-docs/zh-cn/models/minicpm5-2b/) 提供。
+:::
+
+:::caution[d3 和 d3-flash 将于北京时间 2027-01-01 00:00 下线]
+下线后这两个模型不再提供服务。同一接口 `POST /v1/systemone` 上可改用
+[Clef](/radeon-cloud-docs/zh-cn/models/clef/)：把 `model` 改为 `Clef`，同样支持 `choice`、`noul`、`score` 三种问题，但部分字段写法不同（如 `noul` 的问题写法、`score` 最多 10 级），请对照 Clef 页面调整。Clef 不接受视频；`state` 超过 16,384 token 时会被截断，而不是拒绝。
 :::
 
 :::caution[Inkling-2-Mini 已于 2026-12-12 00:00（北京时间）下线]
