@@ -29,7 +29,7 @@ An **instance** is a container with one or more Radeon GPUs. You choose the imag
 
 Open an instance in [JupyterLab](/radeon-cloud-docs/guides/jupyterlab/) or connect over [SSH](/radeon-cloud-docs/guides/ssh/), then use it like any Linux machine with a GPU: install packages, download weights, train and profile.
 
-An instance spends [credits](/radeon-cloud-docs/guides/credits/) every hour it runs, so [destroy it](/radeon-cloud-docs/guides/destroy/) when you're done. To keep your files after that, launch with **Persistent /workspace**. See [Keep your data](/radeon-cloud-docs/guides/storage/). On the China site, you get credits by exchanging [AMD AI Developer Program](/radeon-cloud-docs/guides/developer-program/) points.
+A standard instance spends [credits](/radeon-cloud-docs/guides/credits/) every hour it runs, so [destroy it](/radeon-cloud-docs/guides/destroy/) when you're done. To keep your files after that, launch with **Persistent /workspace**. See [Keep your data](/radeon-cloud-docs/guides/storage/). On the China site, you get credits by exchanging [AMD AI Developer Program](/radeon-cloud-docs/guides/developer-program/) points.
 
 An instance can also serve a model of your choice with vLLM, behind an OpenAI-compatible endpoint. See [Serve a model](/radeon-cloud-docs/guides/serve-model/).
 
@@ -50,6 +50,7 @@ For an application that calls an LLM, start with **Token Factory**. When you nee
 | What | Where |
 |---|---|
 | Console: instances, credits, settings | [developer.amd.com.cn/radeon](https://developer.amd.com.cn/radeon/) or [radeon-global.anruicloud.com](https://radeon-global.anruicloud.com/) |
+| Community → Event: use GPUs provided by an organizer | [Join a workshop or hackathon](/radeon-cloud-docs/guides/community-event/) |
 | Token Factory: API key, models | [developer.amd.com.cn/radeon/tokenfactory](https://developer.amd.com.cn/radeon/tokenfactory) |
 | Radeon Cloud CLI | [Radeon Cloud CLI](/radeon-cloud-docs/cli/overview/) |
 | AMD AI Developer Program: points and coupons (China site) | [AMD AI Developer Program](/radeon-cloud-docs/guides/developer-program/) |
