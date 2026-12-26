@@ -1,6 +1,6 @@
 ---
 title: Qwen4-35B-A3B
-description: 通义 35B 混合专家视觉语言模型，每 token 约激活 3B：100 万上下文、思考档位、图片输入与消息规则。
+description: 通义 35B 混合专家视觉语言模型，每 token 约激活 3B：512K 上下文、思考档位、图片输入与消息规则。
 sidebar:
   order: 6
 ---
@@ -31,7 +31,7 @@ sidebar:
 
 | | |
 |---|---|
-| 上下文长度 | 1,048,576 token |
+| 上下文长度 | 本服务为 524,288 token（模型本身支持 1,048,576） |
 | 输入模态 | 文本 + 图片 |
 | 流式 | ✅ |
 | 工具调用 | ✅ |
@@ -71,8 +71,10 @@ Qwen4-35B-A3B 接受上表的所有取值，客户端传 `high` 不用改。
 
 ## 图片输入
 
-用 `image_url` 内容块传图片，`data:` URL 和 `https://` URL 都可以。`https://` 图片由服务端下载，对方
-拒绝下载时请求返回 400。
+用 `image_url` 内容块传图片，请使用 `data:` URL（base64）。`https://` 图片地址不会被下载，请求会返回
+400，提示改用 `data:` 图片。
+
+图片里的小字（例如截图中约 16 px 高的数字）可能被认错，且不会报错。请先把关键区域裁剪或放大后再发送。
 
 ```json
 {
@@ -87,13 +89,13 @@ Qwen4-35B-A3B 接受上表的所有取值，客户端传 `high` 不用改。
 }
 ```
 
-图片 token 数在 `usage.prompt_tokens_details.image_tokens`。
+`usage.prompt_tokens_details.image_tokens` 目前恒为 `0`。
 
 ## 限制
 
 | | |
 |---|---|
-| 上下文窗口 | 1,048,576 token，提示加输出 |
+| 上下文窗口 | 524,288 token，提示加输出；超出的请求会被拒绝 |
 | JSON 输出 | `response_format: {"type": "json_object"}` 或 `{"type": "json_schema", ...}` |
 | 思考档位 | `off`、`low`、`high`、`xhigh` |
 
