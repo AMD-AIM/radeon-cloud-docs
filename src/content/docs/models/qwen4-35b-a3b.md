@@ -1,6 +1,6 @@
 ---
 title: Qwen4-35B-A3B
-description: "Qwen's 35B mixture-of-experts vision-language model with about 3B active: 1M context, thinking tiers, image input and message rules."
+description: "Qwen's 35B mixture-of-experts vision-language model with about 3B active: 512K context, thinking tiers, image input and message rules."
 sidebar:
   order: 6
 ---
@@ -31,7 +31,7 @@ The weights served here are **[Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qw
 
 | | |
 |---|---|
-| Context length | 1,048,576 tokens |
+| Context length | 524,288 tokens on this service (the model supports 1,048,576) |
 | Input modalities | text + images |
 | Streaming | ✅ |
 | Tool calling | ✅ |
@@ -75,9 +75,11 @@ turn is accepted. `developer` is treated as `system`. The accepted roles are `sy
 
 ## Image input
 
-Send an `image_url` content part. Both `data:` URLs and `https://` URLs are accepted. An
-`https://` image is downloaded by the server; if the host refuses the download, the request fails
-with 400.
+Send an `image_url` content part with a `data:` URL (base64). `https://` image URLs are not
+downloaded: the request fails with 400 and the message "send a data: image instead".
+
+Small text in an image (for example digits around 16 px high in a screenshot) can be misread
+without any error. Crop or enlarge the part that matters before sending it.
 
 ```json
 {
@@ -92,13 +94,13 @@ with 400.
 }
 ```
 
-Image tokens are reported in `usage.prompt_tokens_details.image_tokens`.
+`usage.prompt_tokens_details.image_tokens` is currently always `0`.
 
 ## Limits
 
 | | |
 |---|---|
-| Context window | 1,048,576 tokens, prompt plus output |
+| Context window | 524,288 tokens, prompt plus output; longer requests are rejected |
 | JSON output | `response_format: {"type": "json_object"}` or `{"type": "json_schema", ...}` |
 | Thinking tiers | `off`, `low`, `high`, `xhigh` |
 
