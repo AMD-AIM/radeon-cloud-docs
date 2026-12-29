@@ -5,6 +5,8 @@ description: 积分怎么支付实例费用，怎么查看和充值余额，以�
 
 Radeon Cloud 用 **积分** 支付 GPU 实例的费用（英文界面叫 Credits）。实例上自己部署的模型服务也算在内。Token Factory 免费，不消耗积分。
 
+从 **社区 → 活动** 启动的实例不扣个人积分。工作坊用主办方提供的口令启动，黑客松使用该场活动的 GPU 时长。见[参加工作坊或黑客松](/radeon-cloud-docs/zh-cn/guides/community-event/)。
+
 积分和 AMD AI 开发者计划的 **开发者积分** 是两回事。开发者积分可以兑换成积分，见 [AMD AI 开发者计划](/radeon-cloud-docs/zh-cn/guides/developer-program/)。
 
 ## 积分怎么消耗
@@ -28,7 +30,7 @@ Radeon Cloud 用 **积分** 支付 GPU 实例的费用（英文界面叫 Credits
 ## 获取积分
 
 - **中国站**：用 AMD AI 开发者计划的开发者积分兑换优惠码。1 个开发者积分换 1 小时，每天最多换 20 个。见 [AMD AI 开发者计划](/radeon-cloud-docs/zh-cn/guides/developer-program/)。
-- **活动**：黑客松和工作坊可能会直接发放优惠码。
+- **活动**：如果主办方另发了积分优惠码，按下面的步骤兑换。工作坊口令不能用来兑换积分。
 
 ## 兑换优惠码
 

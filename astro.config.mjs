@@ -119,6 +119,7 @@ export default defineConfig({
             { slug: 'guides/jupyterlab' },
             { slug: 'guides/ssh' },
             { slug: 'guides/gallery' },
+            { slug: 'guides/community-event' },
             { slug: 'guides/serve-model' },
             { slug: 'guides/tunnel' },
             { slug: 'guides/destroy' },

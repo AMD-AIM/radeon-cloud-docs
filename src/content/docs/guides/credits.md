@@ -5,6 +5,8 @@ description: How credits pay for instances, how to check and top up your balance
 
 Credits pay for GPU instances, including model services you run on them. Token Factory is free and doesn't use them.
 
+Instances launched from **Community → Event** don't use your credits. Workshops require a passcode from the organizer. Hackathons draw on their own GPU-hour allowance. See [Join a workshop or hackathon](/radeon-cloud-docs/guides/community-event/).
+
 Credits aren't the same as AMD AI Developer Program points. On the China site you exchange points for credits. See [AMD AI Developer Program](/radeon-cloud-docs/guides/developer-program/).
 
 ## How credits are spent
@@ -28,7 +30,7 @@ The balance is also returned by `GET /api/me`. See [Account](/radeon-cloud-docs/
 ## Get credits
 
 - **China site:** exchange AMD AI Developer Program points for a coupon. 1 point buys 1 hour, up to 20 points a day. See [AMD AI Developer Program](/radeon-cloud-docs/guides/developer-program/).
-- **Events:** hackathons and workshops may hand out coupons directly.
+- **Events:** if the organizer also sends a credit coupon, redeem it as described below. A workshop passcode isn't a coupon.
 
 ## Redeem a coupon
 
