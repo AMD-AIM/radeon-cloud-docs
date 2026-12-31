@@ -16,7 +16,7 @@ sidebar:
 [Clef](/radeon-cloud-docs/zh-cn/models/clef/)、[d3](/radeon-cloud-docs/zh-cn/models/d3/) 和
 [d3-flash](/radeon-cloud-docs/zh-cn/models/d3-flash/)（决策）。
 
-:::note[最后更新：2026-12-25]
+:::note[最后更新：2026-12-31]
 模型换了推理引擎，行为就可能跟着变。
 
 **新增：[ROCm-Handbook-27B](/radeon-cloud-docs/zh-cn/models/rocm-handbook-27b/)**（2026-12-24），AMD ROCm 中文问答模型，每次提问都要附上参考资料。
@@ -38,8 +38,8 @@ sidebar:
 同体量级由 [MiniCPM5-2B](/radeon-cloud-docs/zh-cn/models/minicpm5-2b/) 提供。
 :::
 
-:::caution[d3 和 d3-flash 将于北京时间 2027-01-01 00:00 下线]
-下线后这两个模型不再提供服务。同一接口 `POST /v1/systemone` 上可改用
+:::caution[d3 和 d3-flash 已于北京时间 2027-01-01 00:00 下线]
+这两个模型已停止提供，请求会返回 HTTP 400 错误（`model_not_found`，"Decision model not found: d3"）；它们的说明页和下面各表里的对应行保留备查，并标注「（已下线）」。同一接口 `POST /v1/systemone` 上可改用
 [Clef](/radeon-cloud-docs/zh-cn/models/clef/)：把 `model` 改为 `Clef`，同样支持 `choice`、`noul`、`score` 三种问题，但部分字段写法不同（如 `noul` 的问题写法、`score` 最多 10 级），请对照 Clef 页面调整。Clef 不接受视频；`state` 超过 16,384 token 时会被截断，而不是拒绝。
 :::
 
@@ -103,8 +103,8 @@ sidebar:
 | [MinerU2.5-Pro](/radeon-cloud-docs/zh-cn/models/mineru2-5-pro/) | `POST /v1/ocr` | PDF 或图片 | Markdown | 页 |
 | [OmniVoice](/radeon-cloud-docs/zh-cn/models/omnivoice/) | `POST /v1/audio/speech` | 文本，最多 4,096 个字符 | 音频文件 | 输入字符 |
 | [Clef](/radeon-cloud-docs/zh-cn/models/clef/) | `POST /v1/systemone` | 情境、可选图片、带类型的问题 | 每个答案的概率 | 输入 token |
-| [d3](/radeon-cloud-docs/zh-cn/models/d3/) | `POST /v1/systemone` | 情境、可选图片和视频、带类型的问题 | 每个答案的概率 | 输入 token |
-| [d3-flash](/radeon-cloud-docs/zh-cn/models/d3-flash/) | `POST /v1/systemone` | 情境、可选图片和视频、带类型的问题 | 每个答案的概率 | 输入 token |
+| [d3](/radeon-cloud-docs/zh-cn/models/d3/)（已下线） | `POST /v1/systemone` | 情境、可选图片和视频、带类型的问题 | 每个答案的概率 | 输入 token |
+| [d3-flash](/radeon-cloud-docs/zh-cn/models/d3-flash/)（已下线） | `POST /v1/systemone` | 情境、可选图片和视频、带类型的问题 | 每个答案的概率 | 输入 token |
 
 ## 用量单价
 
@@ -131,8 +131,8 @@ Token Factory 的用量以 pts 计量。pts 不是钱，也和积分无关，见
 | Muse-Glimmer-1.5-30B | 0.035 | 0.07 | 0.0007 |
 | Qwen3-Embedding-8B | 0.035 | — | — |
 | Clef | 0.035 | — | — |
-| d3 | 0.035 | — | — |
-| d3-flash | 0.035 | — | — |
+| d3（已下线） | 0.035 | — | — |
+| d3-flash（已下线） | 0.035 | — | — |
 | OmniVoice | 每百万字符 0.035 | — | — |
 | MinerU2.5-Pro | 每页 0.001 | — | — |
 

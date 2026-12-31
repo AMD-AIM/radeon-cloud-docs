@@ -17,7 +17,7 @@ a page existing here does not guarantee the model is currently published. All of
 [Clef](/radeon-cloud-docs/models/clef/), [d3](/radeon-cloud-docs/models/d3/) and
 [d3-flash](/radeon-cloud-docs/models/d3-flash/) (decisions).
 
-:::note[Last updated 2026-12-25]
+:::note[Last updated 2026-12-31]
 Behaviour can change when a model moves to a different inference engine.
 
 **New: [ROCm-Handbook-27B](/radeon-cloud-docs/models/rocm-handbook-27b/)** (2026-12-24), a Chinese question-answering model for AMD ROCm. Include reference text in every question.
@@ -40,8 +40,8 @@ cover [MiniCPM-V-4.7-1B](/radeon-cloud-docs/models/minicpm-v4-7-1b/) and
 [MiniCPM5-2B](/radeon-cloud-docs/models/minicpm5-2b/) serves the same size class.
 :::
 
-:::caution[d3 and d3-flash retire at 2026-12-31 16:00 UTC (2027-01-01 00:00 Beijing time)]
-After that they are no longer served. On the same endpoint (`POST /v1/systemone`), switch to
+:::caution[d3 and d3-flash were retired at 2026-12-31 16:00 UTC (2027-01-01 00:00 Beijing time)]
+They are no longer served, and requests return an HTTP 400 error (`model_not_found`, "Decision model not found: d3"). Their pages and their rows in the tables below are kept for reference and marked *(retired)*. On the same endpoint (`POST /v1/systemone`), switch to
 [Clef](/radeon-cloud-docs/models/clef/): change `model` to `Clef`. It has the same three question types (`choice`, `noul`, `score`), but some fields differ (how a `noul` question is written, at most 10 `score` levels), so check the Clef page. Clef takes no video, and a `state` over 16,384 tokens is truncated rather than rejected.
 :::
 
@@ -108,8 +108,8 @@ Six models are not in this table, and the parameters below do not apply to them:
 | [MinerU2.5-Pro](/radeon-cloud-docs/models/mineru2-5-pro/) | `POST /v1/ocr` | a PDF or an image | Markdown | page |
 | [OmniVoice](/radeon-cloud-docs/models/omnivoice/) | `POST /v1/audio/speech` | text, up to 4,096 characters | an audio file | input character |
 | [Clef](/radeon-cloud-docs/models/clef/) | `POST /v1/systemone` | a state, optional images, typed questions | a probability for every answer | input token |
-| [d3](/radeon-cloud-docs/models/d3/) | `POST /v1/systemone` | a state, optional images and videos, typed questions | a probability for every answer | input token |
-| [d3-flash](/radeon-cloud-docs/models/d3-flash/) | `POST /v1/systemone` | a state, optional images and videos, typed questions | a probability for every answer | input token |
+| [d3](/radeon-cloud-docs/models/d3/) *(retired)* | `POST /v1/systemone` | a state, optional images and videos, typed questions | a probability for every answer | input token |
+| [d3-flash](/radeon-cloud-docs/models/d3-flash/) *(retired)* | `POST /v1/systemone` | a state, optional images and videos, typed questions | a probability for every answer | input token |
 
 ## Usage rates
 
@@ -137,8 +137,8 @@ unless noted. They can change, so check the model's card for the current values.
 | Muse-Glimmer-1.5-30B | 0.035 | 0.07 | 0.0007 |
 | Qwen3-Embedding-8B | 0.035 | — | — |
 | Clef | 0.035 | — | — |
-| d3 | 0.035 | — | — |
-| d3-flash | 0.035 | — | — |
+| d3 *(retired)* | 0.035 | — | — |
+| d3-flash *(retired)* | 0.035 | — | — |
 | OmniVoice | 0.035 per million characters | — | — |
 | MinerU2.5-Pro | 0.001 per page | — | — |
 
